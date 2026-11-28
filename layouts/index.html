@@ -11,11 +11,16 @@
             <div class="hero-copy reveal">
                 <span class="hero-cat">Built, tested, written up</span>
                 <h1>Build. Automate. <em>Secure.</em></h1>
-                <p class="hero-desc">Guides from real projects in AI, automation<br>and DevOps, with code that <strong>actually ran</strong></p>
+                <p class="hero-desc">Guides from real projects in AI, automation and DevOps, with code that <strong>actually ran</strong>.</p>
                 <div class="hero-cta">
                     <a href="#stories" class="cta-circle"><span aria-hidden="true">→</span>Read the guides</a>
                     <a href="/vuln-watch/" class="btn btn-outline">Vulnerability Watch</a>
                 </div>
+                <ul class="hero-stats" aria-label="About these guides">
+                    <li><strong>{{ len $posts }}</strong><span>hands-on guides</span></li>
+                    <li><strong>4</strong><span>topics</span></li>
+                    <li><strong>Free</strong><span>no sign-up</span></li>
+                </ul>
             </div>
             <div class="hero-art reveal">
                 <span class="hero-accent" aria-hidden="true"></span>
@@ -59,19 +64,6 @@
     </div>
 </section>
 
-{{/* ============ CATEGORIES ============ */}}
-<section class="section-tight">
-    <div class="container">
-        <div class="cat-menu reveal" role="navigation" aria-label="Browse by category">
-            <a href="/" class="active">All</a>
-            <a href="/categories/ai/">AI</a>
-            <a href="/categories/automation/">Automation</a>
-            <a href="/categories/devops/">DevOps</a>
-            <a href="/categories/cybersecurity/">Cybersecurity</a>
-        </div>
-    </div>
-</section>
-
 {{/* ============ LATEST + SIDEBAR ============ */}}
 <section class="section" id="latest">
     <div class="container">
@@ -81,6 +73,14 @@
                     <span class="eyebrow">Recently published</span>
                     <h2>Latest Guides</h2>
                     <p>Every code sample is run before it is published, and sources are linked at the end.</p>
+                    <nav class="topic-row" aria-label="Browse by topic">
+                        <span class="topic-label">Browse by topic</span>
+                        <a href="/categories/ai/">AI</a>
+                        <a href="/categories/automation/">Automation</a>
+                        <a href="/categories/devops/">DevOps</a>
+                        <a href="/categories/cybersecurity/">Cybersecurity</a>
+                        <a href="/posts/" class="topic-all">All guides →</a>
+                    </nav>
                 </div>
                 <div class="latest-list reveal-stagger">
                     {{ range $latest }}{{ partial "card.html" (dict "page" . "size" "sm") }}{{ end }}
