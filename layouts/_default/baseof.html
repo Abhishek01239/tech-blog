@@ -11,7 +11,7 @@
     <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . ", " }}{{ else }}AI engineering, automation, DevOps, cybersecurity, developer guides{{ end }}">
     <meta name="author" content="{{ or .Params.author .Site.Params.authorName }}">
     <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow, max-image-preview:large{{ end }}">
-    <meta name="theme-color" content="#100A0E">
+    <meta name="theme-color" content="#050505">
     {{ with site.Params.adsensePublisher }}
     <meta name="google-adsense-account" content="{{ . }}">
     {{ end }}
@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="/css/nexivo-theme.css?v=3">
     <link rel="stylesheet" href="/css/glass.css?v=3">
     <link rel="stylesheet" href="/css/ads.css?v=3">
+    <link rel="stylesheet" href="/css/mono.css?v=1">
     {{ if eq .Layout "vuln-watch" }}<link rel="stylesheet" href="/css/vuln-watch.css">{{ end }}
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"{{ .Site.Title }}","url":"{{ .Site.BaseURL }}","description":"{{ .Site.Params.description }}"}
@@ -92,6 +93,7 @@
     <main>{{ block "main" . }}{{ end }}</main>
     {{ partial "footer.html" . }}
     <script src="/js/nexivo.js" defer></script>
+    {{ if .IsHome }}<script src="/js/nexivo-3d.js" defer></script>{{ end }}
     <script>
     function loadedImg(img){img.classList.add("loaded");}
     function fallbackImg(img){if(img.dataset.failed)return;img.dataset.failed="1";img.style.display="none";}

@@ -1,0 +1,49 @@
+/* Nexivo "Mono" theme: pure black and white, loaded after the other theme files.
+   Change the channels below to re-colour; everything else reads from them. */
+:root{
+  --c1:245,245,245;--c1d:70,70,70;--c1-soft:235,235,235;--c2:255,255,255;--c2-lt:210,210,210;--c3:150,150,150;--bg-rgb:5,5,5;
+  --jet-2:#0E0E0E;--jet-3:#161616;
+  --border:rgba(255,255,255,.09);--border-2:rgba(255,255,255,.18);
+  --text:#F5F5F5;--text-2:#A8A8A8;--text-dim:#6E6E6E;
+  --glow-c:0 0 28px rgba(255,255,255,.14);--glow-r:0 0 28px rgba(255,255,255,.18);
+}
+::selection{background:#fff;color:#000}
+::-webkit-scrollbar-thumb{background:#2a2a2a}
+.bg-scene::before{opacity:.07}.bg-scene::after{opacity:.05}
+
+/* headline: solid white, last word outlined */
+.hero h1{color:#fff;text-shadow:none}
+.hero h1 em{color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
+h1 em,h2 em,h3 em{color:#fff}
+.nav-logo{color:#fff!important}
+.nav-logo em{color:transparent;-webkit-text-stroke:1px #fff}
+.hero-desc strong,.hero-stats li strong{color:#fff!important}
+
+/* filled controls become white with black text */
+.cta-circle span{border-color:#fff;color:#fff}
+.cta-circle:hover span,.nl-form button,.cat-menu a.active{background:#fff!important;border-color:#fff!important;color:#000!important}
+.btn:hover{border-color:#fff!important}
+.fc-meta .dot,.article-meta .dot{background:#fff!important}
+.eyebrow,.hero-cat,.nc-eyebrow,.fc-cat,.quote-auth{color:#d6d6d6!important}
+.quote-mark{color:#fff!important}
+.topic-row a.topic-all{color:#fff}
+.topic-row a.topic-all:hover{color:var(--text-2)}
+.latest-item:hover h3,.featured-card:hover h3{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.featured-grid>*:nth-child(even):hover,.latest-list>*:nth-child(even):hover,.featured-card:hover,.latest-item:hover{border-color:rgba(255,255,255,.4)!important}
+.tool-band,.newsletter-card{background:linear-gradient(135deg,#141414,#0a0a0a)!important}
+.fc-img,.latest-thumb{background:radial-gradient(circle at 30% 30%,#1f1f1f,#0b0b0b 70%)!important}
+img.card-img,.fc-img img,.latest-thumb img,.quote-band .qbg,.article-hero img,.hero-img-wrap img,.article-body img{filter:grayscale(1) contrast(1.08)!important}
+.featured-card:hover img,.latest-item:hover img{filter:grayscale(1) contrast(1.2) brightness(1.1)!important}
+
+/* ---------- 3D hero scene ---------- */
+.hero-3d{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto}
+.hero-3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.hero-3d::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%);filter:blur(30px);pointer-events:none}
+.hero-3d-label{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;pointer-events:none}
+
+/* 3D tilt on featured cards (driven by nexivo-3d.js) */
+.featured-grid{perspective:1200px}
+.featured-card.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s,box-shadow .3s}
+.featured-card.tilt .fc-body{transform:translateZ(28px)}
+@media (max-width:900px){.hero-3d{max-width:420px;margin:0 auto}}
+@media (max-width:700px){.hero-3d{max-width:320px}}
