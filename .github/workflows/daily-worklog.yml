@@ -1,0 +1,43 @@
+name: Daily GitHub worklog
+
+on:
+  schedule:
+    - cron: "15 18 * * *" # 23:45 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-worklog
+  cancel-in-progress: false
+
+jobs:
+  worklog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate worklog
+        env:
+          WORKLOG_PAT: ${{ secrets.WORKLOG_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_FAILURES: "15"
+          MAX_LOG_JOBS: "10"
+        run: node scripts/worklog.mjs
+
+      - name: Commit worklog
+        run: |
+          if [ -z "$(git status --porcelain logs)" ]; then
+            echo "No worklog changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs
+          git commit -m "chore: daily worklog $(TZ=Asia/Kolkata date +%F)"
+          git push
