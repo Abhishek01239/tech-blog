@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Turns the day's GitHub work into a TechPulse-style article and publishes it
-// to content/posts/. Prose comes from GitHub Models; cover from Pollinations.
+// to content/posts/. Prose comes from Groq (OpenAI-compatible); cover from Pollinations.
 // Skips quietly on days with no activity.
 
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const API = process.env.GITHUB_BASE_URL || 'https://api.github.com';
-const MODELS_URL = process.env.MODELS_URL || 'https://models.github.ai/inference/chat/completions';
+const LLM_URL = process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1/chat/completions';
 const COVER_BASE = process.env.COVER_BASE || 'https://image.pollinations.ai';
 const OUT_ROOT = process.env.OUT_ROOT || '.';
 
@@ -18,8 +18,8 @@ const MAX_REPOS = Number(process.env.MAX_REPOS || 200);
 const MAX_FAILURES = Number(process.env.MAX_FAILURES || 10);
 
 const readToken = process.env.WORKLOG_PAT || process.env.GITHUB_TOKEN;
-const modelToken = process.env.MODEL_TOKEN || process.env.GITHUB_TOKEN || process.env.WORKLOG_PAT;
-const model = process.env.MODEL || 'openai/gpt-4o';
+const apiKey = process.env.GROQ_API_KEY || process.env.LLM_API_KEY;
+const model = process.env.ARTICLE_MODEL || process.env.LLM_MODEL || 'llama-3.3-70b-versatile';
 
 if (!readToken) {
   console.error('ERROR: set WORKLOG_PAT (or GITHUB_TOKEN) to a token with repo read access.');
@@ -248,13 +248,13 @@ function buildPrompt(facts) {
 }
 
 async function callModel(system, user) {
-  if (!modelToken) throw new Error('no model token (GITHUB_TOKEN/MODEL_TOKEN) available');
+  if (!apiKey) throw new Error('GROQ_API_KEY not set');
   let lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(MODELS_URL, {
+      const res = await fetch(LLM_URL, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${modelToken}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model,
           messages: [
@@ -268,7 +268,7 @@ async function callModel(system, user) {
       });
       if (!res.ok) {
         const detail = await res.text().catch(() => '');
-        throw new Error(`models ${res.status}: ${detail.slice(0, 300)}`);
+        throw new Error(`llm ${res.status}: ${detail.slice(0, 300)}`);
       }
       const data = await res.json();
       const content = data?.choices?.[0]?.message?.content;
@@ -337,6 +337,11 @@ async function main() {
   const { system, user } = buildPrompt(facts);
   if (dryRun) {
     process.stdout.write(system + '\n\n---\n\n' + user + '\n');
+    return;
+  }
+
+  if (!apiKey) {
+    process.stderr.write('daily-article: GROQ_API_KEY not set, skipping.\n');
     return;
   }
 

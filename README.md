@@ -32,14 +32,16 @@ In November 2026 the site was refocused on original, hands-on guides based on th
 article to `content/posts/` from the day's GitHub activity (commits, pull requests,
 issues, and CI failures). Days with no activity produce nothing.
 
-- Prose: GitHub Models, called with the built-in token (`models: read`) — no extra API key.
-  Override the model with the repository variable `DAILY_ARTICLE_MODEL` (default `openai/gpt-4o`).
+- Prose: Groq (OpenAI-compatible, `api.groq.com`) via the `GROQ_API_KEY` secret. Override the
+  model with the repository variable `ARTICLE_MODEL` (default `llama-3.3-70b-versatile`).
 - Cover: a Pollinations image saved under `static/images/covers/` (omitted if generation fails).
 - Failures from `schedule`-triggered runs (recurring automation jobs) are never detailed in
   the article; at most a count is mentioned.
 - Setup: add a repository secret `WORKLOG_PAT` — a classic PAT with `repo` scope, or a
   fine-grained token with read access to Contents, Actions, Pull requests, and Issues on
   all repositories. Without it, `GITHUB_TOKEN` limits the article to this repository.
+- Prose key: add a repository secret `GROQ_API_KEY` (from console.groq.com). Without it the
+  job logs a notice and skips publishing rather than failing.
 - Manual run: Actions → "Daily GitHub article" → Run workflow. Local preview:
   `node scripts/daily-article.mjs --dry-run` prints the prompt without calling the model.
 

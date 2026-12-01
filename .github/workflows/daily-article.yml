@@ -10,7 +10,6 @@ permissions:
   actions: read
   issues: read
   pull-requests: read
-  models: read
 
 concurrency:
   group: daily-article
@@ -31,7 +30,8 @@ jobs:
         env:
           WORKLOG_PAT: ${{ secrets.WORKLOG_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODEL: ${{ vars.DAILY_ARTICLE_MODEL || 'openai/gpt-4o' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ARTICLE_MODEL: ${{ vars.ARTICLE_MODEL || 'llama-3.3-70b-versatile' }}
         run: node scripts/daily-article.mjs
 
       - name: Commit and publish
