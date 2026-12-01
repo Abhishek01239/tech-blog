@@ -17,7 +17,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const token = process.env.WORKLOG_PAT || process.env.GITHUB_TOKEN;
 if (!token) {
   console.error('ERROR: set WORKLOG_PAT (or GITHUB_TOKEN) to a token with repo read access.');
-  process.exit(1);
+  // Never fail the scheduled job while setup is pending; just skip the day.
+  process.exit(process.env.GITHUB_ACTIONS ? 0 : 1);
 }
 
 const args = process.argv.slice(2);
@@ -118,8 +119,14 @@ function extractError(raw) {
 }
 
 async function main() {
-  const me = await json('/user');
-  const login = me.login;
+  let login;
+  try {
+    login = (await json('/user')).login;
+  } catch {
+    // Installation tokens (GITHUB_TOKEN) cannot call /user; fall back to the owner.
+    login = process.env.GITHUB_REPOSITORY_OWNER || process.env.GITHUB_ACTOR;
+    if (!login) throw new Error('cannot determine GitHub login; set WORKLOG_PAT');
+  }
   process.stderr.write(
     `worklog: ${logDate} IST for ${login}; window ${since.toISOString()} .. ${until.toISOString()}\n`,
   );
