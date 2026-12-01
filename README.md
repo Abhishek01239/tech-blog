@@ -4,9 +4,13 @@ A technology publication built with Hugo and deployed on Vercel.
 
 Live: https://www.nexivo.org.in
 
-## Current publishing status
+## Publishing status
 
-**Article publishing and marketing automation are intentionally disabled.** No GitHub Actions workflow generates, publishes, or cross-posts articles. The only workflow, `.github/workflows/refresh-vuln-snapshot.yml`, refreshes the Vulnerability Watch data once a week.
+Articles are published by hand, with one automated exception: a daily development-log
+article is generated from the owner's GitHub activity and published at 23:45 IST by
+`.github/workflows/daily-article.yml` (see below). Social cross-posting stays disabled.
+A separate weekly workflow, `.github/workflows/refresh-vuln-snapshot.yml`, refreshes the
+Vulnerability Watch data.
 
 In November 2026 the site was refocused on original, hands-on guides based on the owner's own projects. The earlier news-style articles were moved to `archive/posts/` and are no longer built.
 
@@ -20,27 +24,28 @@ In November 2026 the site was refocused on original, hands-on guides based on th
 | `layouts/` | Hugo templates |
 | `static/` | CSS, JS, images, and ads.txt |
 | `build.sh` | Installs Hugo and builds the site for Vercel |
-| `scripts/` | Retained utility scripts; no article-generation workflow invokes them |
+| `scripts/` | Utility scripts; `daily-article.mjs` is invoked by the daily-article workflow |
 
-## Daily GitHub worklog
+## Daily GitHub article
 
-A private, automated log of GitHub activity is written to `logs/YYYY/MM/YYYY-MM-DD.md`
-at 23:45 IST daily by `.github/workflows/daily-worklog.yml`. It covers every repository
-the token can see: commits, pull requests, issues, and CI failures with the failing
-step plus an error excerpt.
+`.github/workflows/daily-article.yml` runs at 23:45 IST and publishes a development-log
+article to `content/posts/` from the day's GitHub activity (commits, pull requests,
+issues, and CI failures). Days with no activity produce nothing.
 
-- `logs/` sits outside `content/`, so Hugo never builds or publishes it.
-- Failures from `schedule`-triggered runs (recurring automation jobs) are excluded from
-  the failure write-up; only runs tied to pushes, PRs, or manual dispatch are detailed.
+- Prose: GitHub Models, called with the built-in token (`models: read`) — no extra API key.
+  Override the model with the repository variable `DAILY_ARTICLE_MODEL` (default `openai/gpt-4o`).
+- Cover: a Pollinations image saved under `static/images/covers/` (omitted if generation fails).
+- Failures from `schedule`-triggered runs (recurring automation jobs) are never detailed in
+  the article; at most a count is mentioned.
 - Setup: add a repository secret `WORKLOG_PAT` — a classic PAT with `repo` scope, or a
   fine-grained token with read access to Contents, Actions, Pull requests, and Issues on
-  all repositories. Without it the job falls back to `GITHUB_TOKEN` and sees only this repo.
-- Manual run: Actions → "Daily GitHub worklog" → Run workflow. Local preview:
-  `node scripts/worklog.mjs --dry-run` (needs `WORKLOG_PAT` in the environment).
+  all repositories. Without it, `GITHUB_TOKEN` limits the article to this repository.
+- Manual run: Actions → "Daily GitHub article" → Run workflow. Local preview:
+  `node scripts/daily-article.mjs --dry-run` prints the prompt without calling the model.
 
 ## Deployment
 
-The site remains connected to Vercel through GitHub. A push to `main` may trigger a website build and deployment. This is deployment of the existing site, not an article-generation or marketing workflow.
+The site remains connected to Vercel through GitHub. A push to `main` triggers a website build and deployment, including when the daily-article workflow commits a new post.
 
 ## Local development
 

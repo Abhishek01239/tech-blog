@@ -1,4 +1,4 @@
-name: Daily GitHub worklog
+name: Daily GitHub article
 
 on:
   schedule:
@@ -10,14 +10,16 @@ permissions:
   actions: read
   issues: read
   pull-requests: read
+  models: read
 
 concurrency:
-  group: daily-worklog
+  group: daily-article
   cancel-in-progress: false
 
 jobs:
-  worklog:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -25,22 +27,21 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate worklog
+      - name: Write today's article
         env:
           WORKLOG_PAT: ${{ secrets.WORKLOG_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MAX_FAILURES: "15"
-          MAX_LOG_JOBS: "10"
-        run: node scripts/worklog.mjs
+          MODEL: ${{ vars.DAILY_ARTICLE_MODEL || 'openai/gpt-4o' }}
+        run: node scripts/daily-article.mjs
 
-      - name: Commit worklog
+      - name: Commit and publish
         run: |
-          if [ -z "$(git status --porcelain logs)" ]; then
-            echo "No worklog changes."
+          if [ -z "$(git status --porcelain content/posts static/images/covers)" ]; then
+            echo "No article to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logs
-          git commit -m "chore: daily worklog $(TZ=Asia/Kolkata date +%F)"
+          git add content/posts static/images/covers
+          git commit -m "post: daily devlog $(TZ=Asia/Kolkata date +%F)"
           git push
