@@ -1,0 +1,260 @@
+/* =====================================================================
+   Nexivo FX layer: styles for the interactive effects in /js/fx/.
+   Loaded after mono.css. Everything here either works without JS
+   (liquid-glass nav, book fallback) or only styles elements that the
+   effect scripts create, so removing this file + the scripts reverts
+   the site to its previous look.
+   ===================================================================== */
+
+.nx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.nx-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+@property --nx-rad{syntax:'<length>';inherits:true;initial-value:0px}
+
+/* ---------- 1. glass-shatter transition ---------- */
+/* first paint of a page reached through a shattered link: frosted glass until shatter.js breaks it */
+html.nx-shatter-in body::after{content:"";position:fixed;inset:0;z-index:2147483001;pointer-events:none;
+  background:rgba(12,12,12,.55);-webkit-backdrop-filter:blur(12px) brightness(.7) saturate(1.3);backdrop-filter:blur(12px) brightness(.7) saturate(1.3);
+  animation:nx-cover-fail .35s 1.6s forwards}
+@keyframes nx-cover-fail{to{opacity:0}}
+
+.nx-shatter-out{position:fixed;inset:0;z-index:2147483000;pointer-events:all;cursor:progress}
+.nx-shatter-out .nx-frost{position:absolute;inset:0;background:rgba(12,12,12,.55);
+  -webkit-backdrop-filter:blur(12px) brightness(.7) saturate(1.3);backdrop-filter:blur(12px) brightness(.7) saturate(1.3);
+  --nx-rad:0px;
+  -webkit-mask-image:radial-gradient(circle at var(--sx) var(--sy),#000 var(--nx-rad),transparent calc(var(--nx-rad) + 140px));
+  mask-image:radial-gradient(circle at var(--sx) var(--sy),#000 var(--nx-rad),transparent calc(var(--nx-rad) + 140px))}
+.nx-shatter-out.go .nx-frost{animation:nx-frost .3s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes nx-frost{to{--nx-rad:150vmax}}
+.nx-shatter-out .nx-impact{position:absolute;left:var(--sx);top:var(--sy);width:240px;height:240px;margin:-120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,.12) 35%,transparent 65%);opacity:0;transform:scale(.2)}
+.nx-shatter-out.go .nx-impact{animation:nx-impact .32s ease-out forwards}
+@keyframes nx-impact{30%{opacity:1}to{opacity:0;transform:scale(1.4)}}
+.nx-cracks{position:absolute;inset:0;width:100%;height:100%}
+.nx-cracks line{stroke:rgba(255,255,255,.8);stroke-width:1.1;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(255,255,255,.6))}
+.nx-shatter-out.go .nx-cracks line{animation:nx-crack .2s ease-out forwards}
+@keyframes nx-crack{to{stroke-dashoffset:0}}
+
+.nx-shatter-in-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none;perspective:1100px;overflow:hidden}
+.nx-shard{position:absolute;will-change:transform,opacity;
+  background:linear-gradient(var(--ang),rgba(255,255,255,var(--sheen)),rgba(255,255,255,0) 55%),rgba(12,12,12,.55);
+  -webkit-backdrop-filter:blur(12px) brightness(.7) saturate(1.3);backdrop-filter:blur(12px) brightness(.7) saturate(1.3)}
+.nx-shard svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nx-shard polygon{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.nx-shatter-in-layer.lite .nx-shard{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(var(--ang),rgba(255,255,255,var(--sheen)),rgba(255,255,255,0) 55%),rgba(14,14,14,.94)}
+
+/* ---------- 10. liquid-glass navigation (pure CSS; glassnav.js adds refraction + motion) ---------- */
+.site-header{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 14px 0;pointer-events:none}
+.site-header .nav{pointer-events:auto;position:relative!important;isolation:isolate;max-width:1240px;height:60px;border-radius:999px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 60%,rgba(255,255,255,.04)),rgba(14,14,14,.44)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 18px rgba(255,255,255,.04),0 14px 40px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35)!important;
+  transition:height .35s var(--ease),max-width .45s var(--ease),background .3s;transform-origin:50% 0}
+html.nx-refract .site-header .nav{backdrop-filter:url(#nx-glass) blur(9px) saturate(185%) brightness(1.05)}
+/* specular highlight that tracks the cursor */
+.site-header .nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(260px 120px at var(--mx,30%) var(--my,-10%),rgba(255,255,255,calc(.07 + var(--glow,0) * .12)),transparent 70%),
+             linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%)}
+/* bright rim: thicker light on the top-left and bottom-right edges, like a polished glass edge */
+.site-header .nav::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.6),rgba(255,255,255,.08) 28%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.32));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.site-header.nx-compact .nav{height:52px;max-width:1200px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 60%,rgba(255,255,255,.035)),rgba(10,10,10,.56)!important}
+.site-header .nav-links{position:relative}
+.site-header .nav-links a{position:relative;z-index:1;transition:color .25s;white-space:nowrap}
+.nx-drop{position:absolute;left:0;top:50%;height:34px;width:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 10px rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.35);
+  transform:translate3d(0,-50%,0)}
+.nx-has-drop a:hover,.nx-has-drop a.active{background:transparent!important;box-shadow:none!important}
+.nx-has-drop a:hover,.nx-has-drop a.active,.nx-has-drop a:focus-visible{color:#fff!important}
+.nav-actions .nav-fx{position:relative}
+.nav-actions .nav-fx[aria-pressed="true"],.nav-actions .nav-fx[aria-expanded="true"]{background:#fff!important;color:#000!important;border-color:#fff!important}
+/* eight links + four buttons only fit from ~1180px; below that the links move into the burger menu
+   (this also fixes the horizontal overflow the bar had between 821px and 1100px) */
+@media(min-width:1181px){.nav-actions .btn-burger{display:none!important}}
+@media(max-width:1180px){
+  .site-header .nav-links{display:none!important}
+  .site-header .btn-burger{display:grid!important}
+  .site-header .nav.open .nav-links{display:flex!important;flex-direction:column;gap:.2rem;transform:none!important;min-width:0;padding:.6rem;z-index:49;position:absolute!important;top:calc(100% + 8px)!important;left:auto!important;right:0!important;width:min(360px,100%);
+    border-radius:22px;border:1px solid rgba(255,255,255,.14)!important;
+    /* a backdrop-filter nested in the bar's own cannot blur the page, so the sheet is near-opaque */
+    background:linear-gradient(180deg,#171717,#0e0e0e)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .site-header .nav.open .nav-links a{font-size:.8rem;padding:.8rem 1rem!important;margin:0!important;border-radius:14px!important}
+}
+@media(max-width:820px){
+  .site-header{padding:8px 10px 0}
+  .site-header .nav{height:56px;padding:0 .5rem 0 1.1rem}
+  .site-header.nx-compact .nav{height:50px}
+  .nav-actions{gap:.35rem}
+  .nav-actions button{width:36px!important;height:36px!important}
+  /* the bar is a containing block (backdrop-filter), so the menu drops from the capsule itself */
+  .site-header .nav.open .nav-links{left:0!important;width:auto}
+}
+@media(max-width:380px){.nav-logo{font-size:1.1rem!important}.nav-actions .nav-search{display:none!important}}
+
+/* ---------- 2. silk hero ---------- */
+.home-hero{isolation:isolate}
+.nx-silk{position:absolute;left:0;top:-84px;width:100%;height:calc(100% + 84px);z-index:-2;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.nx-silk.on{opacity:1}
+/* keeps the headline column legible over the brightest folds */
+.home-hero::after{content:"";position:absolute;left:0;right:0;top:-84px;bottom:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 55% 70% at 22% 55%,rgba(5,5,5,.62),rgba(5,5,5,.2) 70%,transparent)}
+.home-hero .hero-copy{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+
+/* ---------- 7. sunset sky (home) ---------- */
+html.nx-has-sky .bg-scene,html.nx-has-sky body::before{display:none!important}
+.nx-sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050505;--sea:0;--day:1;--dusk:0;--night:0;--warm:0;--sun-o:1;--glow:0}
+.nx-sky-l{position:absolute;inset:0}
+.nx-sky-day{opacity:var(--day);background:linear-gradient(180deg,#10151b 0%,#161d25 38%,#222b35 62%,#2d3742 72%,#151b22 100%)}
+.nx-sky-dusk{opacity:var(--dusk);background:linear-gradient(180deg,#0c0b0f 0%,#171316 34%,#2b211f 58%,#43302a 70%,#4f372d 72%)}
+.nx-sky-night{opacity:var(--night);background:linear-gradient(180deg,#030304 0%,#06070a 50%,#0c0e14 72%)}
+.nx-stars{position:absolute;left:0;top:0;width:100%}
+.nx-horizon-glow{position:absolute;left:0;right:0;top:50%;height:44%;opacity:var(--glow);
+  background:radial-gradient(ellipse 55% 50% at var(--sun-x) 50%,rgba(255,170,120,.24),rgba(255,150,100,.06) 55%,transparent 75%)}
+.nx-sun-clip{position:absolute;left:0;right:0;top:0;height:72%;overflow:hidden}
+.nx-sun{position:absolute;left:var(--sun-x);top:var(--sun-y);width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;opacity:var(--sun-o)}
+.nx-sun::before,.nx-sun::after{content:"";position:absolute;inset:0;border-radius:50%}
+.nx-sun::before{opacity:calc(1 - var(--warm));background:radial-gradient(circle,#fff 0 40%,rgba(255,255,255,.55) 52%,rgba(255,255,255,0) 72%);
+  box-shadow:0 0 70px 24px rgba(255,255,255,.14),0 0 260px 90px rgba(200,215,230,.06)}
+.nx-sun::after{opacity:var(--warm);background:radial-gradient(circle,#ffeedd 0 40%,rgba(255,195,150,.6) 54%,rgba(255,170,120,0) 72%);
+  box-shadow:0 0 80px 30px rgba(255,175,120,.18),0 0 300px 110px rgba(255,140,90,.08)}
+.nx-sea{position:absolute;left:0;right:0;top:72%;bottom:0;overflow:hidden;opacity:var(--sea,0);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,0) 2px),linear-gradient(180deg,#0a0d11,#050607 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.nx-sea::after{content:"";position:absolute;inset:0;background:#030304;opacity:calc(var(--night) * .7)}
+.nx-sun-path{position:absolute;left:var(--sun-x);top:0;width:220px;height:100%;margin-left:-110px;filter:blur(1.5px);
+  opacity:calc(var(--sun-o) * (.12 + var(--warm) * .55));
+  background:radial-gradient(ellipse 50% 85% at 50% 0,rgba(255,225,195,.5),rgba(255,200,160,.1) 55%,transparent 75%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 6px);mask:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 6px)}
+
+/* ---------- 4/5. canvases behind the content ---------- */
+.nx-liquid,.nx-ripple{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nx-ripple{opacity:.9}
+
+/* ---------- 5b. image ripple (SVG displacement) ---------- */
+.nx-rippling{filter:url(#nx-ripple-filter)}
+
+/* ---------- 8. cursor-following typography ---------- */
+.nx-type .nx-w{display:inline-block;white-space:nowrap}
+.nx-type .nx-c{display:inline-block;transform-origin:50% 70%;backface-visibility:hidden}
+.hero h1[data-fx-type]{overflow-wrap:normal}
+
+/* ---------- 6. photo trail ---------- */
+.nx-trail-zone{position:relative}
+.nx-trail{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.nx-trail-img{position:absolute;left:0;top:0;width:clamp(120px,13vw,200px);height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;
+  opacity:0;border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 50px rgba(0,0,0,.6);filter:grayscale(1);user-select:none}
+.page-head.nx-trail-zone>:not(.nx-trail),.nx-404.nx-trail-zone>:not(.nx-trail){position:relative;z-index:2}
+.page-head.nx-trail-zone{max-width:none}
+.page-head.nx-trail-zone>:not(.nx-trail){max-width:720px}
+.quote-band.nx-trail-zone .quote-inner{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+@media(max-width:700px){.nx-trail-img{width:120px}}
+
+/* ---------- 9. book flip ---------- */
+.nx-page-back,.nx-book-cover,.nx-book-dots{display:none}
+.nx-page{min-width:0}
+.nx-page-front{height:100%}
+.nx-book.is-book{height:calc(100vh + var(--turns,2) * 72vh);margin:-1rem 0 1rem}
+.is-book .nx-book-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.is-book .nx-book-stage>.container{width:100%}
+.is-book .nx-book-spread{display:block;position:relative;width:100%;max-width:1120px;height:min(600px,70vh);margin:0 auto;padding:0;perspective:2600px;transform-style:preserve-3d}
+/* the left page under everything + the stack of pages under the right one */
+.is-book .nx-book-spread::before{content:"";position:absolute;left:50%;right:0;top:0;bottom:0;border-radius:0 16px 16px 0;background:#0d0d0d;
+  box-shadow:2px 2px 0 -1px #1a1a1a,4px 4px 0 -2px #121212,6px 6px 0 -3px #1a1a1a,0 40px 80px rgba(0,0,0,.7)}
+.is-book .nx-book-cover{display:flex;flex-direction:column;justify-content:space-between;position:absolute;left:0;top:0;width:50%;height:100%;padding:2.6rem;border-radius:16px 0 0 16px;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.07),transparent 60%),linear-gradient(90deg,#101010,#0b0b0b 85%,#050505);
+  border:1px solid rgba(255,255,255,.08);box-shadow:-2px 2px 0 -1px #1a1a1a,-4px 4px 0 -2px #121212,0 40px 80px rgba(0,0,0,.7)}
+.nx-book-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text-2)}
+.nx-book-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2.2rem,4.6vw,4rem);line-height:.95;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #fff}
+.nx-book-hint{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+.nx-book-hint span{display:inline-block;animation:nx-bob 1.6s ease-in-out infinite}
+@keyframes nx-bob{50%{transform:translateY(4px)}}
+.is-book .nx-page{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.is-book .nx-page-front,.is-book .nx-page-back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.is-book .nx-page-front{border-radius:0 16px 16px 0;background:linear-gradient(90deg,#0a0a0a,#121212 8%,#111 100%)}
+.is-book .nx-page-back{display:flex;flex-direction:column;justify-content:space-between;padding:2.6rem;transform:rotateY(180deg);border-radius:16px 0 0 16px;
+  background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.06),transparent 60%),linear-gradient(270deg,#0a0a0a,#121212 8%,#0f0f0f)}
+.nx-book-num{font-family:var(--font-display);font-weight:900;font-size:clamp(5rem,12vw,10rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.nx-book-cat{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2)}
+/* spine shading, the sheen of a page mid-turn, and the shadow it casts on the page below */
+.is-book .nx-page-front::after,.is-book .nx-page-back::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4}
+.is-book .nx-page-front::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 12%),
+  linear-gradient(100deg,transparent 30%,rgba(255,255,255,calc(var(--sheen,0) * .22)) 60%,transparent 85%)}
+.is-book .nx-page-back::after{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0) 12%),
+  linear-gradient(260deg,transparent 30%,rgba(255,255,255,calc(var(--sheen,0) * .18)) 60%,transparent 85%)}
+.is-book .nx-page-front::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:linear-gradient(90deg,rgba(0,0,0,var(--cast,0)),rgba(0,0,0,calc(var(--cast,0) * .35)) 55%,rgba(0,0,0,0))}
+.is-book .nx-page .featured-card{height:100%;display:flex;flex-direction:column;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1!important}
+.is-book .nx-page .featured-card::before{display:none}
+.is-book .nx-page .fc-img{flex:1 1 auto;aspect-ratio:auto!important;min-height:0;border-radius:0!important}
+.is-book .nx-page .fc-body{flex:0 0 auto;padding:1.6rem 2rem 2rem}
+.is-book .nx-page .fc-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.is-book .nx-book-dots{display:flex;justify-content:center;gap:8px;margin-top:1.6rem}
+.nx-book-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .35s var(--ease),background .35s}
+.nx-book-dots i.on{width:22px;background:#fff}
+@media(max-width:800px){
+  .is-book .nx-book-spread{height:min(560px,72vh);perspective:1600px}
+  .is-book .nx-book-spread::before{left:0;border-radius:16px}
+  .is-book .nx-book-cover{display:none}
+  .is-book .nx-page{left:0;width:100%}
+  .is-book .nx-page-front{border-radius:16px}
+  .is-book .nx-page-back{border-radius:16px;padding:1.6rem}
+  .is-book .nx-page .fc-body{padding:1.2rem 1.3rem 1.4rem}
+  .is-book .nx-page .fc-body h3{font-size:1.1rem}
+  .nx-book.is-book{height:calc(100vh + var(--turns,2) * 60vh)}
+}
+
+/* ---------- 3. flashlight ---------- */
+.nx-flash{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.nx-flash.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+.nx-flash-dark{position:absolute;inset:0;
+  background:radial-gradient(circle var(--fr,200px) at var(--fx,50%) var(--fy,50%),rgba(0,0,0,0) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.45) 58%,rgba(0,0,0,.9) 82%,rgba(0,0,0,.975) 100%)}
+.nx-flash-glow{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(circle calc(var(--fr,200px) * .95) at var(--fx,50%) var(--fy,50%),rgba(255,248,232,.11),rgba(255,248,232,.04) 50%,transparent 72%)}
+.nx-flash.flicker .nx-flash-glow,.nx-flash.flicker .nx-flash-dark{animation:nx-flicker .7s steps(1,end)}
+@keyframes nx-flicker{0%{opacity:.2}12%{opacity:1}18%{opacity:.35}26%{opacity:1}34%{opacity:.7}42%{opacity:1}}
+.nx-flash-exit{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9001;display:inline-flex;align-items:center;gap:.55rem;
+  padding:.7rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;font:600 .72rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
+.nx-flash-exit kbd{font:500 .62rem/1 var(--mono);padding:.25rem .4rem;border-radius:5px;border:1px solid rgba(255,255,255,.3);color:var(--text-2)}
+html.nx-flash-on .nx-flash-exit{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .4s var(--ease)}
+.nx-flash-exit:hover{background:#fff;color:#000}
+.nx-flash-exit:hover kbd{color:#000;border-color:rgba(0,0,0,.3)}
+@media(hover:none){.nx-flash-exit kbd{display:none}}
+
+/* ---------- effects panel ---------- */
+.nx-panel{position:fixed;z-index:9500;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:.6rem;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(14,14,14,.78);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease)}
+.nx-panel.open{opacity:1;transform:none}
+.nx-panel-head{display:flex;align-items:center;justify-content:space-between;padding:.4rem .6rem .7rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.nx-panel-close{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}
+.nx-switch{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .7rem;border-radius:12px;cursor:pointer;position:relative}
+.nx-switch:hover{background:rgba(255,255,255,.05)}
+.nx-switch.master{border-bottom:1px solid rgba(255,255,255,.08);border-radius:12px 12px 0 0;margin-bottom:.3rem}
+.nx-switch b{display:block;font-size:.85rem;font-weight:600;color:#fff}
+.nx-switch small{display:block;font-size:.72rem;color:var(--text-2);margin-top:.15rem}
+.nx-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.nx-switch i{flex:0 0 auto;width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.14);position:relative;transition:background .25s}
+.nx-switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#bbb;transition:transform .3s var(--ease),background .25s}
+.nx-switch input:checked+i{background:#fff}
+.nx-switch input:checked+i::after{transform:translateX(16px);background:#000}
+.nx-switch input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.nx-switch.off{opacity:.45;cursor:default}
+.nx-panel-note{font-size:.72rem;color:var(--text-2);padding:.5rem .7rem 0;margin:0}
+
+/* ---------- accessibility + low-power fallbacks ---------- */
+@media(prefers-reduced-motion:reduce){
+  .nx-book-hint span{animation:none}
+  .site-header .nav{transition:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .site-header .nav{background:rgba(14,14,14,.94)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
+}
+html.nx-low .site-header .nav{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media print{.nx-sky,.nx-silk,.nx-liquid,.nx-ripple,.nx-flash,.nx-flash-exit,.nx-trail,.nx-panel{display:none!important}}

@@ -4,7 +4,9 @@
 {{ $qimg := "/images/covers/quote-band-v2.jpg" }}
 <section class="section-tight">
     <div class="container">
-        <div class="quote-band reveal">
+        {{ $trail := slice }}
+        {{ range first 12 (where site.RegularPages "Section" "posts") }}{{ with .Params.image }}{{ $trail = $trail | append . }}{{ end }}{{ end }}
+        <div class="quote-band reveal" data-fx-trail data-trail-images="{{ delimit $trail "|" }}">
             <img class="qbg" src="{{ $qimg }}" alt="" aria-hidden="true" loading="lazy" width="1600" height="900">
             <div class="quote-inner">
                 <span class="quote-mark" aria-hidden="true">“</span>

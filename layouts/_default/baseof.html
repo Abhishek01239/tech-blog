@@ -5,6 +5,8 @@
     {{ with .Params.image }}{{ $img = . }}{{ end }}
     {{ if and $img (not (hasPrefix $img "http")) }}{{ $img = $img | absURL }}{{ end }}
     <meta charset="UTF-8">
+    {{/* Glass-shatter hand-off: cover the first paint with frosted glass when arriving via a shattered link (see /js/fx/shatter.js). */}}
+    <script>(function(){try{var s=sessionStorage.getItem('nx-shatter');if(!s)return;var o=JSON.parse(s);if(Date.now()-o.t<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nx-shatter-in');else sessionStorage.removeItem('nx-shatter')}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ if .IsHome }}{{ .Site.Title }} — Hands-on guides to AI, automation, DevOps and security{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
@@ -52,6 +54,7 @@
     <link rel="stylesheet" href="/css/glass.css?v=3">
     <link rel="stylesheet" href="/css/ads.css?v=3">
     <link rel="stylesheet" href="/css/mono.css?v=1">
+    <link rel="stylesheet" href="/css/fx.css?v=1">
     {{ if eq .Layout "vuln-watch" }}<link rel="stylesheet" href="/css/vuln-watch.css">{{ end }}
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"{{ .Site.Title }}","url":"{{ .Site.BaseURL }}","description":"{{ .Site.Params.description }}"}
@@ -87,11 +90,13 @@
     <script type="application/ld+json">{{ $tool | jsonify | safeJS }}</script>
     {{ end }}
 </head>
-<body{{ if .IsHome }} class="home-page"{{ end }}>
+<body{{ if .IsHome }} class="home-page" data-fx-sky{{ end }}>
     {{ partial "bg.html" . }}
     {{ partial "nav.html" . }}
     <main>{{ block "main" . }}{{ end }}</main>
     {{ partial "footer.html" . }}
+    <script src="/js/fx/core.js?v=1" defer></script>
+    <script src="/js/fx/shatter.js?v=1" defer></script>
     <script src="/js/nexivo.js" defer></script>
     {{ if .IsHome }}<script src="/js/nexivo-3d.js" defer></script>{{ end }}
     <script>
