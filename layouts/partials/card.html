@@ -7,15 +7,17 @@
 {{ $priority := .priority | default false }}
 {{ $loading := cond $priority "eager" "lazy" }}
 {{ $img := $page.Params.image | default "" }}
+{{ $i480 := partial "img.html" (dict "src" $img "w" 480) }}
+{{ $i800 := partial "img.html" (dict "src" $img "w" 800) }}
 {{ $cat := index ($page.Params.categories | default slice) 0 | default "Tech" }}
 {{ $desc := $page.Description | default ($page.Summary | plainify | truncate 140) }}
 
 {{ if eq $size "lg" }}
 <a class="card featured-card reveal" href="{{ $page.Permalink }}">
     <div class="fc-img">
-        <img class="card-img" src="{{ $img }}" alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
+        <img class="card-img" src="{{ $i800 }}"{{ if ne $i480 $i800 }} srcset="{{ $i480 }} 480w, {{ $i800 }} 800w" sizes="(max-width: 800px) 92vw, 33vw"{{ end }} alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
              {{ if $priority }}fetchpriority="high"{{ end }}
-             width="800" height="500" data-img="{{ $img }}"
+             width="800" height="500" data-img="{{ $i800 }}"
              onerror="this.onerror=null;fallbackImg(this)">
     </div>
     <div class="fc-body">
@@ -32,9 +34,9 @@
 {{ else }}
 <a class="latest-item reveal" href="{{ $page.Permalink }}">
     <div class="latest-thumb">
-        <img src="{{ $img }}" alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
+        <img src="{{ $i480 }}" alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
              {{ if $priority }}fetchpriority="high"{{ end }}
-             width="296" height="185" data-img="{{ $img }}"
+             width="296" height="185" data-img="{{ $i480 }}"
              onerror="this.onerror=null;fallbackImg(this)">
     </div>
     <div class="latest-body">

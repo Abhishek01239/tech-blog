@@ -5,12 +5,12 @@
 {{ $more := first 3 (after 9 $posts) }}
 
 {{/* ============ HERO ============ */}}
-<section class="hero home-hero">
+<section class="hero home-hero" data-fx-silk>
     <div class="container">
         <div class="hero-grid">
             <div class="hero-copy reveal">
                 <span class="hero-cat">Built, tested, written up</span>
-                <h1>Build. Automate. <em>Secure.</em></h1>
+                <h1 data-fx-type>Build. Automate. <em>Secure.</em></h1>
                 <p class="hero-desc">Guides from real projects in AI, automation and DevOps, with code that <strong>actually ran</strong>.</p>
                 <div class="hero-cta">
                     <a href="#stories" class="cta-circle"><span aria-hidden="true">→</span>Read the guides</a>
@@ -36,7 +36,7 @@
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Start here</span>
-            <h2>Featured Guides</h2>
+            <h2 data-fx-type>Featured Guides</h2>
             <p>Long-form walkthroughs of things I have built, broken and fixed.</p>
         </div>
         <div class="featured-grid reveal-stagger">
@@ -51,7 +51,7 @@
         <div class="tool-band reveal">
             <div>
                 <span class="eyebrow">Live tool</span>
-                <h2>Vulnerability Watch</h2>
+                <h2 data-fx-type>Vulnerability Watch</h2>
                 <p>Every critical and high-severity CVE published in the last 14 days, pulled straight from the NIST National Vulnerability Database and refreshed whenever you open it.</p>
             </div>
             <a class="btn btn-outline" href="/vuln-watch/">Open the tracker</a>
@@ -66,7 +66,7 @@
             <div>
                 <div class="section-head reveal">
                     <span class="eyebrow">Recently published</span>
-                    <h2>Latest Guides</h2>
+                    <h2 data-fx-type>Latest Guides</h2>
                     <p>Every code sample is run before it is published, and sources are linked at the end.</p>
                     <nav class="topic-row" aria-label="Browse by topic">
                         <span class="topic-label">Browse by topic</span>
@@ -95,7 +95,7 @@
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Keep exploring</span>
-            <h2>More from {{ site.Title }}</h2>
+            <h2 data-fx-type>More from {{ site.Title }}</h2>
             <p>More guides, experiments and lessons learned.</p>
         </div>
     </div>

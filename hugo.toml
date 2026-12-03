@@ -81,3 +81,19 @@ enableRobotsTXT = true
 
 [pagination]
   pagerSize = 12
+
+# static/css and static/js are also mounted as assets so the base template can bundle,
+# minify and fingerprint them (the files stay reachable at their old /css and /js URLs too).
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/css"
+    target = "assets/css"
+  [[module.mounts]]
+    source = "static/js"
+    target = "assets/js"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"

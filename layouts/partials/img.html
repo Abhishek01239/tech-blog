@@ -1,0 +1,18 @@
+{{/* Returns a resized WebP URL for a site image, or the original URL when it cannot be processed.
+     Usage: {{ partial "img.html" (dict "src" "/images/x.jpg" "w" 800) }}
+     Processed copies are cached in Hugo's image cache, so only new images cost build time. */}}
+{{ $src := .src | default "" }}
+{{ $w := .w | default 800 }}
+{{ $out := $src }}
+{{ if hasPrefix $src "/images/" }}
+  {{ with resources.Get (strings.TrimPrefix "/" $src) }}
+    {{ if in (slice "jpeg" "png") .MediaType.SubType }}
+      {{ if gt .Width $w }}
+        {{ $out = (.Resize (printf "%dx webp q76" $w)).RelPermalink }}
+      {{ else }}
+        {{ $out = (.Process "webp q76").RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

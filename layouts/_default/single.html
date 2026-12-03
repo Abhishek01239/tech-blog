@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $img := .Params.image | default "" }}
 {{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "posts") "Tech" site.Title) }}
-<article class="container" style="padding-top: 9.5rem;">
+<article class="container" style="padding-top: clamp(6.5rem, 12vw, 9.5rem);"{{ if eq .Section "posts" }} data-fx-liquid{{ end }}>
     <div class="article-head reveal">
         <span class="fc-cat">{{ $cat }}</span>
         <h1>{{ .Title }}</h1>
@@ -18,8 +18,9 @@
 
     {{ if $img }}
     <div class="article-hero reveal">
-        <img src="{{ $img }}" alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="800"
-             data-img="{{ $img }}" onerror="this.onerror=null;fallbackImg(this)">
+        {{ $h800 := partial "img.html" (dict "src" $img "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" $img "w" 1600) }}
+        <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="800"
+             data-img="{{ $h1600 }}" onerror="this.onerror=null;fallbackImg(this)">
     </div>
     {{ end }}
 

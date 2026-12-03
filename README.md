@@ -45,14 +45,36 @@ npx hugo --minify
 
 ## Interactive effects (`static/js/fx/`, `static/css/fx.css`)
 
-Dependency-free JavaScript, no build step.
+Dependency-free JavaScript and WebGL; no build step. `fx/core.js` decides per page and device which
+effects run, loads them lazily, shares one animation loop, and stores visitor choices from the
+nav's Effects panel in `localStorage` (`nx-fx`). `prefers-reduced-motion` starts with motion off.
 
 | Effect | File | Where |
 | --- | --- | --- |
-| Book page-turn transition | `pageturn.js` | every internal link: the page turns over and the next page is revealed underneath |
-| Book-flip section | `book.js` | home "More from Nexivo" (`data-fx-book`); scroll turns the pages |
-| Flashlight mode | `flashlight.js` | torch button in the nav, any page (Esc to exit) |
+| Book page-turn transition (default) | `pageturn.js` | every internal link |
+| Glass-shatter page transition (option in the Effects panel) | `shatter.js` (+ inline script in `baseof.html`) | every internal link |
+| Silk hero (WebGL cloth) | `silk.js` | home hero (`data-fx-silk`) |
+| Flashlight mode | `flashlight.js` | nav button, any page |
+| Liquid pour scroll | `liquid.js` | posts (`data-fx-liquid`) |
+| Pond ripples | `ripple.js` | site-wide background + card images |
+| Cursor photo trail | `trail.js` | quote band, list page heads, 404 (`data-fx-trail`) |
+| Sunset scroll | `sunset.js` | home background (`data-fx-sky`) |
+| Cursor-following type | `type.js` | headings with `data-fx-type` |
+| 3D book flip | `book.js` | home "More from Nexivo" (`data-fx-book`) |
+| Liquid-glass nav | `glassnav.js` + CSS | header |
 
-`fx/core.js` holds shared helpers and loads the book and flashlight scripts. Visitors who prefer
-reduced motion get instant navigation and a plain card grid. To remove everything, delete the two
-`fx` script tags and the `fx.css` link in `baseof.html`.
+`core.js` catches internal link clicks and hands them to the chosen transition module, which is
+fetched on idle or on the first hover over a link. Heavy effects (silk, ripples, photo trails) start
+on idle; ripples and photo trails are skipped on touch screens.
+
+### Loading speed
+
+- `baseof.html` bundles all site CSS (and `core.js` + `nexivo.js`) through Hugo Pipes into one
+  minified, fingerprinted file under `/bundle/`, cached for a year (`vercel.json`). `static/css`,
+  `static/js` and `static/images` are mounted as assets in `hugo.toml` for this.
+- `partials/img.html` serves resized WebP copies of `/images/...` (480/800 px on cards, 800/1600 px
+  with `srcset` on article heroes); social `og:image` still uses the original file.
+- Google Fonts load without blocking the first paint.
+
+To remove the effects, delete `fx/core.js` from the bundle in `baseof.html` and `fx.css` from the
+CSS bundle.
