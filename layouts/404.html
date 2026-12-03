@@ -1,9 +1,7 @@
 {{ define "main" }}
-{{ $trail := slice }}
-{{ range first 12 (where site.RegularPages "Section" "posts") }}{{ with .Params.image }}{{ $trail = $trail | append . }}{{ end }}{{ end }}
-<section class="container nx-404" style="padding: 13rem 0 9rem; text-align: center;" data-fx-trail data-trail-images="{{ delimit $trail "|" }}">
+<section class="container" style="padding: 13rem 0 9rem; text-align: center;">
     <span class="eyebrow">404</span>
-    <h1 data-fx-type>Page not found</h1>
+    <h1>Page not found</h1>
     <p style="color: var(--text-2); max-width: 34rem; margin: 1rem auto 2rem;">
         The page you were looking for has moved or no longer exists. Some older news articles were retired when the site refocused on hands-on guides. Try the homepage, or browse all guides.
     </p>

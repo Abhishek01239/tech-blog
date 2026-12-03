@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $img := .Params.image | default "" }}
 {{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "posts") "Tech" site.Title) }}
-<article class="container" style="padding-top: 9.5rem;"{{ if eq .Section "posts" }} data-fx-liquid{{ end }}>
+<article class="container" style="padding-top: 9.5rem;">
     <div class="article-head reveal">
         <span class="fc-cat">{{ $cat }}</span>
         <h1>{{ .Title }}</h1>
