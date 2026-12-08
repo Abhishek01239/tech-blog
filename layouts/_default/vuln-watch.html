@@ -6,6 +6,12 @@
         <p class="vuln-intro">{{ .Description }}</p>
     </header>
 
+    <section class="vuln-framing article-body reveal" style="max-width: 760px;">
+        <p><strong>What this page is.</strong> A snapshot of recent CVE records from the U.S. National Vulnerability Database (NVD), shown with their original NVD descriptions so you can scan them in one place. Descriptions are NVD's words, not Nexivo's. Snapshot date: 30 November 2026 — this page is not live data and is refreshed only when a new snapshot is generated.</p>
+        <p><strong>How to use it.</strong> Check the severity score and whether a CVE affects software you run; a high score alone does not mean you are affected. Follow the NVD link on each row for the authoritative record, and check your vendor for a patch. The CVE-2017-20292 row appears here because it was included in the source snapshot, not because it is a new November 2026 vulnerability.</p>
+        <p>For how Nexivo builds with the NVD API, see <a href="/posts/build-free-cve-tracker-nvd-api/">"Build a Free CVE Tracker With the NVD API"</a>.</p>
+    </section>
+
     <div class="vuln-controls" role="search">
         <label class="vuln-field">
             <span>Severity</span>
