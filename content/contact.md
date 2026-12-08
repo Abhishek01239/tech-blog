@@ -1,24 +1,24 @@
 ---
 title: "Contact"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-08
 draft: false
 description: "Contact Nexivo — corrections, tips, and advertising inquiries."
 ---
 
 ## Contact Nexivo
 
-We read everything that comes in. For the fastest response, use the address that matches your reason for writing.
+I read everything that comes in. For the fastest response, use the address that matches your reason for writing.
 
 ### Corrections and feedback
 
-Spotted an error, an outdated fact, or something that needs context? Tell us which article and what should change.
+Spotted an error, an outdated fact, or something that needs context? Tell me which article and what should change.
 
 **Email:** jaiswarabhishek12@gmail.com
 
-### News tips
+### Corrections and suggestions
 
-Have a document, a leak, or a story we should be covering? Send it over. If you need to correspond anonymously, say so in your first message and we will work out a channel.
+Found an error in an article, or have a topic you would like Nexivo to cover with original, project-based work? Send it here. Nexivo is a one-person technical publication, not a news site, and does not publish rewrites of other outlets' reporting.
 
 **Email:** jaiswarabhishek12@gmail.com
 
@@ -41,6 +41,6 @@ Broken page, bad link, or something not rendering correctly on your device? Incl
 
 ### Response time
 
-We aim to reply within 2–3 business days. Corrections are prioritised and usually handled faster.
+I aim to reply within 2–3 business days. Corrections are prioritised and usually handled faster.
 
-For how we handle your information, see our [Privacy Policy](/privacy/); for the terms of use, see [Terms of Service](/terms/).
+For how Nexivo handles your information, see our [Privacy Policy](/privacy/); for the terms of use, see [Terms of Service](/terms/).
