@@ -1,10 +1,12 @@
 ---
 title: "Editorial Policy"
 date: 2026-10-01
-lastmod: 2026-11-27
+lastmod: 2026-12-08
 draft: false
 description: "How Nexivo chooses topics, researches and checks articles, uses AI tools, and handles corrections."
 ---
+
+*Last updated: December 8, 2026*
 
 ## Independence
 
