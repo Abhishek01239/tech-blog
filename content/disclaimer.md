@@ -1,12 +1,12 @@
 ---
 title: "Disclaimer"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-08
 draft: false
 description: "Disclaimer for Nexivo."
 ---
 
-*Last updated: November 15, 2026*
+*Last updated: December 8, 2026*
 
 ## General information
 
@@ -14,7 +14,7 @@ Everything on Nexivo is published for general information and education. It is n
 
 ## Not financial or investment advice
 
-Our coverage of markets, cryptocurrencies, company funding, and valuations is reporting, not recommendation. Nothing on the Site is an offer, solicitation, or recommendation to buy or sell any asset or security. Crypto assets in particular are volatile and carry a high risk of loss. Always do your own research and consult a licensed adviser.
+Nothing on the Site is financial or investment advice, and nothing here is an offer, solicitation, or recommendation to buy or sell any asset or security. Always do your own research and consult a licensed adviser.
 
 ## How articles are produced
 
@@ -30,7 +30,7 @@ We link to primary sources and other publications. We do not control those sites
 
 ## Advertising
 
-The Site carries advertising served by Google AdSense. Ads are selected automatically by Google and its partners. Their appearance does not constitute an endorsement by Nexivo, and we are not responsible for the products or services advertised.
+Nexivo has a Google AdSense account, but no Google ads are currently displayed on this site while consent management is being set up. See the Privacy Policy for the current advertising and cookies position. Ads, when shown, are selected automatically by Google and its partners. Their appearance does not constitute an endorsement by Nexivo, and we are not responsible for the products or services advertised.
 
 ## Professional and legal reliance
 
