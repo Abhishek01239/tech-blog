@@ -1,12 +1,12 @@
 ---
 title: "Terms of Service"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-08
 draft: false
 description: "Terms of Service for Nexivo."
 ---
 
-*Last updated: November 15, 2026*
+*Last updated: December 8, 2026*
 
 ## Acceptance of terms
 
@@ -29,11 +29,11 @@ We work to report accurately and to attribute claims to their sources, but the S
 
 ## No professional advice
 
-Nothing on the Site is financial, investment, legal, or medical advice. This applies in particular to coverage of markets, crypto assets, and company funding. Do your own research and consult a qualified professional before acting on anything you read here.
+Nothing on the Site is financial, investment, legal, or medical advice. Do your own research and consult a qualified professional before acting on anything you read here.
 
 ## Advertising
 
-The Site displays advertising through Google AdSense. Ads are selected by Google and its partners, not by us, and their presence is not an endorsement of the advertised product or service. Our [Privacy Policy](/privacy/) explains the cookies involved and how to control them.
+Nexivo has a Google AdSense account, but no Google ads are currently displayed on this site while consent management is being set up. See the Privacy Policy for the current advertising and cookies position.
 
 ## Third-party links
 
