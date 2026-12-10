@@ -29,13 +29,19 @@ like a different room every time.
 
 ## The wallpapers
 
-All eight are landscape 16:9 at 2048 × 1152 pixels. That is the
-resolution the image generator produced; they are **not true 4K
-(3840 × 2160)**, so on a very large 4K monitor they will be upscaled
-by your system and may look slightly softer than a native 4K photo.
-On a standard 1080p or 1440p laptop or desktop screen they look
-sharp. Click any image to open the full file, then use the download
-link underneath it.
+Every wallpaper in this collection comes in two sizes:
+
+- **4K — 3840 × 2160.** For laptops and monitors. The originals were
+  generated at 2048 × 1152, so the 4K files are **AI-upscaled** with
+  Real-ESRGAN rather than native 4K. They are sharper than letting your
+  screen stretch the original, but they are not the same as a 4K
+  photograph.
+- **HD — 2048 × 1152.** The original file, a smaller download.
+
+Tap any image to see it full screen, then use the download buttons
+underneath it. These are landscape wallpapers for laptops and desktops;
+for portrait wallpapers made for phones, see the
+[phone section](/phone/).
 
 ### 1. Golden Peak
 
@@ -45,8 +51,6 @@ A single snow-capped peak catching the last amber light, with mist in
 the valley below. Best for: a clean desktop where you want one strong
 focal point and plenty of empty sky for icons.
 
-[Download Golden Peak](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-01.jpg)
-
 ### 2. Layered Ridges
 
 ![Layered mountain ridges fading into golden haze at sunset, with a low warm sun](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-02.jpg)
@@ -54,8 +58,6 @@ focal point and plenty of empty sky for icons.
 Ridge after ridge fading into golden haze, with the sun low on the
 horizon. Best for: ultrawide-feeling desktops and anyone who finds a
 single peak too stark — the layers give the eye somewhere to travel.
-
-[Download Layered Ridges](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-02.jpg)
 
 ### 3. Mountain Lake
 
@@ -65,8 +67,6 @@ A still lake reflecting one peak, in warm evening light. Best for:
 dual-monitor setups — the reflection makes the image feel balanced
 even when it is split across two screens.
 
-[Download Mountain Lake](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-03.jpg)
-
 ### 4. Lone Pine
 
 ![A lone pine tree on a rocky mountain slope at golden hour, with fog in the valley](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-04.jpg)
@@ -74,8 +74,6 @@ even when it is split across two screens.
 One pine tree on a rocky slope, fog rolling through the valley
 behind it. Best for: a minimal setup — the tree sits to one side,
 leaving the other half of the screen clear.
-
-[Download Lone Pine](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-04.jpg)
 
 ### 5. Golden Valley
 
@@ -85,8 +83,6 @@ A valley with a river catching the golden light, sunbeams through
 soft cloud. Best for: brighter desktops — this is the warmest image
 in the set, and it pairs well with light-mode themes.
 
-[Download Golden Valley](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-05.jpg)
-
 ### 6. Snow Range at Dawn
 
 ![A snow-covered mountain range under a soft golden dawn sky with gentle pink clouds](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-06.jpg)
@@ -95,8 +91,6 @@ A snow-covered range under a soft dawn sky, the calmest image in the
 collection. Best for: work desktops — the pale, even tones are easy
 on the eyes during long sessions.
 
-[Download Snow Range at Dawn](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-06.jpg)
-
 ### 7. Meadow Peak
 
 ![A mountain meadow at golden hour with soft grass in the foreground and a distant amber peak](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-07.jpg)
@@ -104,8 +98,6 @@ on the eyes during long sessions.
 A meadow in the foreground, one distant peak glowing amber. Best for:
 laptops — the foreground grass gives the image depth on a smaller
 screen, where flatter images can feel empty.
-
-[Download Meadow Peak](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-07.jpg)
 
 ### 8. Sunset Silhouette
 
@@ -116,16 +108,14 @@ from deep orange to soft violet. Best for: evening use and dark-mode
 desktops — the darker tones sit comfortably next to dark taskbars
 and docks.
 
-[Download Sunset Silhouette](/images/wallpapers/minimal-mountains/minimal-mountains-golden-peak-08.jpg)
-
 ## What size and device is each one for?
 
 | | |
 | --- | --- |
-| **Size** | 2048 × 1152 px, 16:9 landscape |
-| **Best on** | Desktop and laptop screens (1080p and 1440p) |
-| **Not ideal for** | Phones — these are landscape images, so on a phone you will need to crop the sides or let the phone zoom in; and very large 4K monitors, where they are upscaled rather than native 4K |
-| **File type** | JPG, roughly 200–400 KB each |
+| **4K** | 3840 × 2160 px, 16:9, AI-upscaled — laptops, 1080p, 1440p and 4K monitors |
+| **HD original** | 2048 × 1152 px, 16:9 — smaller download for laptops |
+| **Not ideal for** | Phones — these are landscape images; use the [phone section](/phone/) instead |
+| **File type** | JPG — about 0.4–1.6 MB (4K), 200–400 KB (HD) |
 
 ## How to set one as your wallpaper
 
@@ -141,7 +131,8 @@ the image in Finder and choose **Set Desktop Picture**.
 **Android:** Download the image, open it in your gallery app, tap
 the menu, and choose **Set as wallpaper**. Because the image is
 landscape, choose the **home screen** and position the crop on the
-part you like best.
+part you like best — or pick a portrait wallpaper from the
+[phone section](/phone/).
 
 **iPhone:** Download the image, open it in Photos, tap **Share →
 Use as Wallpaper**. Pinch to zoom and drag to frame the peak or

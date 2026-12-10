@@ -1,0 +1,78 @@
+# Makes a 4K copy (3840x2160, AI-upscaled) of every laptop/desktop wallpaper that
+# doesn't have one yet, then commits them back to main. Phone wallpapers
+# (static/images/wallpapers/phone/) are left exactly as uploaded.
+# Runs whenever a new image lands in static/images/wallpapers/, or by hand from the Actions tab.
+name: Make 4K laptop wallpapers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/images/wallpapers/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-4k
+  cancel-in-progress: false
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Any laptop wallpapers missing a 4K copy?
+        id: check
+        run: |
+          missing=0
+          while IFS= read -r f; do
+            base="${f%.*}"
+            case "$base" in *-4k|*-phone) continue;; esac
+            [ -f "${base}-4k.jpg" ] || { echo "may need 4K: $f"; missing=$((missing+1)); }
+          done < <(find static/images/wallpapers -path static/images/wallpapers/phone -prune -o -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print)
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.missing != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/make-4k.yml
+
+      - name: Install CPU-only PyTorch and the upscaler
+        if: steps.check.outputs.missing != '0'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install spandrel pillow numpy
+
+      - name: Cache Real-ESRGAN weights
+        if: steps.check.outputs.missing != '0'
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: realesrgan-x2plus-v0.2.1
+
+      - name: Download Real-ESRGAN weights
+        if: steps.check.outputs.missing != '0'
+        run: |
+          mkdir -p models
+          [ -f models/RealESRGAN_x2plus.pth ] || curl -sfL -o models/RealESRGAN_x2plus.pth \
+            https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+
+      - name: Make 4K copies
+        if: steps.check.outputs.missing != '0'
+        run: python scripts/make_4k.py
+
+      - name: Commit the new versions
+        if: steps.check.outputs.missing != '0'
+        run: |
+          git config user.name "nexivo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/images/wallpapers
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          git commit -m "Add 4K copies of new laptop wallpapers"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

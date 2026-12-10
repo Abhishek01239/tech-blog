@@ -8,13 +8,17 @@
 <section class="page-banner{{ if $hero }} has-img{{ end }}">
     {{ with $hero }}
     {{ $b800 := partial "img.html" (dict "src" . "w" 800) }}{{ $b1600 := partial "img.html" (dict "src" . "w" 1600) }}
-    <img class="banner-img" src="{{ $b1600 }}" srcset="{{ $b800 }} 800w, {{ $b1600 }} 1600w" sizes="100vw" alt="" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+    {{ $bp := printf "%s-phone.jpg" (strings.TrimSuffix ".jpg" .) }}
+    <picture>
+        {{ if resources.Get (strings.TrimPrefix "/" $bp) }}<source media="(max-width: 700px)" srcset="{{ partial "img.html" (dict "src" $bp "w" 720) }}">{{ end }}
+        <img class="banner-img" src="{{ $b1600 }}" srcset="{{ $b800 }} 800w, {{ $b1600 }} 1600w" sizes="100vw" alt="" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
     {{ end }}
     <div class="container banner-inner">
         <span class="eyebrow">{{ if eq .Kind "term" }}Style{{ else if eq .Kind "taxonomy" }}Browse{{ else }}Collections{{ end }}</span>
         <h1>{{ .Title }}{{ if eq .Kind "term" }} wallpapers{{ end }}</h1>
         <p>{{ with .Description }}{{ . }}{{ else }}Free wallpaper collections on {{ site.Title }}.{{ end }}</p>
-        {{ with $hero }}<a class="btn" href="{{ . }}" download="nexivo-{{ path.Base . }}">Download this cover</a>{{ end }}
+        {{ with $hero }}<div class="banner-actions">{{ partial "dl-pair.html" (dict "src" . "label" "this cover") }}</div>{{ end }}
     </div>
 </section>
 <div class="container">

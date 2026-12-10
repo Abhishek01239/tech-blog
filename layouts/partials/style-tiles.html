@@ -1,18 +1,20 @@
-{{/* Browse-by-style tiles. Uses images/wallpapers/<slug>/<slug>-hero.jpg when it exists. */}}
-{{ $styles := slice "nature" "minimal" "abstract" "space" "galaxy" "mountain" "streets" "planets" "aliens" "ocean" "forest" "desert" "city-nights" "sunset" "winter" "animals" "anime-inspired" "3d-cartoon" }}
+{{/* Browse-by-style tiles (styles from data/styles.toml). Cover = <slug>-hero.jpg, else the newest collection cover.
+     Links go to the laptop page; on phones the inline script swaps them to the phone page. */}}
 <div class="style-grid">
-{{ range $styles }}
-  {{ $slug := . }}
-  {{ with site.GetPage (printf "/categories/%s" $slug) }}
+{{ range hugo.Data.styles.list }}
+  {{ $slug := .slug }}{{ $title := .title }}
   {{ $hero := printf "/images/wallpapers/%s/%s-hero.jpg" $slug $slug }}
   {{ $has := resources.Get (strings.TrimPrefix "/" $hero) }}
-  {{ if not $has }}{{ with first 1 .Pages }}{{ with index . 0 }}{{ with .Params.image }}{{ $hero = . }}{{ $has = resources.Get (strings.TrimPrefix "/" .) }}{{ end }}{{ end }}{{ end }}{{ end }}
-  {{ $n := len .Pages }}
-  <a class="style-tile{{ if not $has }} no-img{{ end }}" href="{{ .RelPermalink }}">
-    {{ if $has }}<img src="{{ partial "img.html" (dict "src" $hero "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
-    <span class="style-name">{{ .Title }}</span>
-    <span class="style-count">{{ if $n }}{{ $n }} collection{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
-  </a>
+  {{ $n := 0 }}
+  {{ with site.GetPage (printf "/categories/%s" $slug) }}
+    {{ $n = len .Pages }}
+    {{ if not $has }}{{ with first 1 .Pages }}{{ with index . 0 }}{{ with .Params.image }}{{ $hero = . }}{{ $has = resources.Get (strings.TrimPrefix "/" .) }}{{ end }}{{ end }}{{ end }}{{ end }}
   {{ end }}
+  {{ $count := add (len (partial "wp-gather.html" (dict "device" "desktop" "style" $slug))) (len (partial "wp-gather.html" (dict "device" "phone" "style" $slug))) }}
+  <a class="style-tile{{ if not $has }} no-img{{ end }}" href="/desktop/{{ $slug }}/" data-phone-href="/phone/{{ $slug }}/">
+    {{ if $has }}<img src="{{ partial "img.html" (dict "src" $hero "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
+    <span class="style-name">{{ $title }}</span>
+    <span class="style-count">{{ if $count }}{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
+  </a>
 {{ end }}
 </div>

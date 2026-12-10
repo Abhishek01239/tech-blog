@@ -1,0 +1,44 @@
+{{/* One wallpaper, shown and downloadable for ONE device.
+     Usage: {{ partial "wp-device-tile.html" (dict "w" $wallpaper "device" "phone|desktop" "eager" false) }}
+     phone   → the uploaded phone image as-is, "Download"
+     desktop → 16:9 preview, "Download 4K" (3840×2160, once the workflow has made it) + "HD" */}}
+{{ $wp := .w }}{{ $device := .device | default "desktop" }}{{ $eager := .eager | default false }}
+{{ $src := $wp.src }}
+{{ $base := strings.TrimSuffix (path.Ext $src) $src }}{{ $name := path.Base $base }}
+{{ $w := 2048 }}{{ $h := 1152 }}{{ $kb := 0 }}
+{{ with resources.Get (strings.TrimPrefix "/" $src) }}{{ $w = .Width }}{{ $h = .Height }}{{ $kb = div (len .Content) 1024 }}{{ end }}
+{{ $k4 := printf "%s-4k.jpg" $base }}{{ $k4r := resources.Get (strings.TrimPrefix "/" $k4) }}
+{{ if eq $device "phone" }}
+  {{ $p360 := partial "img.html" (dict "src" $src "w" 360) }}{{ $p720 := partial "img.html" (dict "src" $src "w" 720) }}
+  <figure class="wp wp-phone">
+    <a class="wp-media" href="{{ $src }}" target="_blank" rel="noopener" style="--ar:{{ $w }}/{{ $h }}"
+       data-full="{{ $src }}" data-dl="{{ $src }}" aria-label="View {{ $wp.name }} full screen">
+      <img src="{{ $p360 }}"{{ if ne $p360 $p720 }} srcset="{{ $p360 }} 360w, {{ $p720 }} 720w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 25vw, 220px"{{ end }}
+           alt="{{ $wp.alt }}" width="{{ $w }}" height="{{ $h }}" decoding="async" {{ if $eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+      <span class="wp-badge">{{ $w }}×{{ $h }}</span>
+    </a>
+    <figcaption class="wp-cap"><a href="{{ $wp.href }}">{{ $wp.name }}</a></figcaption>
+    <div class="wp-actions"><div class="wp-set">
+      <a class="dl dl-main" href="{{ $src }}" download="nexivo-{{ $name }}.jpg">{{ partial "dl-icon.html" }}<span>Download</span>{{ if $kb }}<small>{{ $kb }} KB</small>{{ end }}</a>
+    </div></div>
+  </figure>
+{{ else }}
+  {{ $i480 := partial "img.html" (dict "src" $src "w" 480) }}{{ $i960 := partial "img.html" (dict "src" $src "w" 960) }}{{ $i1600 := partial "img.html" (dict "src" $src "w" 1600) }}
+  <figure class="wp wp-desktop">
+    <a class="wp-media" href="{{ $src }}" target="_blank" rel="noopener" style="--ar:{{ $w }}/{{ $h }}"
+       data-full="{{ $i1600 }}" data-dl="{{ with $k4r }}{{ $k4 }}{{ else }}{{ $src }}{{ end }}" aria-label="View {{ $wp.name }} full screen">
+      <img src="{{ $i960 }}" srcset="{{ $i480 }} 480w, {{ $i960 }} 960w, {{ $i1600 }} 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+           alt="{{ $wp.alt }}" width="{{ $w }}" height="{{ $h }}" decoding="async" {{ if $eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+      <span class="wp-badge">{{ if $k4r }}4K{{ else }}HD{{ end }}</span>
+    </a>
+    <figcaption class="wp-cap"><a href="{{ $wp.href }}">{{ $wp.name }}</a></figcaption>
+    <div class="wp-actions"><div class="wp-set">
+      {{ with $k4r }}
+      <a class="dl dl-main" href="{{ $k4 }}" download="nexivo-{{ $name }}-4k.jpg">{{ partial "dl-icon.html" }}<span>Download 4K</span><small>3840×2160 · {{ div (len .Content) 1024 }} KB</small></a>
+      <a class="dl dl-alt" href="{{ $src }}" download="nexivo-{{ $name }}.jpg"><span>HD</span><small>{{ $w }}×{{ $h }}</small></a>
+      {{ else }}
+      <a class="dl dl-main" href="{{ $src }}" download="nexivo-{{ $name }}.jpg">{{ partial "dl-icon.html" }}<span>Download</span><small>{{ $w }}×{{ $h }}{{ if $kb }} · {{ $kb }} KB{{ end }}</small></a>
+      {{ end }}
+    </div></div>
+  </figure>
+{{ end }}

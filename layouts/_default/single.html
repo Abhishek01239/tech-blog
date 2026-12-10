@@ -19,10 +19,14 @@
     {{ if $img }}
     <div class="article-hero">
         {{ $h800 := partial "img.html" (dict "src" $img "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" $img "w" 1600) }}
-        <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
+        {{ $cp := printf "%s-phone.jpg" (strings.TrimSuffix (path.Ext $img) $img) }}
+        <picture>
+            {{ if resources.Get (strings.TrimPrefix "/" $cp) }}<source media="(max-width: 700px)" srcset="{{ partial "img.html" (dict "src" $cp "w" 720) }}">{{ end }}
+            <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
+        </picture>
         {{ if eq .Section "wallpapers" }}
         <div class="hero-actions">
-            <a class="btn" href="{{ $img }}" download="nexivo-{{ path.Base $img }}">Download cover</a>
+            {{ partial "dl-pair.html" (dict "src" $img "label" "cover") }}
             <a class="btn btn-ghost" href="#the-wallpapers">See all wallpapers ↓</a>
         </div>
         {{ end }}

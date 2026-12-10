@@ -1,0 +1,10 @@
+{{/* One page per style, generated from data/styles.toml (Hugo content adapter). */}}
+{{ range hugo.Data.styles.list }}
+  {{ $.AddPage (dict
+      "kind" "page"
+      "path" .slug
+      "title" (printf "%s laptop & desktop wallpapers" .title)
+      "params" (dict "style" .slug "styleTitle" .title "description" (replace "Free AI-generated {t} laptop and desktop wallpapers in 16:9, with 4K (AI-upscaled) and HD downloads." "{t}" .title))
+      "content" (dict "mediaType" "text/markdown" "value" "")
+  ) }}
+{{ end }}

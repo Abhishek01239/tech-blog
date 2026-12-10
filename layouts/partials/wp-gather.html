@@ -1,0 +1,51 @@
+{{/* Wallpapers for one device section, newest first.
+     Usage: partial "wp-gather.html" (dict "device" "phone|desktop" "style" "galaxy")   (style "" = all)
+
+     Phone:   every image you upload to static/images/wallpapers/phone/<style>/
+     Desktop: every image you upload to static/images/wallpapers/desktop/<style>/,
+              then the (landscape) images from collection posts in that style,
+              then the style's cover image.
+     Newest first = file names sorted Z→A, so start names with the date:
+     2026-12-10-neon-alley.jpg → shown as "Neon Alley".
+     Returns a slice of dicts {src, alt, name, href, style}. */}}
+{{ $device := .device | default "desktop" }}
+{{ $style := .style | default "" }}
+{{ $titles := dict }}{{ range hugo.Data.styles.list }}{{ $titles = merge $titles (dict .slug .title) }}{{ end }}
+{{ $out := slice }}
+
+{{/* 1. uploaded files for this device */}}
+{{ $pattern := printf "images/wallpapers/%s/%s/*" $device (cond (eq $style "") "*" $style) }}
+{{ $files := slice }}
+{{ range resources.Match $pattern }}
+  {{ if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (not (strings.HasSuffix .Name "-4k.jpg")) }}{{ $files = $files | append . }}{{ end }}
+{{ end }}
+{{ range sort $files "Name" "desc" }}
+  {{ $parts := split (strings.TrimPrefix "/" .Name) "/" }}
+  {{ $slug := index $parts (sub (len $parts) 2) }}
+  {{ $stem := strings.TrimSuffix (path.Ext .Name) (path.Base .Name) }}
+  {{ $name := replaceRE `^\d{4}-\d{2}-\d{2}[-_]?` "" $stem | replaceRE `[-_]+` " " | title }}
+  {{ $st := index $titles $slug | default (title $slug) }}
+  {{ $out = $out | append (dict "src" (printf "/%s" (strings.TrimPrefix "/" .Name)) "alt" (printf "%s — %s %s wallpaper, AI-generated" $name $st (cond (eq $device "phone") "phone" "laptop")) "name" $name "href" (printf "/%s/%s/" $device $slug) "style" $slug) }}
+{{ end }}
+
+{{/* 2. desktop also gets the landscape images already published in collections + style covers */}}
+{{ if eq $device "desktop" }}
+  {{ $pick := slice }}
+  {{ range where site.RegularPages "Section" "wallpapers" }}
+    {{ $p := . }}{{ $ok := not $style }}
+    {{ range $p.Params.categories }}{{ if eq (urlize .) $style }}{{ $ok = true }}{{ end }}{{ end }}
+    {{ if $ok }}{{ $pick = $pick | append $p }}{{ end }}
+  {{ end }}
+  {{ range partial "wp-collect.html" (dict "pages" $pick) }}
+    {{ $out = $out | append (dict "src" .src "alt" .alt "name" .name "href" .page.RelPermalink "style" "") }}
+  {{ end }}
+  {{ range hugo.Data.styles.list }}
+    {{ if or (not $style) (eq .slug $style) }}
+      {{ $hero := printf "/images/wallpapers/%s/%s-hero.jpg" .slug .slug }}
+      {{ if resources.Get (strings.TrimPrefix "/" $hero) }}
+        {{ $out = $out | append (dict "src" $hero "alt" (printf "%s wallpaper — AI-generated" .title) "name" .title "href" (printf "/desktop/%s/" .slug) "style" .slug) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

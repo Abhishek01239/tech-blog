@@ -69,6 +69,13 @@
     {{ partial "nav.html" . }}
     <main>{{ block "main" . }}{{ end }}</main>
     {{ partial "footer.html" . }}
+    <dialog id="lb" class="lightbox" aria-label="Wallpaper preview">
+        <img alt="" decoding="async">
+        <div class="lb-bar">
+            <a class="btn" data-lb-dl href="#" download>{{ partial "dl-icon.html" }}<span>Download</span></a>
+            <button class="btn btn-ghost" type="button" data-lb-close>Close ✕</button>
+        </div>
+    </dialog>
     <script>
     /* Tiny inline script only: mobile menu, hide broken images, consent link. No effects, no libraries. */
     function fallbackImg(img){if(img.dataset.failed)return;img.dataset.failed="1";img.style.display="none";}
@@ -76,6 +83,17 @@
     function initConsentLink(){document.querySelectorAll("[data-consent-reset]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();try{if(window.googlefc&&googlefc.showRevocationMessage){googlefc.showRevocationMessage();return}}catch(err){}window.location.href="/privacy/"})})}
     /* Download feedback: the button turns green for a moment after a tap. */
     document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[download]");if(!a||a.classList.contains("done"))return;var s=a.querySelector("span"),t=s&&s.textContent;a.classList.add("done");if(s)s.textContent="Saved ✓";setTimeout(function(){a.classList.remove("done");if(s)s.textContent=t},2500)});
+    /* Device hint: highlight the matching door and point style tiles at the phone pages on phones. */
+    (function(){var ph=matchMedia("(max-width: 700px)").matches||/Android|iPhone|iPod/i.test(navigator.userAgent);var d=ph?"phone":"desktop";
+      document.querySelectorAll("[data-door="+d+"]").forEach(function(e){e.classList.add("is-yours")});
+      if(ph)document.querySelectorAll("[data-phone-href]").forEach(function(a){a.href=a.dataset.phoneHref})})();
+    /* Full-screen viewer: tap a wallpaper to see it edge to edge, with the right download for this device.
+       Without JS (or without <dialog>) the link simply opens the image file. */
+    (function(){var lb=document.getElementById("lb");if(!lb||!lb.showModal)return;var im=lb.querySelector("img"),dl=lb.querySelector("[data-lb-dl]"),mq=matchMedia("(max-width: 700px)");
+      document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".wp-media");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var ph=mq.matches&&a.dataset.fullPhone;
+        im.src=ph?a.dataset.fullPhone:a.dataset.full;im.alt=(a.querySelector("img")||{}).alt||"";lb.classList.toggle("is-phone",!!ph);
+        var f=ph?a.dataset.dlPhone:a.dataset.dl;dl.href=f;dl.setAttribute("download",f.split("/").pop().replace(/^/,"nexivo-"));dl.querySelector("span").textContent=ph?"Download for phone":(/-4k\.jpg$/.test(f)?"Download 4K":"Download");lb.showModal()});
+      lb.addEventListener("click",function(e){if(e.target===lb||e.target.closest("[data-lb-close]"))lb.close()});lb.addEventListener("close",function(){im.removeAttribute("src")})})();
     document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.fallbackHandled){t.dataset.fallbackHandled="1";fallbackImg(t)}},true);
     if(document.readyState!=="loading"){initNav();initConsentLink()}else document.addEventListener("DOMContentLoaded",function(){initNav();initConsentLink()});
     </script>

@@ -42,9 +42,9 @@ checked, and without claiming AdSense approval is guaranteed.
    - front matter: title, date, description, categories, hero image
    - an AI-generated disclosure at the top of the post
    - a short write-up of the theme and the palette
-   - one section per wallpaper: alt text, what it is best for, and
-     a download link to its file in
-     `static/images/wallpapers/<theme-slug>/`
+   - one section per wallpaper: a `### N. Name` heading, the image
+     (markdown, from `static/images/wallpapers/<theme-slug>/`) and what
+     it is best for. Download buttons are added automatically.
    - a table of the real resolution and best devices, and how to
      set the wallpaper on Windows, macOS, Android, and iPhone
    - a personal-use licence note
@@ -104,23 +104,52 @@ repository.
 - **/vuln-watch/**: the CVE tracker page still exists in the repo
   but is no longer linked from the homepage or the main menu. Decide
   whether to keep it as a free tool or retire it.
-- **True 4K**: the image generator currently returns 2048 × 1152,
-  not 3840 × 2160. Collections must state that honestly until a
-  4K-capable route is found and verified.
-- **Phone wallpapers**: current collections are landscape desktop
-  images. A portrait phone collection is a possible later addition,
-  not part of the first runs.
+- **True 4K**: the image generator returns 2048 × 1152. 4K files are
+  AI-upscaled by `scripts/make_4k.py` and must be described as
+  upscaled, not native 4K.
+- **Phone wallpapers**: uploaded separately, made in portrait, to
+  `static/images/wallpapers/phone/<style>/`.
 
-## Download buttons (automatic)
+## Phone and laptop sections
 
-Nothing extra is needed in a collection post to get download buttons:
+The site has two device sections, each with a page for every style in
+`data/styles.toml`:
 
-- Every markdown image under `/images/wallpapers/` is rendered by
-  `layouts/_default/_markup/render-image.html` as a tile with a responsive
-  WebP preview, a resolution badge and a **Download** button that saves the
-  original JPG as `nexivo-<file>.jpg`.
-- Every markdown link to a wallpaper file (e.g. `[Download Golden Peak](/images/...)`)
-  is rendered by `render-link.html` as a download button with the real size.
-- The homepage "Latest wallpapers" grid reads the images from the newest
-  collection posts (`layouts/partials/wp-collect.html`), so a new post shows
-  up there on the next build.
+- **Phone** — `/phone/` and `/phone/<style>/`
+- **Laptop & desktop** — `/desktop/` and `/desktop/<style>/`
+
+### Adding wallpapers (no post needed)
+
+Upload the file to the folder for its device and style:
+
+```
+static/images/wallpapers/phone/<style>/2026-12-10-neon-alley.jpg     → Phone › <Style>
+static/images/wallpapers/desktop/<style>/2026-12-10-neon-alley.jpg   → Laptop › <Style>
+```
+
+- `<style>` is a slug from `data/styles.toml` (e.g. `galaxy`, `city-nights`, `3d-cartoon`).
+- Start the file name with the date: the newest name sorts first, and the date is
+  dropped from the title (`2026-12-10-neon-alley.jpg` → "Neon Alley").
+- Phone images are shown and downloaded exactly as uploaded (use portrait, e.g. 1440 × 2560 or 1080 × 1920).
+- Laptop images should be landscape 16:9. Every one gets a Download button, and
+  the workflow below adds a 4K copy.
+- The Laptop section also shows the images from collection posts and each style's cover.
+- To add a new style: add a line to `data/styles.toml` and a `content/categories/<slug>/_index.md`.
+
+### 4K copies (automatic)
+
+`.github/workflows/make-4k.yml` runs on every push to `main` that touches
+`static/images/wallpapers/` (and by hand from the Actions tab). It runs
+`scripts/make_4k.py`, which upscales each landscape wallpaper smaller than 4K
+2x with Real-ESRGAN on CPU and writes `<name>-4k.jpg` (3840 × 2160) next to it,
+then commits it back to `main` (author `nexivo-bot`), which redeploys the site.
+About 2 minutes per image. Phone images are never touched. The 4K files are
+AI-upscaled and the site says so. Locally: `pip install torch spandrel pillow numpy`,
+put `RealESRGAN_x2plus.pth` in `models/`, run `python scripts/make_4k.py`.
+
+### Collection posts
+
+Embed each wallpaper as a markdown image; do **not** add separate download links.
+Tiles with the image on top (tap = full screen) and download buttons underneath
+are added automatically, and the homepage "Latest wallpapers" grid picks the
+images up on the next build.

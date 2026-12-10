@@ -1,0 +1,8 @@
+{{/* Device-aware download buttons for one image (used on covers/banners).
+     Usage: {{ partial "dl-pair.html" (dict "src" "/images/wallpapers/x/y.jpg" "label" "cover") }} */}}
+{{ $src := .src }}{{ $label := .label | default "" }}
+{{ $base := strings.TrimSuffix (path.Ext $src) $src }}{{ $name := path.Base $base }}
+{{ $k4 := printf "%s-4k.jpg" $base }}{{ $ph := printf "%s-phone.jpg" $base }}
+{{ $has4 := resources.Get (strings.TrimPrefix "/" $k4) }}{{ $hasP := resources.Get (strings.TrimPrefix "/" $ph) }}
+<a class="btn only-desktop" href="{{ if $has4 }}{{ $k4 }}{{ else }}{{ $src }}{{ end }}" download="nexivo-{{ $name }}{{ if $has4 }}-4k{{ end }}.jpg">{{ partial "dl-icon.html" }}<span>Download {{ $label }}{{ if $has4 }} · 4K{{ end }}</span></a>
+<a class="btn only-phone" href="{{ if $hasP }}{{ $ph }}{{ else }}{{ $src }}{{ end }}" download="nexivo-{{ $name }}{{ if $hasP }}-phone{{ end }}.jpg">{{ partial "dl-icon.html" }}<span>Download {{ $label }}{{ if $hasP }} for phone{{ end }}</span></a>
