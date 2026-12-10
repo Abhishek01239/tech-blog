@@ -10,9 +10,9 @@
     {{/* Glass-shatter hand-off: cover the first paint with frosted glass when arriving via a shattered link (see /js/fx/shatter.js). */}}
     <script>(function(){try{var s=sessionStorage.getItem('nx-shatter');if(!s)return;var o=JSON.parse(s);if(Date.now()-o.t<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nx-shatter-in');else sessionStorage.removeItem('nx-shatter')}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ if .IsHome }}{{ .Site.Title }} — Hands-on guides to AI, automation, DevOps and security{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }} — Free AI wallpapers, curated collections{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-    <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . ", " }}{{ else }}AI engineering, automation, DevOps, cybersecurity, developer guides{{ end }}">
+    <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . ", " }}{{ else }}AI wallpapers, free desktop wallpapers, minimal wallpapers, nature wallpapers, abstract wallpapers{{ end }}">
     <meta name="author" content="{{ or .Params.author .Site.Params.authorName }}">
     <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow, max-image-preview:large{{ end }}">
     <meta name="theme-color" content="#050505">
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="{{ .Title }}">
     <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <link rel="canonical" href="{{ .Permalink }}">
-    {{ if and .IsPage (eq .Section "posts") $img }}
+    {{ if and .IsPage (eq .Section "wallpapers") $img }}
     {{ $h800 := partial "img.html" (dict "src" .Params.image "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" .Params.image "w" 1600) }}
     <link rel="preload" as="image" href="{{ $h1600 }}"{{ if ne $h800 $h1600 }} imagesrcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" imagesizes="(max-width: 1100px) 100vw, 1100px"{{ end }} fetchpriority="high">
     {{ end }}
@@ -65,7 +65,7 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"{{ .Site.Title }}","url":"{{ .Site.BaseURL }}","description":"{{ .Site.Params.description }}"}
     </script>
-    {{ if and .IsPage (eq .Section "posts") }}
+    {{ if and .IsPage (eq .Section "wallpapers") }}
     {{ $ld := dict
         "@context" "https://schema.org"
         "@type" "Article"

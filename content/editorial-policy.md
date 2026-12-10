@@ -1,45 +1,68 @@
 ---
 title: "Editorial Policy"
 date: 2026-10-01
-lastmod: 2026-11-27
+lastmod: 2026-12-10
 draft: false
-description: "How Nexivo chooses topics, researches and checks articles, uses AI tools, and handles corrections."
+description: "How Nexivo chooses wallpaper themes, generates and checks collections, discloses AI use, and handles corrections."
 ---
 
 ## Independence
 
-Nexivo is an independent site run by [Jaiswar Abhishek](/about/). Advertisers, sponsors, and affiliate partners do not control what is covered or what is said. Sponsored material or affiliate relationships, if ever used, will be clearly disclosed on the page where they appear.
+Nexivo is an independent site run by [Jaiswar Abhishek](/about/). Advertisers, sponsors, and affiliate partners do not control what is published. Sponsored material or affiliate relationships, if ever used, will be clearly disclosed on the page where they appear.
 
 ## What gets published
 
-Nexivo publishes fewer, more useful articles rather than a high volume of news. Most articles are based on projects the author has built: the code comes from those projects, commands are run before publication, and outputs shown in articles come from actually running them. A topic is covered when there is something worth adding: a clear explanation, practical steps, hands-on testing, or a lesson learned. Rewrites of other outlets' reporting are not published, and older news-style articles were retired in November 2026.
+Nexivo publishes small, curated wallpaper collections rather than a
+high volume of images. One collection covers one theme, holds eight
+wallpapers, and arrives about every three days. A theme is chosen
+when it can be done well: nature, minimal, abstract, space,
+anime-inspired, and 3D cartoon. Bulk uploads of hundreds of images
+are not published.
 
-## Research and sourcing
+The tech blog that Nexivo used to be was retired on 10 December
+2026; its 13 guides are archived in the site's repository, not
+published here.
 
-- Primary sources come first: official announcements, documentation, security advisories, CVE records, research papers, regulatory filings, and court records.
-- When other reporting is used, it is credited and linked.
-- Sources are listed at the end of each article so readers can check them.
-- Hands-on guides are based on steps the author has actually run, and code samples are tested before publication.
+## How collections are made — and the AI disclosure
 
-## Use of AI tools
+Every wallpaper on Nexivo is **AI-generated**. That is stated on the
+homepage and on every collection page. The images are not
+photographs, do not depict real places or real people, and are not
+copies of existing artwork, characters, logos, or brands.
 
-AI tools may be used to help with research, structure, drafting and proofreading. They are not treated as a source of facts, and no article is published without the author's review. Before an article is published, the author:
+Before a collection is published, the author:
 
-1. Opens the cited sources and confirms they say what the article attributes to them.
-2. Checks names, dates, figures, version numbers, and quotations.
-3. Runs the code and commands shown, and confirms that any output in the article matches what they produce.
-4. Adds original explanation, examples, or testing from their own projects.
-5. Reviews the headline and summary so they are not misleading.
+1. Generates a small batch of images for one theme, with prompts
+   that exclude text, logos, brands, real people, and existing
+   characters.
+2. Opens every image and removes any with garbled text, distorted
+   shapes, the wrong theme, or a flaw that would look bad as a
+   wallpaper.
+3. Checks that no two images in the collection are near-duplicates
+   of each other or of an earlier collection.
+4. Writes the collection page for the images that remain: what each
+   image shows, what it is best for, its real resolution, and how
+   to set it as a wallpaper.
+5. Reviews the title and summary so they are not misleading — in
+   particular, an image is never claimed to be 4K unless it is.
 
-Articles that do not meet these checks are not published.
+Collections that do not meet these checks are not published.
 
 ## Corrections and updates
 
-Factual errors are corrected as soon as they are confirmed. Significant corrections get a dated note in the article explaining what changed. Articles that are substantially updated show an "Updated" date. To report a problem, email **jaiswarabhishek12@gmail.com** with the article URL and the evidence.
+Errors are corrected as soon as they are confirmed — a broken
+download, a wrong resolution note, or an image that should not be
+on the site. Significant corrections get a dated note on the
+collection page explaining what changed. To report a problem, email
+**jaiswarabhishek12@gmail.com** with the collection URL and the
+evidence.
 
 ## Advertising
 
-Ads, if shown, are served by Google AdSense and are visually separated from article content and labelled as advertising. Advertising does not influence coverage.
+Ads, if shown, are served by Google AdSense and are visually
+separated from collection content and labelled as advertising.
+Advertising does not influence which collections are published.
+No AdSense approval is claimed or guaranteed.
 
 ## Contact
 

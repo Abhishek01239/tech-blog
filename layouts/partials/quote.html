@@ -1,11 +1,11 @@
 {{/* Full-width cinematic quote band */}}
-{{ $quote := "If I haven't run it, I don't publish it. The bugs I hit along the way are usually the most useful part." }}
-{{ $author := "— How every Nexivo guide is written" }}
+{{ $quote := "One theme. Eight wallpapers. Nothing published without a human check." }}
+{{ $author := "— How every Nexivo collection is made" }}
 {{ $qimg := "/images/covers/quote-band-v2.jpg" }}
 <section class="section-tight">
     <div class="container">
         {{ $trail := slice }}
-        {{ range first 12 (where site.RegularPages "Section" "posts") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}
+        {{ range first 12 (where site.RegularPages "Section" "wallpapers") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}
         <div class="quote-band reveal" data-fx-trail data-trail-images="{{ delimit $trail "|" }}">
             <img class="qbg" src="{{ partial "img.html" (dict "src" $qimg "w" 1600) }}" alt="" aria-hidden="true" loading="lazy" width="1600" height="900">
             <div class="quote-inner">

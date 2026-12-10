@@ -1,13 +1,13 @@
 {{ define "main" }}
 {{ $trail := slice }}
-{{ range first 12 (where site.RegularPages "Section" "posts") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}
+{{ range first 12 (where site.RegularPages "Section" "wallpapers") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}
 <section class="container nx-404" style="padding: 13rem 0 9rem; text-align: center;" data-fx-trail data-trail-images="{{ delimit $trail "|" }}">
     <span class="eyebrow">404</span>
     <h1 data-fx-type>Page not found</h1>
     <p style="color: var(--text-2); max-width: 34rem; margin: 1rem auto 2rem;">
-        The page you were looking for has moved or no longer exists. Some older news articles were retired when the site refocused on hands-on guides. Try the homepage, or browse all guides.
+        The page you were looking for has moved or no longer exists. The tech blog that used to live here was retired on 10 December 2026, when Nexivo became a wallpaper site. Try the homepage, or browse the wallpaper collections.
     </p>
     <a class="btn btn-outline" href="/">Back to home</a>
-    <a class="btn btn-outline" href="/posts/">All guides</a>
+    <a class="btn btn-outline" href="/wallpapers/">All collections</a>
 </section>
 {{ end }}

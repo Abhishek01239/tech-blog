@@ -1,24 +1,24 @@
 ---
 title: "Contact"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-10
 draft: false
-description: "Contact Nexivo — corrections, tips, and advertising inquiries."
+description: "Contact Nexivo — corrections, wallpaper suggestions, and advertising inquiries."
 ---
 
 ## Contact Nexivo
 
-We read everything that comes in. For the fastest response, use the address that matches your reason for writing.
+I read everything that comes in. For the fastest response, use the address that matches your reason for writing.
 
 ### Corrections and feedback
 
-Spotted an error, an outdated fact, or something that needs context? Tell us which article and what should change.
+Spotted a broken download, a wrong resolution note, or an image that should not be on the site? Tell us which collection and what should change.
 
 **Email:** jaiswarabhishek12@gmail.com
 
-### News tips
+### Wallpaper suggestions
 
-Have a document, a leak, or a story we should be covering? Send it over. If you need to correspond anonymously, say so in your first message and we will work out a channel.
+Want a theme, a colour, or a mood in a future collection? Send the idea over — one theme per suggestion works best.
 
 **Email:** jaiswarabhishek12@gmail.com
 

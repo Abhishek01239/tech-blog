@@ -1,17 +1,17 @@
 {{ define "main" }}
 {{ $img := .Params.image | default "" }}
-{{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "posts") "Tech" site.Title) }}
-<article class="container" style="padding-top: clamp(6.5rem, 12vw, 9.5rem);"{{ if eq .Section "posts" }} data-fx-liquid{{ end }}>
+{{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "wallpapers") "Wallpaper" site.Title) }}
+<article class="container" style="padding-top: clamp(6.5rem, 12vw, 9.5rem);"{{ if eq .Section "wallpapers" }} data-fx-liquid{{ end }}>
     <div class="article-head reveal">
         <span class="fc-cat">{{ $cat }}</span>
         <h1>{{ .Title }}</h1>
-        {{ if eq .Section "posts" }}
+        {{ if eq .Section "wallpapers" }}
         <div class="article-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
             <span class="dot" aria-hidden="true"></span>
-            {{ with (or .Params.author site.Params.authorName) }}<span class="a-author">By <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ . }}</a></span><span class="dot" aria-hidden="true"></span>{{ end }}
+            {{ with (or .Params.author site.Params.authorName) }}<span class="a-author">Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ . }}</a></span><span class="dot" aria-hidden="true"></span>{{ end }}
             {{ if and .Lastmod (gt (.Lastmod.Sub .Date).Hours 24) }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span><span class="dot" aria-hidden="true"></span>{{ end }}
-            <span>{{ .ReadingTime }} min read</span>
+            <span>8 wallpapers · AI-generated</span>
         </div>
         {{ end }}
     </div>
@@ -36,7 +36,7 @@
 
     {{ $related := slice }}
     {{ with $cat }}
-        {{ $pool := where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice .) }}
+        {{ $pool := where (where site.RegularPages "Section" "wallpapers") "Params.categories" "intersect" (slice .) }}
         {{ $related = first 3 (where $pool "Permalink" "!=" $.Permalink) }}
     {{ end }}
     {{ with $related }}
@@ -48,10 +48,10 @@
     </aside>
     {{ end }}
 
-    {{ if eq .Section "posts" }}
+    {{ if eq .Section "wallpapers" }}
     <aside class="author-box reveal" style="padding: 1.5rem 0 2rem; border-top: 1px solid var(--border); font-size: .95rem;">
-        <p style="margin: 0 0 .5rem;"><strong>Written by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ site.Params.authorName }}</a></strong>, a B.Tech student at Parul University who builds and runs {{ site.Title }}. {{ with site.Params.authorGithub }}Code and projects on <a href="{{ . }}" rel="noopener me" target="_blank">GitHub</a>.{{ end }}</p>
-        <p style="margin: 0; opacity: .85;">Found an error? <a href="/contact/">Send a correction</a>. Read the <a href="/editorial-policy/">editorial policy</a>.</p>
+        <p style="margin: 0 0 .5rem;"><strong>Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ site.Params.authorName }}</a></strong>, a B.Tech student at Parul University who builds and runs {{ site.Title }}. Every image in this collection is AI-generated and was checked by a person before publishing. {{ with site.Params.authorGithub }}More work on <a href="{{ . }}" rel="noopener me" target="_blank">GitHub</a>.{{ end }}</p>
+        <p style="margin: 0; opacity: .85;">Spotted a problem with an image? <a href="/contact/">Send a correction</a>. Read the <a href="/editorial-policy/">editorial policy</a>.</p>
     </aside>
     {{ end }}
 
