@@ -1,16 +1,16 @@
 ---
 title: "Privacy Policy"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-10
 draft: false
 description: "How Nexivo handles website requests, email correspondence, cookies, and advertising."
 ---
 
-*Last updated: November 15, 2026*
+*Last updated: December 10, 2026*
 
 ## About this policy
 
-Nexivo ("we", "us") operates **www.nexivo.org.in** (the "Site"). This policy explains what information may be processed when you visit the Site or contact us. You do not need an account to read our articles.
+Nexivo ("we", "us") operates **www.nexivo.org.in** (the "Site"). This policy explains what information may be processed when you visit the Site or contact us. You do not need an account to browse or download wallpapers.
 
 ## Information processed when you visit
 
@@ -36,7 +36,7 @@ You can also control cookies through your browser settings. Blocking essential b
 
 ## Third-party websites
 
-Articles may link to external websites, research, documentation, and companies. Those websites operate under their own privacy policies and we are not responsible for their data practices.
+Collection pages may link to external websites. Those websites operate under their own privacy policies and we are not responsible for their data practices.
 
 ## Children
 

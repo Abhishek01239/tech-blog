@@ -1,40 +1,64 @@
 ---
 title: "Disclaimer"
 date: 2026-10-01
-lastmod: 2026-11-15
+lastmod: 2026-12-10
 draft: false
 description: "Disclaimer for Nexivo."
 ---
 
-*Last updated: November 15, 2026*
+*Last updated: December 10, 2026*
 
 ## General information
 
-Everything on Nexivo is published for general information and education. It is not professional advice, and it should not be treated as a substitute for advice from a qualified professional.
+Everything on Nexivo is published for general use. It is not
+professional advice, and it should not be treated as a substitute
+for advice from a qualified professional.
 
-## Not financial or investment advice
+## AI-generated images
 
-Our coverage of markets, cryptocurrencies, company funding, and valuations is reporting, not recommendation. Nothing on the Site is an offer, solicitation, or recommendation to buy or sell any asset or security. Crypto assets in particular are volatile and carry a high risk of loss. Always do your own research and consult a licensed adviser.
+Every wallpaper on Nexivo is AI-generated. The images are not
+photographs, do not depict real places or real people, and are not
+copies of existing artwork, characters, logos, or brands. AI image
+generation can produce small flaws — distorted shapes, odd details,
+or garbled text — and although each collection is checked by a
+person before publishing, some flaws may remain. If you spot one,
+[tell us](/contact/) and we will remove or replace the image.
 
-## How articles are produced
+## How collections are produced
 
-Articles are written or reviewed by the author and checked against the sources listed at the end of each piece, as described in the [editorial policy](/editorial-policy/). Even so, sources can be wrong or incomplete, and mistakes can happen. If you spot an error, [tell us](/contact/) and we will correct it.
+Collections are generated in small batches and reviewed by the
+author before publication, as described in the
+[editorial policy](/editorial-policy/). Even so, mistakes can
+happen — a wrong resolution note, a mislabelled theme, or an image
+that does not fit its collection. If you spot an error,
+[tell us](/contact/) and we will correct it.
 
 ## Accuracy and timeliness
 
-Technology moves quickly. An article that was accurate when published may become outdated within days. We do not guarantee that any page is current, complete, or free of error, and we are not obligated to update older articles.
+We state the real resolution of each collection's images and the
+devices they suit best, and we do not claim an image is 4K unless
+it is. We do not guarantee that any page is current, complete, or
+free of error, and we are not obligated to update older collections.
 
 ## External links
 
-We link to primary sources and other publications. We do not control those sites and are not responsible for their content, availability, or accuracy.
+We link to external websites. We do not control those sites and are
+not responsible for their content, availability, or accuracy.
 
 ## Advertising
 
-The Site carries advertising served by Google AdSense. Ads are selected automatically by Google and its partners. Their appearance does not constitute an endorsement by Nexivo, and we are not responsible for the products or services advertised.
+Advertising requests and ad placements are currently disabled while
+we complete the required consent-management configuration. If
+advertising is enabled in the future, ads will be served by Google
+AdSense, selected automatically by Google and its partners. Their
+appearance does not constitute an endorsement by Nexivo, and we are
+not responsible for the products or services advertised.
 
 ## Professional and legal reliance
 
-You use the information on this Site at your own risk. Nexivo and its operator accept no liability for loss or damage arising from reliance on anything published here.
+You use the wallpapers and information on this Site at your own
+risk. Nexivo and its operator accept no liability for loss or damage
+arising from reliance on anything published here.
 
 ## Contact
 

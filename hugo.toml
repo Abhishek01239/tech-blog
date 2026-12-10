@@ -9,7 +9,7 @@ enableRobotsTXT = true
   category = "categories"
 
 [params]
-  description = "Hands-on guides to AI engineering, automation, DevOps and security, built from real projects with tested code, by an independent student developer."
+  description = "Free AI-generated desktop and phone wallpapers, published as small curated collections by an independent student developer. Every image is AI-generated, checked by a person, and free to download for personal use."
   author = "Jaiswar Abhishek"
   # Shown in bylines, the author box and structured data. Confirm the spelling.
   authorName = "Jaiswar Abhishek"
@@ -46,34 +46,44 @@ enableRobotsTXT = true
   weight = 1
 
 [[menu.main]]
-  name = "AI"
-  url = "/categories/ai/"
+  name = "Wallpapers"
+  url = "/wallpapers/"
   weight = 2
 
 [[menu.main]]
-  name = "Automation"
-  url = "/categories/automation/"
+  name = "Nature"
+  url = "/categories/nature/"
   weight = 3
 
 [[menu.main]]
-  name = "DevOps"
-  url = "/categories/devops/"
+  name = "Minimal"
+  url = "/categories/minimal/"
   weight = 4
 
 [[menu.main]]
-  name = "Cybersecurity"
-  url = "/categories/cybersecurity/"
+  name = "Abstract"
+  url = "/categories/abstract/"
   weight = 5
 
 [[menu.main]]
-  name = "Vulnerability Watch"
-  url = "/vuln-watch/"
+  name = "Space"
+  url = "/categories/space/"
   weight = 6
+
+[[menu.main]]
+  name = "Anime-inspired"
+  url = "/categories/anime-inspired/"
+  weight = 7
+
+[[menu.main]]
+  name = "3D cartoon"
+  url = "/categories/3d-cartoon/"
+  weight = 8
 
 [[menu.main]]
   name = "Contact"
   url = "/contact/"
-  weight = 7
+  weight = 9
 
 [caches]
   [caches.images]

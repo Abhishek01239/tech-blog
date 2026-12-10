@@ -2,11 +2,11 @@
 <div class="container">
     {{ $trail := slice }}
     {{ range .RegularPagesRecursive }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}
-    {{ if lt (len $trail) 2 }}{{ range first 12 (where site.RegularPages "Section" "posts") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}{{ end }}
+    {{ if lt (len $trail) 2 }}{{ range first 12 (where site.RegularPages "Section" "wallpapers") }}{{ with .Params.image }}{{ $trail = $trail | append (partial "img.html" (dict "src" . "w" 400)) }}{{ end }}{{ end }}{{ end }}
     <div class="page-head reveal" data-fx-trail data-trail-images="{{ delimit (first 12 $trail) "|" }}">
-        <span class="eyebrow">{{ if eq .Kind "taxonomy" }}Browse{{ else }}Guides{{ end }}</span>
+        <span class="eyebrow">{{ if eq .Kind "taxonomy" }}Browse{{ else }}Collections{{ end }}</span>
         <h1 data-fx-type>{{ .Title }}</h1>
-        <p>{{ with .Description }}{{ . }}{{ else }}Guides on {{ if eq .Kind "section" }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}{{ end }}</p>
+        <p>{{ with .Description }}{{ . }}{{ else }}Collections on {{ if eq .Kind "section" }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}{{ end }}</p>
         {{ with .Content }}<div class="article-body list-intro" style="max-width:46rem;margin-top:1.2rem;">{{ . }}</div>{{ end }}
     </div>
     <div class="featured-grid reveal-stagger">

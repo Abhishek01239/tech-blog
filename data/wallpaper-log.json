@@ -1,0 +1,26 @@
+{
+  "site": "Nexivo (nexivo.org.in)",
+  "purpose": "Uniqueness log for AI wallpaper collections. Every published collection is recorded here. A new run must check this log and must not repeat a theme, a filename, or a near-duplicate image.",
+  "cadence": "One collection every 3 days, 8 wallpapers per collection, one theme per collection.",
+  "collections": [
+    {
+      "slug": "minimal-mountains-golden-hour",
+      "title": "Minimal Mountain Landscapes at Golden Hour — 8 Free Desktop Wallpapers",
+      "date": "2026-12-10",
+      "categories": ["Nature", "Minimal"],
+      "theme": "Minimal mountain landscapes at golden hour",
+      "resolution": "2048x1152 (16:9, not true 4K)",
+      "ai_generated": true,
+      "images": [
+        {"file": "minimal-mountains-golden-peak-01.jpg", "name": "Golden Peak", "description": "Single snow-capped peak in golden-hour light, mist in the valley"},
+        {"file": "minimal-mountains-golden-peak-02.jpg", "name": "Layered Ridges", "description": "Layered mountain ridges fading into golden haze at sunset"},
+        {"file": "minimal-mountains-golden-peak-03.jpg", "name": "Mountain Lake", "description": "Calm mountain lake reflecting a single peak at golden hour"},
+        {"file": "minimal-mountains-golden-peak-04.jpg", "name": "Lone Pine", "description": "Lone pine tree on a rocky mountain slope at golden hour, fog in the valley"},
+        {"file": "minimal-mountains-golden-peak-05.jpg", "name": "Golden Valley", "description": "Mountain valley with a winding river catching golden light"},
+        {"file": "minimal-mountains-golden-peak-06.jpg", "name": "Snow Range at Dawn", "description": "Snow-covered mountain range under a soft golden dawn sky"},
+        {"file": "minimal-mountains-golden-peak-07.jpg", "name": "Meadow Peak", "description": "Mountain meadow at golden hour with a distant amber peak"},
+        {"file": "minimal-mountains-golden-peak-08.jpg", "name": "Sunset Silhouette", "description": "Mountain silhouette at sunset, sun setting behind the ridge"}
+      ]
+    }
+  ]
+}
