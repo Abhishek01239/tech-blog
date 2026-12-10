@@ -2,6 +2,7 @@
 {{ $collections := where .Site.RegularPages "Section" "wallpapers" }}
 {{ $walls := partial "wp-collect.html" (dict "pages" $collections) }}
 {{ $mosaic := first 6 $walls }}
+{{ $desk := partial "wp-gather.html" (dict "device" "desktop") }}{{ $phones := partial "wp-gather.html" (dict "device" "phone") }}
 
 {{/* ============ HERO: text + drifting mosaic of real wallpapers (CSS only) ============ */}}
 <section class="hero">
@@ -15,7 +16,7 @@
                 <a href="/desktop/" class="btn btn-ghost" data-door-cta="desktop">💻 Laptop wallpapers</a>
             </div>
             <ul class="hero-stats" aria-label="About Nexivo">
-                <li><strong>{{ len (partial "wp-gather.html" (dict)) }}</strong><span>wallpapers</span></li>
+                <li><strong>{{ add (len $desk) (len $phones) }}</strong><span>wallpapers</span></li>
                 <li><strong>{{ len $collections }}</strong><span>collection{{ if ne (len $collections) 1 }}s{{ end }}</span></li>
                 <li><strong>18</strong><span>styles</span></li>
             </ul>
@@ -33,27 +34,25 @@
 </section>
 
 {{/* ============ CHOOSE YOUR DEVICE ============ */}}
-{{ $all := partial "wp-gather.html" (dict) }}
 <section class="section section-doors" id="devices">
     <div class="container">
         <div class="doors">
             <a class="door door-phone" href="/phone/" data-door="phone">
                 <span class="door-tag">Recommended for you</span>
                 <div class="door-art">
-                    {{ range first 3 $all }}{{ $b := strings.TrimSuffix (path.Ext .src) .src }}{{ $p := printf "%s-phone.jpg" $b }}
-                    {{ if resources.Get (strings.TrimPrefix "/" $p) }}<img src="{{ partial "img.html" (dict "src" $p "w" 360) }}" alt="" width="360" height="640" loading="lazy" decoding="async">{{ end }}{{ end }}
+                    {{ range first 3 $phones }}<img src="{{ partial "img.html" (dict "src" .src "w" 360) }}" alt="" width="360" height="640" loading="lazy" decoding="async">{{ else }}<span class="phone-frame"></span><span class="phone-frame"></span><span class="phone-frame"></span>{{ end }}
                 </div>
                 <div class="door-text">
                     <span class="eyebrow">📱 Android &amp; iPhone</span>
                     <h2>Phone wallpapers</h2>
-                    <p>Portrait 1440×2560, every style. Fills your screen, no zooming.</p>
+                    <p>Made in portrait for phones, every style. Fills your screen, no zooming.</p>
                     <span class="btn">Browse phone wallpapers →</span>
                 </div>
             </a>
             <a class="door door-desktop" href="/desktop/" data-door="desktop">
                 <span class="door-tag">Recommended for you</span>
                 <div class="door-art">
-                    {{ range first 2 $all }}<img src="{{ partial "img.html" (dict "src" .src "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
+                    {{ range first 2 $desk }}<img src="{{ partial "img.html" (dict "src" .src "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
                 </div>
                 <div class="door-text">
                     <span class="eyebrow">💻 Laptop &amp; desktop</span>

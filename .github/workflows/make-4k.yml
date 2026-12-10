@@ -1,7 +1,8 @@
-# Makes a 4K desktop version (3840x2160) and a phone version (1440x2560) of every
-# wallpaper that doesn't have them yet, then commits them back to main.
+# Makes a 4K copy (3840x2160, AI-upscaled) of every laptop/desktop wallpaper that
+# doesn't have one yet, then commits them back to main. Phone wallpapers
+# (static/images/wallpapers/phone/) are left exactly as uploaded.
 # Runs whenever a new image lands in static/images/wallpapers/, or by hand from the Actions tab.
-name: Make 4K and phone wallpapers
+name: Make 4K laptop wallpapers
 
 on:
   push:
@@ -24,17 +25,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Any wallpapers missing a version?
+      - name: Any laptop wallpapers missing a 4K copy?
         id: check
         run: |
           missing=0
           while IFS= read -r f; do
             base="${f%.*}"
             case "$base" in *-4k|*-phone) continue;; esac
-            if [ ! -f "${base}-4k.jpg" ] || [ ! -f "${base}-phone.jpg" ]; then
-              echo "needs versions: $f"; missing=$((missing+1))
-            fi
-          done < <(find static/images/wallpapers -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \))
+            [ -f "${base}-4k.jpg" ] || { echo "may need 4K: $f"; missing=$((missing+1)); }
+          done < <(find static/images/wallpapers -path static/images/wallpapers/phone -prune -o -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print)
           echo "missing=$missing" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
@@ -64,7 +63,7 @@ jobs:
           [ -f models/RealESRGAN_x2plus.pth ] || curl -sfL -o models/RealESRGAN_x2plus.pth \
             https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
 
-      - name: Make 4K and phone versions
+      - name: Make 4K copies
         if: steps.check.outputs.missing != '0'
         run: python scripts/make_4k.py
 
@@ -75,5 +74,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add static/images/wallpapers
           if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
-          git commit -m "Add 4K and phone versions of new wallpapers"
+          git commit -m "Add 4K copies of new laptop wallpapers"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

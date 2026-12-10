@@ -107,31 +107,49 @@ repository.
 - **True 4K**: the image generator returns 2048 × 1152. 4K files are
   AI-upscaled by `scripts/make_4k.py` and must be described as
   upscaled, not native 4K.
-- **Phone wallpapers**: every wallpaper gets an automatic 9:16 phone
-  crop. A collection generated natively in portrait is still a possible
-  later addition.
+- **Phone wallpapers**: uploaded separately, made in portrait, to
+  `static/images/wallpapers/phone/<style>/`.
 
-## Download buttons and device versions (automatic)
+## Phone and laptop sections
 
-Nothing extra is needed in a collection post. Just embed each wallpaper as a
-markdown image; do **not** add separate download links.
+The site has two device sections, each with a page for every style in
+`data/styles.toml`:
 
-- **Device versions.** `.github/workflows/make-4k.yml` runs on every push to
-  `main` that touches `static/images/wallpapers/` (and by hand from the Actions
-  tab). It runs `scripts/make_4k.py`, which upscales each new image 2x with
-  Real-ESRGAN on CPU and writes, next to the original:
-  - `<name>-4k.jpg` — 3840 × 2160 desktop version (AI-upscaled, labelled so on the site)
-  - `<name>-phone.jpg` — 1440 × 2560 portrait crop, framed on the most detailed part
-  It then commits them back to `main` (author `nexivo-bot`), which triggers a
-  new Vercel deploy. About 1–2 minutes per image. Images that already have both
-  versions are skipped. Locally: `pip install torch spandrel pillow numpy`, put
-  `RealESRGAN_x2plus.pth` in `models/`, run `python scripts/make_4k.py`.
-- **Tiles.** Every markdown image under `/images/wallpapers/` is rendered by
-  `layouts/_default/_markup/render-image.html` → `partials/wp-tile.html`:
-  laptops/desktops see the landscape preview with *Download 4K*, *HD* and
-  *Phone* buttons under the image; phones (≤ 700 px) see the 9:16 phone preview
-  with *Download for phone* first. Tapping the image opens a full-screen viewer.
-  Until the workflow has made the versions, the tile falls back to the original.
-- **Homepage.** The "Latest wallpapers" grid reads the images from the newest
-  collection posts (`layouts/partials/wp-collect.html`), so a new post shows
-  up there on the next build.
+- **Phone** — `/phone/` and `/phone/<style>/`
+- **Laptop & desktop** — `/desktop/` and `/desktop/<style>/`
+
+### Adding wallpapers (no post needed)
+
+Upload the file to the folder for its device and style:
+
+```
+static/images/wallpapers/phone/<style>/2026-12-10-neon-alley.jpg     → Phone › <Style>
+static/images/wallpapers/desktop/<style>/2026-12-10-neon-alley.jpg   → Laptop › <Style>
+```
+
+- `<style>` is a slug from `data/styles.toml` (e.g. `galaxy`, `city-nights`, `3d-cartoon`).
+- Start the file name with the date: the newest name sorts first, and the date is
+  dropped from the title (`2026-12-10-neon-alley.jpg` → "Neon Alley").
+- Phone images are shown and downloaded exactly as uploaded (use portrait, e.g. 1440 × 2560 or 1080 × 1920).
+- Laptop images should be landscape 16:9. Every one gets a Download button, and
+  the workflow below adds a 4K copy.
+- The Laptop section also shows the images from collection posts and each style's cover.
+- To add a new style: add a line to `data/styles.toml` and a `content/categories/<slug>/_index.md`.
+
+### 4K copies (automatic)
+
+`.github/workflows/make-4k.yml` runs on every push to `main` that touches
+`static/images/wallpapers/` (and by hand from the Actions tab). It runs
+`scripts/make_4k.py`, which upscales each landscape wallpaper smaller than 4K
+2x with Real-ESRGAN on CPU and writes `<name>-4k.jpg` (3840 × 2160) next to it,
+then commits it back to `main` (author `nexivo-bot`), which redeploys the site.
+About 2 minutes per image. Phone images are never touched. The 4K files are
+AI-upscaled and the site says so. Locally: `pip install torch spandrel pillow numpy`,
+put `RealESRGAN_x2plus.pth` in `models/`, run `python scripts/make_4k.py`.
+
+### Collection posts
+
+Embed each wallpaper as a markdown image; do **not** add separate download links.
+Tiles with the image on top (tap = full screen) and download buttons underneath
+are added automatically, and the homepage "Latest wallpapers" grid picks the
+images up on the next build.

@@ -29,20 +29,19 @@ like a different room every time.
 
 ## The wallpapers
 
-Every wallpaper comes in three sizes, and the site shows the right one
-for the device you are on:
+Every wallpaper in this collection comes in two sizes:
 
-- **4K desktop — 3840 × 2160.** For laptops and monitors. The originals
-  were generated at 2048 × 1152, so the 4K files are **AI-upscaled**
-  with Real-ESRGAN rather than native 4K. They are sharper than letting
-  your screen stretch the original, but they are not the same as a 4K
+- **4K — 3840 × 2160.** For laptops and monitors. The originals were
+  generated at 2048 × 1152, so the 4K files are **AI-upscaled** with
+  Real-ESRGAN rather than native 4K. They are sharper than letting your
+  screen stretch the original, but they are not the same as a 4K
   photograph.
-- **Phone — 1440 × 2560.** A portrait 9:16 crop for phones, framed so
-  the main subject (the peak, the tree, the lake) stays on screen.
-- **HD — 2048 × 1152.** The original file.
+- **HD — 2048 × 1152.** The original file, a smaller download.
 
 Tap any image to see it full screen, then use the download buttons
-underneath it. On a phone, the first button is the phone version.
+underneath it. These are landscape wallpapers for laptops and desktops;
+for portrait wallpapers made for phones, see the
+[phone section](/phone/).
 
 ### 1. Golden Peak
 
@@ -113,10 +112,10 @@ and docks.
 
 | | |
 | --- | --- |
-| **4K desktop** | 3840 × 2160 px, 16:9, AI-upscaled — laptops, 1080p, 1440p and 4K monitors |
-| **Phone** | 1440 × 2560 px, 9:16 portrait crop — Android phones and iPhones |
+| **4K** | 3840 × 2160 px, 16:9, AI-upscaled — laptops, 1080p, 1440p and 4K monitors |
 | **HD original** | 2048 × 1152 px, 16:9 — smaller download for laptops |
-| **File type** | JPG — about 1 MB (4K), 0.5 MB (phone), 200–400 KB (HD) |
+| **Not ideal for** | Phones — these are landscape images; use the [phone section](/phone/) instead |
+| **File type** | JPG — about 0.4–1.6 MB (4K), 200–400 KB (HD) |
 
 ## How to set one as your wallpaper
 
@@ -130,12 +129,14 @@ Wallpaper**, click **Add Photo**, and choose the file. Or right-click
 the image in Finder and choose **Set Desktop Picture**.
 
 **Android:** Download the image, open it in your gallery app, tap
-the menu, and choose **Set as wallpaper**. Use the **phone version** —
-it is already portrait, so it fills the screen without cropping.
+the menu, and choose **Set as wallpaper**. Because the image is
+landscape, choose the **home screen** and position the crop on the
+part you like best — or pick a portrait wallpaper from the
+[phone section](/phone/).
 
 **iPhone:** Download the image, open it in Photos, tap **Share →
-Use as Wallpaper**. Use the **phone version** so it fills the
-screen; you can still pinch to adjust the framing.
+Use as Wallpaper**. Pinch to zoom and drag to frame the peak or
+ridge you want visible, since the screen is portrait.
 
 ## Use and licence
 
