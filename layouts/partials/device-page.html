@@ -1,0 +1,40 @@
+{{/* Shared body of /phone/, /desktop/ and their style pages.
+     Usage: {{ partial "device-page.html" (dict "page" . "device" "phone" "style" "" "styleTitle" "") }} */}}
+{{ $page := .page }}{{ $device := .device }}{{ $style := .style | default "" }}{{ $styleTitle := .styleTitle | default "" }}
+{{ $isPhone := eq $device "phone" }}
+{{ $walls := partial "wp-gather.html" (dict "style" $style) }}
+{{ $other := cond $isPhone "desktop" "phone" }}
+{{ $cat := "" }}{{ with $style }}{{ $cat = site.GetPage (printf "/categories/%s" .) }}{{ end }}
+<section class="device-head {{ $device }}">
+  <div class="container">
+    <nav class="device-switch" aria-label="Choose your device">
+      <a href="/phone/{{ with $style }}{{ . }}/{{ end }}" class="{{ if $isPhone }}active{{ end }}"><span aria-hidden="true">📱</span> Phone</a>
+      <a href="/desktop/{{ with $style }}{{ . }}/{{ end }}" class="{{ if not $isPhone }}active{{ end }}"><span aria-hidden="true">💻</span> Laptop &amp; desktop</a>
+    </nav>
+    <span class="eyebrow">{{ if $isPhone }}Android &amp; iPhone · 1440×2560 · 9:16{{ else }}Laptop &amp; desktop · 4K 3840×2160 · 16:9{{ end }}</span>
+    <h1>{{ with $styleTitle }}{{ . }} {{ if $isPhone }}phone{{ else }}laptop &amp; desktop{{ end }}{{ else }}{{ if $isPhone }}Phone{{ else }}Laptop &amp; desktop{{ end }}{{ end }} wallpapers</h1>
+    <p class="device-desc">
+      {{ with $cat }}{{ .Description }} {{ end }}
+      {{ if $isPhone }}Every wallpaper here is cropped to portrait 9:16 so it fills your phone screen without zooming. Tap one to preview it full screen, then download.
+      {{ else }}Every wallpaper here is 16:9 for laptops and monitors, in 4K (3840×2160, AI-upscaled from the 2048×1152 original) and HD. Click one to preview it full screen, then download.{{ end }}
+    </p>
+    <nav class="chip-row" aria-label="Styles">
+      <a href="/{{ $device }}/" class="chip{{ if not $style }} active{{ end }}">All</a>
+      {{ range hugo.Data.styles.list }}<a href="/{{ $device }}/{{ .slug }}/" class="chip{{ if eq .slug $style }} active{{ end }}">{{ .title }}</a>{{ end }}
+    </nav>
+  </div>
+</section>
+<div class="container">
+  {{ with $walls }}
+  <p class="count-line">{{ len . }} wallpaper{{ if ne (len .) 1 }}s{{ end }}</p>
+  <div class="wp-grid {{ if $isPhone }}grid-phone{{ else }}grid-desktop{{ end }}">
+    {{ range $i, $w := . }}{{ partial "wp-device-tile.html" (dict "w" $w "device" $device "eager" (lt $i 2)) }}{{ end }}
+  </div>
+  {{ else }}
+  <div class="empty-state">
+    <p>The first {{ $styleTitle }} wallpapers are on their way. New collections arrive about every three days.</p>
+    <a class="btn btn-ghost" href="/{{ $device }}/">See all {{ if $isPhone }}phone{{ else }}laptop{{ end }} wallpapers</a>
+  </div>
+  {{ end }}
+  <p class="ai-note">Every image on Nexivo is AI-generated and checked by a person before it is published. Free for personal use. {{ if $isPhone }}Looking for your laptop? <a href="/desktop/{{ with $style }}{{ . }}/{{ end }}">Laptop &amp; desktop versions →</a>{{ else }}On a phone? <a href="/phone/{{ with $style }}{{ . }}/{{ end }}">Phone versions →</a>{{ end }}</p>
+</div>

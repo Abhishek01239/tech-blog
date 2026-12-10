@@ -1,0 +1,24 @@
+{{/* All wallpapers for a style (or every style when .style is empty), newest first:
+     images from collection posts in that style, then the style's cover image.
+     Returns a slice of dicts {src, alt, name, href, style}. */}}
+{{ $style := .style | default "" }}
+{{ $out := slice }}
+{{ $cols := where site.RegularPages "Section" "wallpapers" }}
+{{ $pick := slice }}
+{{ range $cols }}
+  {{ $p := . }}{{ $ok := not $style }}
+  {{ range $p.Params.categories }}{{ if eq (urlize .) $style }}{{ $ok = true }}{{ end }}{{ end }}
+  {{ if $ok }}{{ $pick = $pick | append $p }}{{ end }}
+{{ end }}
+{{ range partial "wp-collect.html" (dict "pages" $pick) }}
+  {{ $out = $out | append (dict "src" .src "alt" .alt "name" .name "href" .page.RelPermalink "style" "") }}
+{{ end }}
+{{ range hugo.Data.styles.list }}
+  {{ if or (not $style) (eq .slug $style) }}
+    {{ $hero := printf "/images/wallpapers/%s/%s-hero.jpg" .slug .slug }}
+    {{ if resources.Get (strings.TrimPrefix "/" $hero) }}
+      {{ $out = $out | append (dict "src" $hero "alt" (printf "%s wallpaper — AI-generated" .title) "name" .title "href" (printf "/categories/%s/" .slug) "style" .slug) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

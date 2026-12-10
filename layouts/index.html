@@ -11,11 +11,11 @@
             <h1>Wallpapers worth<br><span class="outline">staring at.</span></h1>
             <p class="hero-desc">Original AI-generated wallpapers in small, hand-checked collections. Tap download, set it, done.</p>
             <div class="hero-cta">
-                <a href="#latest" class="btn">Browse wallpapers</a>
-                <a href="#styles" class="btn btn-ghost">Pick a style</a>
+                <a href="/phone/" class="btn" data-door-cta="phone">📱 Phone wallpapers</a>
+                <a href="/desktop/" class="btn btn-ghost" data-door-cta="desktop">💻 Laptop wallpapers</a>
             </div>
             <ul class="hero-stats" aria-label="About Nexivo">
-                <li><strong>{{ len $walls }}</strong><span>wallpapers</span></li>
+                <li><strong>{{ len (partial "wp-gather.html" (dict)) }}</strong><span>wallpapers</span></li>
                 <li><strong>{{ len $collections }}</strong><span>collection{{ if ne (len $collections) 1 }}s{{ end }}</span></li>
                 <li><strong>18</strong><span>styles</span></li>
             </ul>
@@ -29,6 +29,40 @@
             </div>
         </div>
         {{ end }}
+    </div>
+</section>
+
+{{/* ============ CHOOSE YOUR DEVICE ============ */}}
+{{ $all := partial "wp-gather.html" (dict) }}
+<section class="section section-doors" id="devices">
+    <div class="container">
+        <div class="doors">
+            <a class="door door-phone" href="/phone/" data-door="phone">
+                <span class="door-tag">Recommended for you</span>
+                <div class="door-art">
+                    {{ range first 3 $all }}{{ $b := strings.TrimSuffix (path.Ext .src) .src }}{{ $p := printf "%s-phone.jpg" $b }}
+                    {{ if resources.Get (strings.TrimPrefix "/" $p) }}<img src="{{ partial "img.html" (dict "src" $p "w" 360) }}" alt="" width="360" height="640" loading="lazy" decoding="async">{{ end }}{{ end }}
+                </div>
+                <div class="door-text">
+                    <span class="eyebrow">📱 Android &amp; iPhone</span>
+                    <h2>Phone wallpapers</h2>
+                    <p>Portrait 1440×2560, every style. Fills your screen, no zooming.</p>
+                    <span class="btn">Browse phone wallpapers →</span>
+                </div>
+            </a>
+            <a class="door door-desktop" href="/desktop/" data-door="desktop">
+                <span class="door-tag">Recommended for you</span>
+                <div class="door-art">
+                    {{ range first 2 $all }}<img src="{{ partial "img.html" (dict "src" .src "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
+                </div>
+                <div class="door-text">
+                    <span class="eyebrow">💻 Laptop &amp; desktop</span>
+                    <h2>Laptop wallpapers</h2>
+                    <p>16:9 in 4K (3840×2160) and HD, every style.</p>
+                    <span class="btn">Browse laptop wallpapers →</span>
+                </div>
+            </a>
+        </div>
     </div>
 </section>
 

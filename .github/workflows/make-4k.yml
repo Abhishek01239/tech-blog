@@ -1,0 +1,79 @@
+# Makes a 4K desktop version (3840x2160) and a phone version (1440x2560) of every
+# wallpaper that doesn't have them yet, then commits them back to main.
+# Runs whenever a new image lands in static/images/wallpapers/, or by hand from the Actions tab.
+name: Make 4K and phone wallpapers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/images/wallpapers/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-4k
+  cancel-in-progress: false
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Any wallpapers missing a version?
+        id: check
+        run: |
+          missing=0
+          while IFS= read -r f; do
+            base="${f%.*}"
+            case "$base" in *-4k|*-phone) continue;; esac
+            if [ ! -f "${base}-4k.jpg" ] || [ ! -f "${base}-phone.jpg" ]; then
+              echo "needs versions: $f"; missing=$((missing+1))
+            fi
+          done < <(find static/images/wallpapers -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \))
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.missing != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/make-4k.yml
+
+      - name: Install CPU-only PyTorch and the upscaler
+        if: steps.check.outputs.missing != '0'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install spandrel pillow numpy
+
+      - name: Cache Real-ESRGAN weights
+        if: steps.check.outputs.missing != '0'
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: realesrgan-x2plus-v0.2.1
+
+      - name: Download Real-ESRGAN weights
+        if: steps.check.outputs.missing != '0'
+        run: |
+          mkdir -p models
+          [ -f models/RealESRGAN_x2plus.pth ] || curl -sfL -o models/RealESRGAN_x2plus.pth \
+            https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+
+      - name: Make 4K and phone versions
+        if: steps.check.outputs.missing != '0'
+        run: python scripts/make_4k.py
+
+      - name: Commit the new versions
+        if: steps.check.outputs.missing != '0'
+        run: |
+          git config user.name "nexivo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/images/wallpapers
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          git commit -m "Add 4K and phone versions of new wallpapers"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

@@ -49,44 +49,24 @@ enableRobotsTXT = true
   weight = 1
 
 [[menu.main]]
-  name = "Wallpapers"
-  url = "/wallpapers/"
+  name = "📱 Phone"
+  url = "/phone/"
   weight = 2
 
 [[menu.main]]
-  name = "Nature"
-  url = "/categories/nature/"
+  name = "💻 Laptop"
+  url = "/desktop/"
   weight = 3
 
 [[menu.main]]
-  name = "Minimal"
-  url = "/categories/minimal/"
+  name = "Collections"
+  url = "/wallpapers/"
   weight = 4
-
-[[menu.main]]
-  name = "Abstract"
-  url = "/categories/abstract/"
-  weight = 5
-
-[[menu.main]]
-  name = "Space"
-  url = "/categories/space/"
-  weight = 6
-
-[[menu.main]]
-  name = "Anime-inspired"
-  url = "/categories/anime-inspired/"
-  weight = 7
-
-[[menu.main]]
-  name = "3D cartoon"
-  url = "/categories/3d-cartoon/"
-  weight = 8
 
 [[menu.main]]
   name = "Contact"
   url = "/contact/"
-  weight = 9
+  weight = 5
 
 [caches]
   [caches.images]

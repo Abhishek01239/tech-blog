@@ -1,0 +1,24 @@
+# Wallpaper styles, in display order. Used by the homepage style tiles and to
+# generate the Phone (/phone/<slug>/) and Laptop (/desktop/<slug>/) style pages.
+# To add a style: add a line here, a content/categories/<slug>/_index.md, and
+# optionally a cover at static/images/wallpapers/<slug>/<slug>-hero.jpg.
+list = [
+  { slug = "nature",         title = "Nature" },
+  { slug = "minimal",        title = "Minimal" },
+  { slug = "abstract",       title = "Abstract" },
+  { slug = "space",          title = "Space" },
+  { slug = "galaxy",         title = "Galaxy" },
+  { slug = "mountain",       title = "Mountain" },
+  { slug = "streets",        title = "Streets" },
+  { slug = "planets",        title = "Planets" },
+  { slug = "aliens",         title = "Aliens" },
+  { slug = "ocean",          title = "Ocean" },
+  { slug = "forest",         title = "Forest" },
+  { slug = "desert",         title = "Desert" },
+  { slug = "city-nights",    title = "City Nights" },
+  { slug = "sunset",         title = "Sunset" },
+  { slug = "winter",         title = "Winter" },
+  { slug = "animals",        title = "Animals" },
+  { slug = "anime-inspired", title = "Anime-inspired" },
+  { slug = "3d-cartoon",     title = "3D cartoon" },
+]
