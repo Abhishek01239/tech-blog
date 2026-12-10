@@ -4,43 +4,34 @@
 {{ $latest := first 6 (after 3 $collections) }}
 {{ $more := first 3 (after 9 $collections) }}
 
-{{/* ============ HERO ============ */}}
-<section class="hero home-hero" data-fx-silk>
+{{/* ============ HERO: plain text, no 3D, no effects ============ */}}
+<section class="hero">
     <div class="container">
-        <div class="hero-grid">
-            <div class="hero-copy reveal">
-                <span class="hero-cat">Free AI wallpapers, curated by hand</span>
-                <h1 data-fx-type>Beautiful walls. <em>Zero clutter.</em></h1>
-                <p class="hero-desc">Small, curated collections of original AI-generated wallpapers — one theme at a time, free to download for personal use.</p>
-                <div class="hero-cta">
-                    <a href="#collections" class="cta-circle"><span aria-hidden="true">→</span>Browse wallpapers</a>
-                    <a href="/wallpapers/" class="btn btn-outline">All collections</a>
-                </div>
-                <ul class="hero-stats" aria-label="About these wallpapers">
-                    <li><strong>{{ len $collections }}</strong><span>collections</span></li>
-                    <li><strong>18</strong><span>styles</span></li>
-                    <li><strong>Free</strong><span>no sign-up</span></li>
-                </ul>
-                <p style="margin-top: 1.25rem; font-size: .9rem; opacity: .85;">Every image on Nexivo is AI-generated. That is stated on every collection page, and every collection is checked by a person before it is published.</p>
-            </div>
-            <div class="hero-art reveal">
-                <div class="hero-3d" data-hero-3d>
-                    <span class="hero-3d-label">drag to rotate</span>
-                </div>
-            </div>
+        <span class="eyebrow">Free AI wallpapers, curated by hand</span>
+        <h1>Beautiful walls. Zero clutter.</h1>
+        <p class="hero-desc">Small, curated collections of original AI-generated wallpapers — one theme at a time, free to download for personal use.</p>
+        <div class="hero-cta">
+            <a href="#collections" class="btn">Browse wallpapers</a>
+            <a href="/wallpapers/" class="btn btn-outline">All collections</a>
         </div>
+        <ul class="hero-stats" aria-label="About these wallpapers">
+            <li><strong>{{ len $collections }}</strong><span>collections</span></li>
+            <li><strong>18</strong><span>styles</span></li>
+            <li><strong>Free</strong><span>no sign-up</span></li>
+        </ul>
+        <p class="ai-note">Every image on Nexivo is AI-generated. That is stated on every collection page, and every collection is checked by a person before it is published.</p>
     </div>
 </section>
 
 {{/* ============ FEATURED COLLECTIONS ============ */}}
 <section class="section" id="collections">
     <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
             <span class="eyebrow">Start here</span>
-            <h2 data-fx-type>Featured Collections</h2>
+            <h2>Featured Collections</h2>
             <p>Small sets of wallpapers on one theme, with notes on what each image is best for.</p>
         </div>
-        <div class="featured-grid reveal-stagger">
+        <div class="featured-grid">
             {{ range $featured }}{{ partial "card.html" (dict "page" . "size" "lg") }}{{ end }}
         </div>
     </div>
@@ -49,10 +40,10 @@
 {{/* ============ HOW IT WORKS ============ */}}
 <section class="section-tight">
     <div class="container">
-        <div class="tool-band reveal">
+        <div class="tool-band">
             <div>
                 <span class="eyebrow">How Nexivo works</span>
-                <h2 data-fx-type>One theme. Eight wallpapers. Every few days.</h2>
+                <h2>One theme. Eight wallpapers. Every few days.</h2>
                 <p>New collections arrive about every three days, not in bulk. Each one is a single theme — nature, minimal, abstract, space, galaxy, mountain, streets, planets, aliens, ocean, forest, desert, city nights, sunset, winter, animals, anime-inspired, or 3D cartoon — with eight original AI-generated images, a short write-up, and honest notes on resolution and best devices. Nothing is published without a human check.</p>
             </div>
             <a class="btn btn-outline" href="/wallpapers/">Browse all collections</a>
@@ -65,9 +56,9 @@
     <div class="container">
         <div class="latest-wrap">
             <div>
-                <div class="section-head reveal">
+                <div class="section-head">
                     <span class="eyebrow">Recently published</span>
-                    <h2 data-fx-type>Latest Collections</h2>
+                    <h2>Latest Collections</h2>
                     <p>Every collection is checked by a person before it is published, and the resolution of each image is stated honestly on its page.</p>
                     <nav class="topic-row" aria-label="Browse by style">
                         <span class="topic-label">Browse by style</span>
@@ -92,7 +83,7 @@
                         <a href="/wallpapers/" class="topic-all">All collections →</a>
                     </nav>
                 </div>
-                <div class="latest-list reveal-stagger">
+                <div class="latest-list">
                     {{ range $latest }}{{ partial "card.html" (dict "page" . "size" "sm") }}{{ end }}
                 </div>
             </div>
@@ -101,49 +92,19 @@
     </div>
 </section>
 
-{{/* ============ MORE COLLECTIONS: a book whose pages turn as you scroll (see /js/fx/book.js).
-     Without JavaScript, or with reduced motion, it is the same card grid as above. ============ */}}
+{{/* ============ MORE COLLECTIONS: plain grid, no page-turn book ============ */}}
 {{ with $more }}
-{{ $pages := . }}
-{{ $n := len $pages }}
-<section class="section home-more">
+<section class="section">
     <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
             <span class="eyebrow">Keep exploring</span>
-            <h2 data-fx-type>More from {{ site.Title }}</h2>
+            <h2>More from {{ site.Title }}</h2>
             <p>More collections, themes and styles.</p>
         </div>
-    </div>
-    <div class="nx-book" data-fx-book>
-        <div class="nx-book-stage">
-            <div class="container">
-                <div class="nx-book-spread featured-grid">
-                    <div class="nx-book-cover" aria-hidden="true">
-                        <span class="nx-book-kicker">{{ site.Title }} · Wallpapers</span>
-                        <strong class="nx-book-title">Keep<br>exploring</strong>
-                        <span class="nx-book-hint">Scroll to turn the page <span>↓</span></span>
-                    </div>
-                    {{ range $i, $p := $pages }}
-                    <div class="nx-page">
-                        <div class="nx-page-front">
-                            {{ partial "card.html" (dict "page" $p "size" "lg") }}
-                        </div>
-                        <div class="nx-page-back" aria-hidden="true">
-                            {{ with index $pages (add $i 1) }}
-                            <span class="nx-book-kicker">Collection {{ printf "%02d" (add $i 2) }} of {{ printf "%02d" $n }}</span>
-                            <strong class="nx-book-num">{{ printf "%02d" (add $i 2) }}</strong>
-                            <span class="nx-book-cat">{{ index (.Params.categories | default (slice "Wallpaper")) 0 }} · {{ .ReadingTime }} min read</span>
-                            {{ end }}
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-            <div class="nx-book-dots" aria-hidden="true"></div>
+        <div class="featured-grid">
+            {{ range . }}{{ partial "card.html" (dict "page" . "size" "lg") }}{{ end }}
         </div>
-    </div>
-    <div class="container">
-        <a class="home-archive-link" href="/wallpapers/">Browse all collections <span aria-hidden="true">→</span></a>
+        <a class="home-archive-link" href="/wallpapers/">Browse all collections →</a>
     </div>
 </section>
 {{ end }}

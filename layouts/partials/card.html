@@ -1,6 +1,5 @@
-{{/* ===== Editorial story card =====
+{{/* ===== Simple collection card =====
    Usage: {{ partial "card.html" (dict "page" . "size" "lg|sm") }}
-   size: lg = featured (big image + big title), sm = compact (latest list)
 */}}
 {{ $page := .page }}
 {{ $size := .size | default "lg" }}
@@ -13,7 +12,7 @@
 {{ $desc := $page.Description | default ($page.Summary | plainify | truncate 140) }}
 
 {{ if eq $size "lg" }}
-<a class="card featured-card reveal" href="{{ $page.Permalink }}">
+<a class="card featured-card" href="{{ $page.Permalink }}">
     <div class="fc-img">
         <img class="card-img" src="{{ $i800 }}"{{ if ne $i480 $i800 }} srcset="{{ $i480 }} 480w, {{ $i800 }} 800w" sizes="(max-width: 800px) 92vw, 33vw"{{ end }} alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
              {{ if $priority }}fetchpriority="high"{{ end }}
@@ -32,7 +31,7 @@
     </div>
 </a>
 {{ else }}
-<a class="latest-item reveal" href="{{ $page.Permalink }}">
+<a class="latest-item" href="{{ $page.Permalink }}">
     <div class="latest-thumb">
         <img src="{{ $i480 }}" alt="{{ $page.Title }}" loading="{{ $loading }}" decoding="async"
              {{ if $priority }}fetchpriority="high"{{ end }}
