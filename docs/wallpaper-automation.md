@@ -110,3 +110,17 @@ repository.
 - **Phone wallpapers**: current collections are landscape desktop
   images. A portrait phone collection is a possible later addition,
   not part of the first runs.
+
+## Download buttons (automatic)
+
+Nothing extra is needed in a collection post to get download buttons:
+
+- Every markdown image under `/images/wallpapers/` is rendered by
+  `layouts/_default/_markup/render-image.html` as a tile with a responsive
+  WebP preview, a resolution badge and a **Download** button that saves the
+  original JPG as `nexivo-<file>.jpg`.
+- Every markdown link to a wallpaper file (e.g. `[Download Golden Peak](/images/...)`)
+  is rendered by `render-link.html` as a download button with the real size.
+- The homepage "Latest wallpapers" grid reads the images from the newest
+  collection posts (`layouts/partials/wp-collect.html`), so a new post shows
+  up there on the next build.

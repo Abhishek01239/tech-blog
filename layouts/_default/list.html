@@ -1,21 +1,42 @@
 {{ define "main" }}
-<div class="container">
-    <div class="page-head">
-        <span class="eyebrow">{{ if eq .Kind "taxonomy" }}Browse{{ else }}Collections{{ end }}</span>
-        <h1>{{ .Title }}</h1>
-        <p>{{ with .Description }}{{ . }}{{ else }}Collections on {{ if eq .Kind "section" }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}{{ end }}</p>
-        {{ with .Content }}<div class="article-body list-intro">{{ . }}</div>{{ end }}
+{{ $hero := "" }}
+{{ if eq .Kind "term" }}
+  {{ $slug := path.Base .RelPermalink }}
+  {{ $cand := printf "/images/wallpapers/%s/%s-hero.jpg" $slug $slug }}
+  {{ if resources.Get (strings.TrimPrefix "/" $cand) }}{{ $hero = $cand }}{{ end }}
+{{ end }}
+<section class="page-banner{{ if $hero }} has-img{{ end }}">
+    {{ with $hero }}
+    {{ $b800 := partial "img.html" (dict "src" . "w" 800) }}{{ $b1600 := partial "img.html" (dict "src" . "w" 1600) }}
+    <img class="banner-img" src="{{ $b1600 }}" srcset="{{ $b800 }} 800w, {{ $b1600 }} 1600w" sizes="100vw" alt="" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+    {{ end }}
+    <div class="container banner-inner">
+        <span class="eyebrow">{{ if eq .Kind "term" }}Style{{ else if eq .Kind "taxonomy" }}Browse{{ else }}Collections{{ end }}</span>
+        <h1>{{ .Title }}{{ if eq .Kind "term" }} wallpapers{{ end }}</h1>
+        <p>{{ with .Description }}{{ . }}{{ else }}Free wallpaper collections on {{ site.Title }}.{{ end }}</p>
+        {{ with $hero }}<a class="btn" href="{{ . }}" download="nexivo-{{ path.Base . }}">Download this cover</a>{{ end }}
     </div>
+</section>
+<div class="container">
+    {{ with .Content }}<div class="article-body list-intro">{{ . }}</div>{{ end }}
+    {{ if .Paginator.Pages }}
     <div class="featured-grid">
         {{ range $index, $page := .Paginator.Pages }}
-        {{ partial "card.html" (dict "page" $page "size" "lg" "priority" (eq $index 0)) }}
+        {{ if eq $page.Kind "page" }}{{ partial "card.html" (dict "page" $page "priority" (eq $index 0)) }}{{ end }}
         {{ end }}
     </div>
+    {{ if eq .Kind "taxonomy" }}{{ partial "style-tiles.html" . }}{{ end }}
+    {{ else }}
+    <div class="empty-state">
+        <p>The first {{ .Title }} collection is on its way. New collections arrive about every three days.</p>
+        <a class="btn btn-ghost" href="/wallpapers/">See what's out now</a>
+    </div>
+    {{ end }}
     {{ if gt .Paginator.TotalPages 1 }}
     <div class="pagination">
-        {{ if .Paginator.HasPrev }}<a class="btn btn-outline" href="{{ .Paginator.Prev.URL }}">← Newer</a>{{ end }}
+        {{ if .Paginator.HasPrev }}<a class="btn btn-ghost" href="{{ .Paginator.Prev.URL }}">← Newer</a>{{ end }}
         <span>Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}</span>
-        {{ if .Paginator.HasNext }}<a class="btn btn-outline" href="{{ .Paginator.Next.URL }}">Older →</a>{{ end }}
+        {{ if .Paginator.HasNext }}<a class="btn btn-ghost" href="{{ .Paginator.Next.URL }}">Older →</a>{{ end }}
     </div>
     {{ end }}
 </div>

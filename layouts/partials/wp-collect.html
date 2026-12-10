@@ -1,0 +1,16 @@
+{{/* Returns a slice of dicts {src, alt, name, page} for every wallpaper image embedded in the given pages,
+     newest page first, in the order the images appear. New collections are picked up automatically.
+     name comes from the "### 1. Golden Peak" heading above each image when the counts match. */}}
+{{ $out := slice }}
+{{ range .pages }}
+  {{ $p := . }}
+  {{ $imgs := findRESubmatch `!\[([^\]]*)\]\((/images/wallpapers/[^)\s]+)\)` $p.RawContent }}
+  {{ $heads := findRESubmatch `(?m)^###\s*(?:\d+\.\s*)?(.+?)\s*$` $p.RawContent }}
+  {{ $fallback := index (split $p.Title " — ") 0 }}
+  {{ range $i, $m := $imgs }}
+    {{ $name := $fallback }}
+    {{ if eq (len $heads) (len $imgs) }}{{ $name = index (index $heads $i) 1 }}{{ end }}
+    {{ $out = $out | append (dict "alt" (index $m 1) "src" (index $m 2) "name" $name "page" $p) }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

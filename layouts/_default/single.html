@@ -11,7 +11,7 @@
             <span class="dot" aria-hidden="true"></span>
             {{ with (or .Params.author site.Params.authorName) }}<span class="a-author">Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ . }}</a></span><span class="dot" aria-hidden="true"></span>{{ end }}
             {{ if and .Lastmod (gt (.Lastmod.Sub .Date).Hours 24) }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span><span class="dot" aria-hidden="true"></span>{{ end }}
-            <span>8 wallpapers · AI-generated</span>
+            {{ $n := len (findRE `!\[[^\]]*\]\(/images/wallpapers/` .RawContent) }}<span>{{ $n }} wallpapers · AI-generated</span>
         </div>
         {{ end }}
     </div>
@@ -19,8 +19,13 @@
     {{ if $img }}
     <div class="article-hero">
         {{ $h800 := partial "img.html" (dict "src" $img "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" $img "w" 1600) }}
-        <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="800"
-             data-img="{{ $h1600 }}" onerror="this.onerror=null;fallbackImg(this)">
+        <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
+        {{ if eq .Section "wallpapers" }}
+        <div class="hero-actions">
+            <a class="btn" href="{{ $img }}" download="nexivo-{{ path.Base $img }}">Download cover</a>
+            <a class="btn btn-ghost" href="#the-wallpapers">See all wallpapers ↓</a>
+        </div>
+        {{ end }}
     </div>
     {{ end }}
 
