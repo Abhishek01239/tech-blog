@@ -30,6 +30,9 @@ enableRobotsTXT = true
 
 [markup]
   [markup.goldmark]
+    [markup.goldmark.parser]
+      # Lets the image render hook output a <figure> with a download button (no wrapping <p>).
+      wrapStandAloneImageWithinParagraph = false
     [markup.goldmark.renderer]
       unsafe = true
 

@@ -10,7 +10,7 @@
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <meta name="author" content="{{ or .Params.author .Site.Params.authorName }}">
     <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow, max-image-preview:large{{ end }}">
-    <meta name="theme-color" content="#fafafa">
+    <meta name="theme-color" content="#09090b">
     {{ with site.Params.adsensePublisher }}
     <meta name="google-adsense-account" content="{{ . }}">
     {{ end }}
@@ -74,6 +74,8 @@
     function fallbackImg(img){if(img.dataset.failed)return;img.dataset.failed="1";img.style.display="none";}
     function initNav(){var btn=document.querySelector("[data-nav-toggle]"),nav=document.querySelector(".nav-links");if(!btn||!nav)return;btn.addEventListener("click",function(){var open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",open?"true":"false")})}
     function initConsentLink(){document.querySelectorAll("[data-consent-reset]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();try{if(window.googlefc&&googlefc.showRevocationMessage){googlefc.showRevocationMessage();return}}catch(err){}window.location.href="/privacy/"})})}
+    /* Download feedback: the button turns green for a moment after a tap. */
+    document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[download]");if(!a||a.classList.contains("done"))return;var s=a.querySelector("span"),t=s&&s.textContent;a.classList.add("done");if(s)s.textContent="Saved ✓";setTimeout(function(){a.classList.remove("done");if(s)s.textContent=t},2500)});
     document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.fallbackHandled){t.dataset.fallbackHandled="1";fallbackImg(t)}},true);
     if(document.readyState!=="loading"){initNav();initConsentLink()}else document.addEventListener("DOMContentLoaded",function(){initNav();initConsentLink()});
     </script>

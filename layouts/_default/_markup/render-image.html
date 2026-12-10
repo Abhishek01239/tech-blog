@@ -1,0 +1,5 @@
+{{- if hasPrefix .Destination "/images/wallpapers/" -}}
+{{- partial "wp-tile.html" (dict "src" .Destination "alt" .Text "sizes" "(max-width: 900px) 100vw, 860px") -}}
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

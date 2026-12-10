@@ -1,0 +1,37 @@
+{{/* ===== Wallpaper tile: responsive WebP preview + download button =====
+   Usage: {{ partial "wp-tile.html" (dict "src" "/images/wallpapers/x/y.jpg" "alt" "..." "title" "Name" "href" "/wallpapers/col/" "eager" false "sizes" "...") }}
+   The download link always points at the original full-size file. */}}
+{{ $src := .src | default "" }}
+{{ $alt := .alt | default "" }}
+{{ $title := .title | default "" }}
+{{ $href := .href | default "" }}
+{{ $eager := .eager | default false }}
+{{ $sizes := .sizes | default "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" }}
+{{ $w := 2048 }}{{ $h := 1152 }}{{ $kb := 0 }}
+{{ $res := resources.Get (strings.TrimPrefix "/" $src) }}
+{{ with $res }}{{ $w = .Width }}{{ $h = .Height }}{{ $kb = div (len .Content) 1024 }}{{ end }}
+{{ $i480 := partial "img.html" (dict "src" $src "w" 480) }}
+{{ $i960 := partial "img.html" (dict "src" $src "w" 960) }}
+{{ $i1600 := partial "img.html" (dict "src" $src "w" 1600) }}
+{{ $file := printf "nexivo-%s" (path.Base $src) }}
+{{ $portrait := gt $h $w }}
+<figure class="wp{{ if $portrait }} wp-portrait{{ end }}">
+    <div class="wp-media" style="aspect-ratio:{{ $w }}/{{ $h }}">
+        <a class="wp-view" href="{{ $src }}" target="_blank" rel="noopener" aria-label="Open {{ or $title $alt }} full size">
+            <img src="{{ $i960 }}"{{ if ne $i480 $i960 }} srcset="{{ $i480 }} 480w, {{ $i960 }} 960w{{ if ne $i960 $i1600 }}, {{ $i1600 }} 1600w{{ end }}" sizes="{{ $sizes }}"{{ end }}
+                 alt="{{ $alt }}" width="{{ $w }}" height="{{ $h }}" decoding="async"
+                 {{ if $eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+        </a>
+        <span class="wp-badge">{{ $w }}×{{ $h }}</span>
+        <a class="wp-dl" href="{{ $src }}" download="{{ $file }}" aria-label="Download {{ or $title $alt }} ({{ $w }}×{{ $h }} JPG{{ if $kb }}, {{ $kb }} KB{{ end }})">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download</span>
+        </a>
+    </div>
+    {{ if or $title $href }}
+    <figcaption class="wp-cap">
+        {{ if $href }}<a href="{{ $href }}">{{ $title }}</a>{{ else }}<span>{{ $title }}</span>{{ end }}
+        <small>{{ $w }}×{{ $h }}{{ if $kb }} · {{ $kb }} KB{{ end }} · JPG</small>
+    </figcaption>
+    {{ end }}
+</figure>
