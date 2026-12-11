@@ -46,8 +46,22 @@ jobs:
       - name: Install CPU-only PyTorch and the upscaler
         if: steps.check.outputs.missing != '0'
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install spandrel pillow numpy
+          # Pin torch + torchvision as a matched pair from PyTorch's official
+          # compatibility table (torch 2.5.1 <-> torchvision 0.20.1, Python 3.12),
+          # installed together from the CPU index in one command.
+          # The old unpinned install (`pip install torch` from here, then
+          # `pip install spandrel` from PyPI) let pip resolve latest torch
+          # with a mismatched torchvision, which broke
+          # `from spandrel import ModelLoader` in scripts/make_4k.py with
+          # "RuntimeError: operator torchvision::nms does not exist"
+          # (all 23 runs failed at that import). spandrel's torch/torchvision
+          # requirements are unpinned, so installing it after the pinned pair
+          # leaves those versions alone. Verified locally 2026-12-11: clean
+          # venv, torch 2.5.1+cpu + torchvision 0.20.1+cpu + spandrel 0.4.2,
+          # `from spandrel import ModelLoader` succeeds and make_4k.py
+          # upscaled a 2048x1152 test image to 3840x2160.
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install spandrel==0.4.2 pillow numpy
 
       - name: Cache Real-ESRGAN weights
         if: steps.check.outputs.missing != '0'
