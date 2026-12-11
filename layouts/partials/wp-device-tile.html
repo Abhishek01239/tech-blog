@@ -18,6 +18,7 @@
       <span class="wp-badge">{{ $w }}×{{ $h }}</span>
     </a>
     <figcaption class="wp-cap"><a href="{{ $wp.href }}">{{ $wp.name }}</a></figcaption>
+    {{ with $wp.desc }}<p class="wp-desc">{{ . }}</p>{{ end }}
     <div class="wp-actions"><div class="wp-set">
       <a class="dl dl-main" href="{{ $src }}" download="nexivo-{{ $name }}.jpg">{{ partial "dl-icon.html" }}<span>Download</span>{{ if $kb }}<small>{{ $kb }} KB</small>{{ end }}</a>
     </div></div>

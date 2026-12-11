@@ -20,7 +20,7 @@
     </p>
     <nav class="chip-row" aria-label="Styles">
       <a href="/{{ $device }}/" class="chip{{ if not $style }} active{{ end }}">All</a>
-      {{ range hugo.Data.styles.list }}<a href="/{{ $device }}/{{ .slug }}/" class="chip{{ if eq .slug $style }} active{{ end }}">{{ .title }}</a>{{ end }}
+      {{ range hugo.Data.styles.list }}{{ if len (partial "wp-gather.html" (dict "device" $device "style" .slug)) }}<a href="/{{ $device }}/{{ .slug }}/" class="chip{{ if eq .slug $style }} active{{ end }}">{{ .title }}</a>{{ end }}{{ end }}
     </nav>
   </div>
 </section>

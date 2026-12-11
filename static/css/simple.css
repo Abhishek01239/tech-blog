@@ -88,6 +88,7 @@ main{display:block;min-height:60vh}
 .wp-zoom{position:absolute;top:.55rem;right:.6rem;z-index:2;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;opacity:.85}
 .wp-cap{padding:.65rem .15rem .1rem}
 .wp-cap a,.wp-cap span{display:block;font-weight:650;font-size:.98rem;text-decoration:none;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wp-desc{font-size:.88rem;color:var(--muted);line-height:1.55;margin:.45rem .15rem 0}
 .wp-actions{margin-top:.55rem}
 .wp-set{display:flex;gap:.45rem;flex-wrap:wrap;align-items:stretch}
 .dl{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem .9rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;line-height:1.15;
