@@ -7,7 +7,9 @@
               then the style's cover image.
      Newest first = file names sorted Z→A, so start names with the date:
      2026-12-10-neon-alley.jpg → shown as "Neon Alley".
-     Returns a slice of dicts {src, alt, name, href, style}. */}}
+     Phone descriptions come from data/phone_wallpapers.toml (matched by file
+     name) and are returned as "desc" on each dict.
+     Returns a slice of dicts {src, alt, name, href, style, desc}. */}}
 {{ $device := .device | default "desktop" }}
 {{ $style := .style | default "" }}
 {{ $titles := dict }}{{ range hugo.Data.styles.list }}{{ $titles = merge $titles (dict .slug .title) }}{{ end }}
@@ -25,7 +27,8 @@
   {{ $stem := strings.TrimSuffix (path.Ext .Name) (path.Base .Name) }}
   {{ $name := replaceRE `^\d{4}-\d{2}-\d{2}[-_]?` "" $stem | replaceRE `[-_]+` " " | title }}
   {{ $st := index $titles $slug | default (title $slug) }}
-  {{ $out = $out | append (dict "src" (printf "/%s" (strings.TrimPrefix "/" .Name)) "alt" (printf "%s — %s %s wallpaper, AI-generated" $name $st (cond (eq $device "phone") "phone" "laptop")) "name" $name "href" (printf "/%s/%s/" $device $slug) "style" $slug) }}
+  {{ $desc := "" }}{{ $base := path.Base .Name }}{{ range site.Data.phone_wallpapers.wallpapers }}{{ if eq .file $base }}{{ $desc = .description }}{{ end }}{{ end }}
+  {{ $out = $out | append (dict "src" (printf "/%s" (strings.TrimPrefix "/" .Name)) "alt" (printf "%s — %s %s wallpaper, AI-generated" $name $st (cond (eq $device "phone") "phone" "laptop")) "name" $name "href" (printf "/%s/%s/" $device $slug) "style" $slug "desc" $desc) }}
 {{ end }}
 
 {{/* 2. desktop also gets the landscape images already published in collections + style covers */}}

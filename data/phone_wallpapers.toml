@@ -1,0 +1,115 @@
+# Phone wallpapers — one portrait wallpaper per style (1080x1920, 9:16).
+# DRAFT descriptions for Abhishek to review and edit before anything goes live.
+# Each description is 80-150 words: what's in the image and its mood, the main
+# colours, which devices it suits (lock screen, home screen, dark mode), and
+# how to set it as a wallpaper. The site shows the description under each
+# wallpaper on its /phone/<style>/ page (see layouts/partials/wp-device-tile.html).
+# Images live at static/images/wallpapers/phone/<style>/<file>.
+
+[[wallpapers]]
+file = "2026-12-11-green-valley-waterfall.jpg"
+style = "nature"
+name = "Green Valley Waterfall"
+description = "A green valley opens beneath soft morning light, with a thin waterfall spilling down dark rock into a calm pool below. Ferns and tall grass frame the edges, and a light mist hangs over the water, so the whole scene feels fresh and quiet rather than busy. The main colours are deep leaf green, soft sage, and the pale gold of early sun on wet stone. It suits a lock screen best, where the waterfall sits behind the clock, and it works just as well on a home screen in light or dark mode because the middle of the image stays calm. To set it, download the image, open it in your gallery or Photos app, and choose Set as wallpaper, then drag it until the waterfall sits where you like it."
+
+[[wallpapers]]
+file = "2026-12-11-quiet-dune-tree.jpg"
+style = "minimal"
+name = "Quiet Dune Tree"
+description = "A single small tree stands on a smooth dune under a wide pastel sky, with almost nothing else in the frame. The emptiness is the point: there is plenty of clear sky for the clock and plenty of clear sand for your app icons, so nothing on your phone fights the picture. The colours are soft peach, pale cream, and a dusty green that stays gentle in any light. It is best as a home screen in light mode, and it also works on a lock screen if you like very calm mornings. To set it, download the image, open it in Photos or your gallery, tap Set as wallpaper, and leave the tree slightly off-centre so the screen still feels open."
+
+[[wallpapers]]
+file = "2026-12-11-teal-amber-flow.jpg"
+style = "abstract"
+name = "Teal Amber Flow"
+description = "Soft ribbons of teal, amber, and violet drift across a dark background, folding over each other like slow-moving silk. There is no object to look at and no horizon, just colour and movement, which makes it feel elegant rather than loud. The dark base keeps the bright ribbons glowing, so white text and icons stay easy to read on top of it. It suits a home screen in dark mode best, and it also makes a calm lock screen because the brightest colours sit near the edges. To set it, download the image, open it in your gallery or Photos app, choose Set as wallpaper, and pick the home screen or both screens."
+
+[[wallpapers]]
+file = "2026-12-11-distant-ringed-planet.jpg"
+style = "space"
+name = "Distant Ringed Planet"
+description = "A small ringed planet hangs in a deep starfield, with a faint nebula glowing softly behind it and thousands of tiny stars scattered across the dark. The mood is quiet and far away, the kind of picture that makes a phone feel calm every time you unlock it. The main colours are near-black blue, silver white, and a faint teal glow around the planet's rings. It is best on a lock screen in dark mode, where the stars sit behind the clock, and it also works as a home screen because the centre stays dark enough for icons. To set it, download the image, open it in Photos or your gallery, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-violet-spiral-galaxy.jpg"
+style = "galaxy"
+name = "Violet Spiral Galaxy"
+description = "A spiral galaxy turns slowly across the frame, its arms made of violet and teal clouds threaded with gold stars. The bright golden centre draws your eye first, then the colour fades out into deep purple and black at the edges, so the whole image feels both dramatic and dreamy. The main colours are violet, teal, and warm gold on a near-black sky. It suits a lock screen best, where the golden core sits just below the clock, and it is lovely in dark mode because the dark edges keep icons readable. To set it, download the image, open it in your gallery or Photos app, tap Set as wallpaper, and drag it until the spiral sits where you like it."
+
+[[wallpapers]]
+file = "2026-12-11-golden-peak.jpg"
+style = "mountain"
+name = "Golden Peak"
+description = "A snow-capped mountain peak catches the last amber light of the day, with soft pink sky above and mist sitting low in the valley below. The peak is strong and simple, and the empty sky around it leaves room for the clock and your widgets without any clutter. The main colours are warm amber, soft peach, pale blue, and white snow. It is best as a lock screen, where the peak rises behind the time, and it also works on a home screen in either light or dark mode. To set it, download the image, open it in Photos or your gallery, choose Set as wallpaper, and position the peak slightly to one side."
+
+[[wallpapers]]
+file = "2026-12-11-neon-rain-street.jpg"
+style = "streets"
+name = "Neon Rain Street"
+description = "A narrow city street at night, wet from rain, with neon signs in pink and blue glowing above the shops and reflecting in the puddles. The street runs away into a soft haze, and the rain makes every light smear into colour, so the mood is cinematic and a little mysterious rather than harsh. The main colours are deep blue-black, hot pink, and electric cyan. It is best on a lock screen in dark mode, where the neon glows behind the clock, and it also works as a home screen because the middle of the street stays dark enough for icons. To set it, download the image, open it in your gallery or Photos app, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-ringed-planet-rise.jpg"
+style = "planets"
+name = "Ringed Planet Rise"
+description = "A huge ringed planet rises over a quiet alien horizon, with two small moons hanging in a dusky violet sky. The land below is still and empty, so the planet does all the talking, and the whole scene feels otherworldly yet peaceful, like a view from somewhere no one has been. The main colours are dusty violet, soft gold, and the pale blue of the distant sky. It suits a lock screen best, where the planet sits above the clock, and it works in dark mode because the sky stays muted. To set it, download the image, open it in Photos or your gallery, tap Set as wallpaper, and frame the planet near the top of the screen."
+
+[[wallpapers]]
+file = "2026-12-11-little-star-friend.jpg"
+style = "aliens"
+name = "Little Star Friend"
+description = "A small friendly alien creature stands in a glowing purple forest, with big sparkling eyes, soft fur, and two antennae tipped with glowing orbs. Around it are luminous mushrooms and floating lights, and the whole scene feels playful and warm, like a character from a storybook rather than something scary. The main colours are violet, lilac, teal, and the soft pink of the creature's cheeks. It is best as a lock screen, where the little creature greets you every time you pick up the phone, and children love it as a home screen too. To set it, download the image, open it in your gallery or Photos app, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-turquoise-light-waves.jpg"
+style = "ocean"
+name = "Turquoise Light Waves"
+description = "Clear turquoise water fills the frame, with sunlight breaking through the surface in bright rays and soft waves rolling above. The mood is fresh and relaxing, like the first minute of a swim on a warm day, and the gentle movement of the water keeps the picture calm rather than busy. The main colours are turquoise, aqua, white foam, and the deep blue of the water below. It suits a home screen best, where the bright water sits behind your icons, and it also works on a lock screen in light mode. To set it, download the image, open it in Photos or your gallery, tap Set as wallpaper, and choose the home screen or both screens."
+
+[[wallpapers]]
+file = "2026-12-11-misty-forest-path.jpg"
+style = "forest"
+name = "Misty Forest Path"
+description = "A quiet path winds between tall trees in a misty green forest, with sunbeams breaking through the leaves and soft fog settling between the trunks. The mood is peaceful and grounding, the kind of picture that slows you down for a second every time you see it. The main colours are deep moss green, soft sage, and the pale gold of sunlight through mist. It is best as a lock screen, where the path leads your eye down past the clock, and it works in both light and dark mode because the middle of the image stays soft. To set it, download the image, open it in your gallery or Photos app, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-dawn-dunes.jpg"
+style = "desert"
+name = "Dawn Dunes"
+description = "Golden desert dunes roll away under a soft dawn sky, their long shadows drawing smooth curves across the sand. There is nothing else in the frame, just sand, light, and sky, so the picture feels warm, still, and very minimal. The main colours are warm gold, soft peach, and the pale blue of the early morning sky. It suits a home screen best, where the clean sand sits behind your icons without distracting from them, and it is lovely on a lock screen at sunrise. To set it, download the image, open it in Photos or your gallery, tap Set as wallpaper, and leave the dune ridge near the middle of the screen."
+
+[[wallpapers]]
+file = "2026-12-11-riverside-lights.jpg"
+style = "city-nights"
+name = "Riverside Lights"
+description = "A city skyline glows at night, its towers and windows reflected in the calm river below. The lights are warm gold and cool white against a deep blue sky, and the water doubles every light, so the whole scene feels polished and energetic without being noisy. The mood is the city at its best, just after dark. It is best on a lock screen in dark mode, where the skyline sits behind the clock, and it also works as a home screen because the river at the bottom stays dark enough for icons. To set it, download the image, open it in your gallery or Photos app, choose Set as wallpaper, and frame the skyline near the top."
+
+[[wallpapers]]
+file = "2026-12-11-sea-sunset.jpg"
+style = "sunset"
+name = "Sea Sunset"
+description = "The sun sinks into the sea under a sky of orange, pink, and violet, with soft clouds catching the last light and the water glowing beneath them. The mood is warm and hopeful, the end of a good day rather than the end of anything sad, and the colours stay rich even on a small screen. The main colours are deep orange, soft pink, violet, and the dark blue of the evening sea. It is best as a lock screen, where the sun sits just below the clock, and it works in dark mode because the lower half of the image stays dark. To set it, download the image, open it in Photos or your gallery, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-snowfall-pines.jpg"
+style = "winter"
+name = "Snowfall Pines"
+description = "Snow-covered pine trees stand quietly in gentle snowfall, under a soft pale sky that makes everything feel still and hushed. The snow softens every edge, and the faint flakes give the picture a calm, slow feeling, like the world has paused for a moment. The main colours are white, pale blue-grey, and the deep green of the pines showing through the snow. It is best as a lock screen in winter, where the pale sky sits behind the clock, and it also works as a home screen in light mode. To set it, download the image, open it in your gallery or Photos app, tap Set as wallpaper, and choose the lock screen or both screens."
+
+[[wallpapers]]
+file = "2026-12-11-red-fox-in-snow.jpg"
+style = "animals"
+name = "Red Fox In Snow"
+description = "A red fox stands in a snowy forest and looks straight at the viewer, its bright orange coat glowing against the white snow and dark green pines. The fox is calm and curious rather than shy, and the portrait feels alive, like the animal might move if you look away. The main colours are fiery orange, white snow, and deep forest green. It is best as a lock screen, where the fox's face sits just below the clock and greets you every time you unlock the phone, and it also makes a warm home screen. To set it, download the image, open it in Photos or your gallery, and choose Set as wallpaper."
+
+[[wallpapers]]
+file = "2026-12-11-cherry-blossom-dusk.jpg"
+style = "anime-inspired"
+name = "Cherry Blossom Dusk"
+description = "Cherry blossom branches frame a green hillside at dusk, with pink petals drifting through the air and a golden sunset glowing behind layered mountains. The style is anime, with bold outlines, cel shading, and dramatic light, but the mood is gentle and a little wistful, like the end of spring. The main colours are soft pink, warm gold, deep green, and the dusky blue of the evening sky. It is best as a lock screen, where the blossoms frame the clock, and it works in both light and dark mode. To set it, download the image, open it in your gallery or Photos app, tap Set as wallpaper, and keep the blossoms near the top of the screen."
+
+[[wallpapers]]
+file = "2026-12-11-little-green-hills.jpg"
+style = "3d-cartoon"
+name = "Little Green Hills"
+description = "Soft rounded green hills roll under a bright blue sky, with one small round tree, a few fluffy clouds, and warm cartoon light that makes everything look friendly and touchable. The style is 3D cartoon, with smooth shapes and soft shadows, and the mood is cheerful and simple, like a scene from a children's story. The main colours are fresh leaf green, sky blue, and warm cream. It is best as a home screen, where the clean hills sit behind your icons without any clutter, and children love it as a lock screen too. To set it, download the image, open it in your gallery or Photos app, and choose Set as wallpaper."

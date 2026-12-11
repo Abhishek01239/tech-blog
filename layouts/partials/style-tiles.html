@@ -11,10 +11,12 @@
     {{ if not $has }}{{ with first 1 .Pages }}{{ with index . 0 }}{{ with .Params.image }}{{ $hero = . }}{{ $has = resources.Get (strings.TrimPrefix "/" .) }}{{ end }}{{ end }}{{ end }}{{ end }}
   {{ end }}
   {{ $count := add (len (partial "wp-gather.html" (dict "device" "desktop" "style" $slug))) (len (partial "wp-gather.html" (dict "device" "phone" "style" $slug))) }}
+  {{ if $count }}
   <a class="style-tile{{ if not $has }} no-img{{ end }}" href="/desktop/{{ $slug }}/" data-phone-href="/phone/{{ $slug }}/">
     {{ if $has }}<img src="{{ partial "img.html" (dict "src" $hero "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
     <span class="style-name">{{ $title }}</span>
-    <span class="style-count">{{ if $count }}{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
+    <span class="style-count">{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}</span>
   </a>
+  {{ end }}
 {{ end }}
 </div>
