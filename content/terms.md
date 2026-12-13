@@ -1,12 +1,12 @@
 ---
 title: "Terms of Service"
 date: 2026-10-01
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 draft: false
 description: "Terms of Service for Nexivo."
 ---
 
-*Last updated: December 10, 2026*
+*Last updated: December 13, 2026*
 
 ## Acceptance of terms
 

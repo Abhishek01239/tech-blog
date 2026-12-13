@@ -1,32 +1,66 @@
-# AdSense re-application checklist
+# Nexivo AdSense readiness checklist
 
-The first application was rejected for "low value content". This branch rebuilds the site around original, first-hand content. Some steps need the site owner and can't be automated.
+Google decides AdSense approval. This checklist records what has been
+done on the site and what only the account owner can do. It does not
+guarantee approval.
 
-## Done on this branch
+## Done on the site
 
-- [x] **Retired all 8 remaining news-rewrite posts** to `archive/posts/` (not built). Rewritten news is the most common cause of a "low value content" decision. Combined with the earlier 20, all 28 news posts are now out of the build.
-- [x] **10 new guides built from the owner's own repositories**, each using real code from those projects, with outputs that were actually run (FAISS, chunking, CVSS, FFmpeg, loudnorm, git and FastAPI tests were all executed while writing):
-  - AI: RAG PDF app architecture, chunk size and overlap, resume screener's seven versions, cosine vs L2 in FAISS
-  - Automation: Thompson-sampling bandit (with simulation chart), 16:9 → 9:16 FFmpeg layouts (with real output frames), two-pass loudnorm
-  - DevOps: GitHub Actions cron gotchas, the `git rebase -X ours` trap
-  - Cybersecurity: FastAPI file upload security
-- [x] **Finished the 3 drafts** (CVSS, CVE tracker, Hugo on Vercel) and published them. Removed the owner checklists, filled the "what I'd do differently" section, added a tested CVSS calculator, and documented a real local/production Hugo version mismatch.
-- [x] **Original cover image for every post** (generated, no stock or AI photos) plus two real figures.
-- [x] **New category structure** matching the content: AI, Automation, DevOps, Cybersecurity, each with an intro paragraph.
-- [x] **Homepage, footer, About and Editorial Policy** updated to describe the site honestly, including that AI tools may help with drafting and that the author reviews everything.
-- [x] **Weekly Vulnerability Watch refresh workflow.** The snapshot had not been refreshed since 13 November.
-- [x] **Local Hugo now matches production** (`hugo-bin` pinned to 0.167.0 in `package.json`).
+- [x] Custom domain live over HTTPS at `https://www.nexivo.org.in/`.
+- [x] Clear navigation to Phone, Laptop, Collections, Guides, About,
+  and Contact, with Privacy, Terms, Disclaimer, and Editorial Policy
+  linked in the footer.
+- [x] About page identifies the independent operator, Jaiswar
+  Abhishek, and explains how the site is run.
+- [x] Contact page and email address are published.
+- [x] Privacy Policy explains hosting logs, email correspondence,
+  analytics status, cookies, advertising, and consent.
+- [x] Terms and Disclaimer explain the AI-generated images and the
+  personal-use licence.
+- [x] Editorial Policy explains theme choice, AI disclosure, visual
+  checking, uniqueness, corrections, and advertising independence.
+- [x] `static/ads.txt` contains the owner's Google publisher record.
+- [x] The AdSense verification meta tag is present in the page head.
+- [x] Ad requests remain disabled until consent management is
+  configured and the site is approved; no empty ad boxes are shown.
+- [x] Robots rules allow Google and AdSense crawlers and point to the
+  sitemap.
+- [x] Canonical URLs, descriptions, Open Graph data, article schema,
+  RSS discovery, and descriptive image alt text are present.
+- [x] Thin taxonomy/category pages are kept out of the sitemap until
+  they have enough real collections.
+- [x] The orphan Vulnerability Watch tool page is noindexed so it does
+  not dilute the wallpaper site's topical focus.
+- [x] Practical wallpaper guides cover resolution choice, setup on
+  every device, blurry/crop troubleshooting, icon readability, and
+  how Nexivo images are made and licensed.
+- [x] Two checked desktop wallpapers are published daily with
+  substantive original notes, honest AI disclosure, and honest
+  2048 × 1152 original / 3840 × 2160 upscaled dimensions.
 
-## Owner to-do before re-applying
+## Owner-only steps
 
-1. **Read every post before merging.** You are the named author. Fix anything that doesn't sound like you, and correct any detail about your projects that is wrong. Each post links to the repo it describes.
-2. **Fix the bugs the posts describe, or keep the posts honest.** Several posts say "here is what I'd fix". If you fix them in the repos, add a short "Update:" note to the post.
-3. **Merge, then run the Vulnerability Watch workflow once** (Actions → Refresh Vulnerability Watch snapshot → Run workflow).
-4. **Search Console:** submit `sitemap.xml` again, and let the retired URLs return 404 (or use Removals).
-5. **Keep publishing, slowly.** Aim for 1–2 new guides a week for the next 4–6 weeks, in the same style: something you built, with real code and output. 20+ strong posts is a comfortable target.
-6. **Consent management:** create the GDPR message in AdSense (Privacy & messaging) so ads can serve in the EEA, UK and Switzerland.
-7. **Re-apply** after a few weeks of steady publishing, once Google has recrawled the site.
+1. **AdSense consent message:** In AdSense, open **Privacy &
+   messaging** and create/publish the European regulations message
+   using Google's certified consent management platform for the site.
+2. **Search Console:** Verify `nexivo.org.in`, submit
+   `https://www.nexivo.org.in/sitemap.xml`, and check coverage for
+   the homepage, daily collections, guides, phone, and desktop pages.
+3. **Let content accumulate and be recrawled.** Daily pairs plus the
+   guides need time to be indexed. Requesting review immediately
+   after a major rebuild can repeat a low-value-content decision.
+4. **Request AdSense review** from the owner's AdSense account when
+   the site has a steady run of daily collections and Search Console
+   shows the important pages indexed.
+5. **After approval:** enable ad serving only after the consent
+   message is live, keep ads labelled and away from download buttons,
+   and continue the daily checked publishing standard.
 
-## After approval
+## Risks to keep in view
 
-Keep following the editorial policy. Mass-published, unedited AI articles can get ads limited or the account disabled after approval.
+- A wallpaper site is image-led, so the written collection notes and
+  guides must remain substantial and original.
+- AI-generated images must stay disclosed and visually checked.
+- Do not bulk-upload images, copy other wallpaper sites, use existing
+  characters or brands, or claim native 4K for upscaled files.
+- Do not place ads on thin, empty, or misleading pages.

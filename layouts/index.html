@@ -8,9 +8,9 @@
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-copy">
-            <span class="eyebrow">Free AI wallpapers · no sign-up</span>
+            <span class="eyebrow">2 new wallpapers daily · no sign-up</span>
             <h1>Wallpapers worth<br><span class="outline">staring at.</span></h1>
-            <p class="hero-desc">Original AI-generated wallpapers in small, hand-checked collections. Tap download, set it, done.</p>
+            <p class="hero-desc">Two original AI-generated desktop wallpapers every day, checked before publishing, with honest 4K notes and practical setup guides. Tap download, set it, done.</p>
             <div class="hero-cta">
                 <a href="/phone/" class="btn" data-door-cta="phone">📱 Phone wallpapers</a>
                 <a href="/desktop/" class="btn btn-ghost" data-door-cta="desktop">💻 Laptop wallpapers</a>
@@ -57,7 +57,7 @@
                 <div class="door-text">
                     <span class="eyebrow">💻 Laptop &amp; desktop</span>
                     <h2>Laptop wallpapers</h2>
-                    <p>16:9 in 4K (3840×2160) and HD, every style.</p>
+                    <p>Two new 16:9 wallpapers daily, in 4K (3840×2160, AI-upscaled) and HD.</p>
                     <span class="btn">Browse laptop wallpapers →</span>
                 </div>
             </a>
@@ -111,13 +111,42 @@
     </div>
 </section>
 
+{{/* ============ EDITORIAL / GUIDES ============ */}}
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Checked, disclosed, useful</span>
+            <h2>More than a download button</h2>
+            <p>Every Nexivo wallpaper is AI-generated and checked before it goes live. Daily posts explain what each image shows, where the quiet space for icons is, which screens it suits, and whether the 4K file is upscaled. That context helps you choose a wallpaper that still works behind shortcuts, widgets, and a dock.</p>
+        </div>
+        <div class="featured-grid">
+            {{ range first 3 (where .Site.RegularPages "Section" "guides") }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+        </div>
+        <p class="ai-note">Read the <a href="/editorial-policy/">editorial policy</a> for how themes are chosen and checked, or browse all <a href="/guides/">wallpaper guides</a>.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container article-body">
+        <h2>Wallpaper questions, answered</h2>
+        <h3>Are the wallpapers really 4K?</h3>
+        <p>The 4K download is 3840 × 2160 pixels. Daily desktop originals are generated at 2048 × 1152 and upscaled, so Nexivo labels them AI-upscaled rather than native 4K photographs.</p>
+        <h3>Can I use a wallpaper for free?</h3>
+        <p>Yes, for personal use on your own laptop, desktop, tablet, or phone. Selling the images, putting them in a paid pack or product, or using them in advertising needs written permission.</p>
+        <h3>How often are new wallpapers published?</h3>
+        <p>Two new desktop wallpapers are published every day on one theme, with notes on composition, icon readability, screen sizes, and setup. Phone wallpapers are portrait and organised by style.</p>
+        <h3>Are the images photographs?</h3>
+        <p>No. Every image is AI-generated, checked before publishing, and does not depict a real person, place, logo, brand, or existing character.</p>
+    </div>
+</section>
+
 {{/* ============ HOW IT WORKS ============ */}}
 <section class="section">
     <div class="container">
         <ol class="steps">
             <li><strong>Pick</strong><span>Browse by style or the latest drops.</span></li>
             <li><strong>Download</strong><span>One tap saves the full-size JPG.</span></li>
-            <li><strong>Set it</strong><span>Each collection explains how on Windows, Mac, Android and iPhone.</span></li>
+            <li><strong>Set it</strong><span>Each daily post and guide explains how on Windows, Mac, Android and iPhone.</span></li>
         </ol>
     </div>
 </section>

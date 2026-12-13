@@ -13,7 +13,7 @@
         {{ if $img }}
         <img src="{{ $i800 }}"{{ if ne $i480 $i800 }} srcset="{{ $i480 }} 480w, {{ $i800 }} 800w" sizes="(max-width: 700px) 100vw, 33vw"{{ end }} alt="{{ $name }}" width="800" height="450" decoding="async" {{ if $priority }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
         {{ end }}
-        <span class="card-count">{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}</span>
+        <span class="card-count">{{ if eq $page.Section "guides" }}Guide{{ else }}{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}{{ end }}</span>
     </div>
     <div class="card-body">
         <span class="card-cat">{{ $cat }}</span>

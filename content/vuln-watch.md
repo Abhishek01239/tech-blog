@@ -5,6 +5,5 @@ date: 2026-11-13
 lastmod: 2026-12-07
 layout: "vuln-watch"
 draft: false
-sitemap:
-  priority: 0.7
+noindex: true
 ---

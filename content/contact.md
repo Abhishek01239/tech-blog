@@ -1,7 +1,7 @@
 ---
 title: "Contact"
 date: 2026-10-01
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 draft: false
 description: "Contact Nexivo — corrections, wallpaper suggestions, and advertising inquiries."
 ---

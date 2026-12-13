@@ -1,7 +1,7 @@
 ---
 title: "Editorial Policy"
 date: 2026-10-01
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 draft: false
 description: "How Nexivo chooses wallpaper themes, generates and checks collections, discloses AI use, and handles corrections."
 ---
@@ -12,12 +12,12 @@ Nexivo is an independent site run by [Jaiswar Abhishek](/about/). Advertisers, s
 
 ## What gets published
 
-Nexivo publishes small, curated wallpaper collections rather than a
-high volume of images. One collection covers one theme, holds eight
-wallpapers, and arrives about every three days. A theme is chosen
-when it can be done well: nature, minimal, abstract, space,
-anime-inspired, and 3D cartoon. Bulk uploads of hundreds of images
-are not published.
+Nexivo publishes two desktop wallpapers every day on one theme,
+rather than bulk-uploading hundreds of images. Themes rotate through
+nature, minimal, abstract, space, galaxy, mountain, streets, planets,
+aliens, ocean, forest, desert, city nights, sunset, winter, animals,
+anime-inspired, and 3D cartoon. A theme is not repeated as a renamed
+copy of an earlier pair.
 
 The tech blog that Nexivo used to be was retired on 10 December
 2026; its 13 guides are archived in the site's repository, not
@@ -32,7 +32,7 @@ copies of existing artwork, characters, logos, or brands.
 
 Before a collection is published, the author:
 
-1. Generates a small batch of images for one theme, with prompts
+1. Generates two images for one theme, with prompts
    that exclude text, logos, brands, real people, and existing
    characters.
 2. Opens every image and removes any with garbled text, distorted
@@ -40,13 +40,13 @@ Before a collection is published, the author:
    wallpaper.
 3. Checks that no two images in the collection are near-duplicates
    of each other or of an earlier collection.
-4. Writes the collection page for the images that remain: what each
+4. Writes the daily collection page: what each
    image shows, what it is best for, its real resolution, and how
    to set it as a wallpaper.
 5. Reviews the title and summary so they are not misleading — in
    particular, an image is never claimed to be 4K unless it is.
 
-Collections that do not meet these checks are not published.
+A daily pair that does not meet these checks is not published; replacement images are generated and checked instead.
 
 ## Corrections and updates
 

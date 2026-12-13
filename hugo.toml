@@ -9,7 +9,7 @@ enableRobotsTXT = true
   category = "categories"
 
 [params]
-  description = "Free AI-generated desktop and phone wallpapers, published as small curated collections by an independent student developer. Every image is AI-generated, checked by a person, and free to download for personal use."
+  description = "Two original AI-generated 4K-ready desktop wallpapers every day, plus portrait phone wallpapers and practical setup guides. Every image is checked before publishing and free for personal use."
   author = "Jaiswar Abhishek"
   # Shown in bylines, the author box and structured data. Confirm the spelling.
   authorName = "Jaiswar Abhishek"
@@ -19,6 +19,9 @@ enableRobotsTXT = true
   contactEmail = "jaiswarabhishek12@gmail.com"
   # Google AdSense publisher ID, used for the verification meta tag and ads.txt.
   adsensePublisher = "ca-pub-1455389319625277"
+  # Keep false until the owner has configured Google's certified consent message
+  # in AdSense and the site is approved. Verification metadata and ads.txt stay live.
+  adsenseEnabled = false
   # Ad unit IDs from AdSense > Ads > By ad unit. Leave empty until units exist;
   # ad slots render nothing while empty, so no empty boxes appear on the site.
   adsenseSlotArticle = "5005825680"
@@ -64,9 +67,14 @@ enableRobotsTXT = true
   weight = 4
 
 [[menu.main]]
+  name = "Guides"
+  url = "/guides/"
+  weight = 5
+
+[[menu.main]]
   name = "Contact"
   url = "/contact/"
-  weight = 5
+  weight = 6
 
 [caches]
   [caches.images]

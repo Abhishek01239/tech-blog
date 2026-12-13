@@ -32,9 +32,15 @@
   </div>
   {{ else }}
   <div class="empty-state">
-    <p>The first {{ with $styleTitle }}{{ . }} {{ end }}{{ if $isPhone }}phone{{ else }}laptop{{ end }} wallpapers are on their way. New wallpapers are added every few days.</p>
+    <p>The first {{ with $styleTitle }}{{ . }} {{ end }}{{ if $isPhone }}phone{{ else }}laptop{{ end }} wallpapers are on their way. Two new desktop wallpapers are published daily, rotating through the styles.</p>
     <a class="btn btn-ghost" href="/{{ $device }}/">See all {{ if $isPhone }}phone{{ else }}laptop{{ end }} wallpapers</a>
   </div>
   {{ end }}
-  <p class="ai-note">Every image on Nexivo is AI-generated and checked by a person before it is published. Free for personal use. {{ if $isPhone }}Looking for your laptop? <a href="/desktop/{{ with $style }}{{ . }}/{{ end }}">Laptop &amp; desktop versions →</a>{{ else }}On a phone? <a href="/phone/{{ with $style }}{{ . }}/{{ end }}">Phone versions →</a>{{ end }}</p>
+  <p class="ai-note">Every image on Nexivo is AI-generated and checked before it is published. Free for personal use. {{ if $isPhone }}Looking for your laptop? <a href="/desktop/{{ with $style }}{{ . }}/{{ end }}">Laptop &amp; desktop versions →</a>{{ else }}On a phone? <a href="/phone/{{ with $style }}{{ . }}/{{ end }}">Phone versions →</a>{{ end }}</p>
+  <section class="article-body" aria-label="Choosing {{ with $styleTitle }}{{ . }} {{ end }}{{ if $isPhone }}phone{{ else }}desktop{{ end }} wallpapers">
+    <h2>Choosing {{ with $styleTitle }}{{ . }} {{ end }}{{ if $isPhone }}phone{{ else }}laptop &amp; desktop{{ end }} wallpapers</h2>
+    {{ with $style }}{{ $guide := index hugo.Data.styleguides . }}{{ with $guide }}<p>{{ .guide }}</p><p>{{ .choose }}</p>{{ end }}{{ else }}<p>Start with the shape of your screen, then check contrast and negative space. A wallpaper that looks dramatic full screen can still fail behind icons, widgets, a clock, or a dock. Nexivo notes the quieter side of each daily desktop pair so you can match the image to your layout before downloading.</p>{{ end }}
+    {{ if $isPhone }}<p>Phone wallpapers here are portrait, so they fill Android and iPhone screens without the heavy crop a landscape desktop image needs. Preview the lock screen and home screen separately: many phones darken or blur one of them, and the clock covers the upper part of the frame. Keep the main subject below that area when possible.</p>{{ else }}<p>Desktop wallpapers here are landscape 16:9. Daily pairs include a 2048 × 1152 HD original and a 3840 × 2160 AI-upscaled file for 1440p and 4K monitors. The dimensions are stated honestly on each collection page; the 4K file is not described as a native 4K photograph.</p>{{ end }}
+    <p>New desktop pairs are published daily, rotating through styles. For practical help, read <a href="/guides/choose-4k-wallpaper/">how to choose the right wallpaper size</a>, <a href="/guides/set-wallpaper-on-every-device/">how to set a wallpaper on every device</a>, and <a href="/guides/wallpaper-icon-readability/">how to keep icons readable</a>.</p>
+  </section>
 </div>

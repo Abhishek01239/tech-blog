@@ -1,7 +1,7 @@
 ---
 title: "About Nexivo"
 date: 2026-10-01
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 draft: false
 description: "Nexivo is an independent site by B.Tech student Jaiswar Abhishek with free, curated AI-generated wallpapers for desktop and phone."
 ---
@@ -9,11 +9,11 @@ description: "Nexivo is an independent site by B.Tech student Jaiswar Abhishek w
 ## About Nexivo
 
 Nexivo is an independent wallpaper site with free, curated
-**AI-generated wallpapers for desktop and phone**. Every collection
-is a small set of original images on one theme — nature, minimal,
-abstract, space, anime-inspired, or 3D cartoon — published slowly,
-about one collection every few days, with honest notes on style,
-resolution, and what each image is best for.
+**AI-generated wallpapers for desktop and phone**. Two new desktop
+wallpapers are published every day on one theme — nature, minimal,
+abstract, space, anime-inspired, 3D cartoon, and more — with honest
+notes on composition, resolution, icon readability, and what each
+image is best for. Portrait phone wallpapers are organised by style.
 
 ## Who runs it
 
@@ -30,8 +30,9 @@ changed.
 
 ## What you will find here
 
-- **Curated collections.** Eight original AI-generated wallpapers per
-  collection, on one theme, with a short write-up for each image.
+- **Daily curated pair.** Two original AI-generated desktop
+  wallpapers per day, on one theme, with a substantive write-up for
+  each image.
 - **Honest resolution notes.** Every collection page states the real
   resolution of its images and what devices they suit best. Images
   are not claimed to be 4K unless they are.
@@ -48,12 +49,12 @@ homepage and on every collection page — the images are not
 photographs and do not depict real places, real people, or existing
 characters, logos, or brands.
 
-A collection is generated in a small batch, then checked by a person
+Each daily pair is generated for one theme, then opened and checked
 before it is published: images with garbled text, distorted shapes,
-or the wrong theme are removed, and the write-up is written for the
-images that remain. Nothing is published in bulk, and no collection
-is published without that human check. The full process is in the
-[editorial policy](/editorial-policy/).
+watermarks, or the wrong theme are rejected, and the write-up is
+written for the images that remain. Nothing is bulk-uploaded, and a
+pair is not published until both images pass that check. The full
+process is in the [editorial policy](/editorial-policy/).
 
 ## Corrections
 

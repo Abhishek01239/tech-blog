@@ -15,7 +15,7 @@
     </picture>
     {{ end }}
     <div class="container banner-inner">
-        <span class="eyebrow">{{ if eq .Kind "term" }}Style{{ else if eq .Kind "taxonomy" }}Browse{{ else }}Collections{{ end }}</span>
+        <span class="eyebrow">{{ if eq .Kind "term" }}Style{{ else if eq .Kind "taxonomy" }}Browse{{ else if eq .Section "guides" }}Guides{{ else }}Collections{{ end }}</span>
         <h1>{{ .Title }}{{ if eq .Kind "term" }} wallpapers{{ end }}</h1>
         <p>{{ with .Description }}{{ . }}{{ else }}Free wallpaper collections on {{ site.Title }}.{{ end }}</p>
         {{ with $hero }}<div class="banner-actions">{{ partial "dl-pair.html" (dict "src" . "label" "this cover") }}</div>{{ end }}
@@ -32,7 +32,7 @@
     {{ if eq .Kind "taxonomy" }}{{ partial "style-tiles.html" . }}{{ end }}
     {{ else }}
     <div class="empty-state">
-        <p>The first {{ .Title }} collection is on its way. New collections arrive about every three days.</p>
+        <p>The first {{ .Title }} collection is on its way. Two new desktop wallpapers are published daily, rotating through the styles.</p>
         <a class="btn btn-ghost" href="/wallpapers/">See what's out now</a>
     </div>
     {{ end }}

@@ -1,0 +1,71 @@
+[nature]
+guide = "Nature wallpapers work because they give a screen depth without demanding constant attention. Nexivo nature scenes favour one clear landscape, natural colour, and enough sky, water, or shadow for icons and widgets."
+choose = "Choose a brighter sunrise scene for a light desktop and a darker forest or lake for dark mode. Check where the horizon sits: a low horizon leaves room for shortcuts, while a high horizon suits a dock-heavy layout."
+
+[minimal]
+guide = "Minimal wallpapers are built around restraint: one subject, a simple horizon, or a soft gradient with most of the frame left calm. They are the safest choice for a busy desktop because file names and widgets remain readable."
+choose = "Look for a quiet side that matches your shortcut layout and avoid a bright focal point behind the clock or dock. Minimal does not have to mean empty; a single ridge, tree, or dune can still give the screen character."
+
+[abstract]
+guide = "Abstract wallpapers remove the subject and leave colour, movement, and texture. That makes them flexible across light and dark desktops, especially when the gradient is darker on the side where icons sit."
+choose = "Choose smooth gradients for work screens and stronger contrast for lock screens. Avoid busy patterns behind small text, and check that neon colours do not clash with your dock or app icons."
+
+[space]
+guide = "Space wallpapers combine deep shadow with points of light, which suits dark mode and OLED screens. Nexivo space scenes are original AI-generated compositions, not telescope photographs, and they avoid copying spacecraft, logos, or film imagery."
+choose = "A darker star field keeps icons readable; a bright nebula works better as a lock screen. Check that dense stars do not sit behind small file names, and choose a planet position away from the clock."
+
+[galaxy]
+guide = "Galaxy wallpapers are about scale: a spiral structure, layered stars, and colour that fades into black. They are dramatic without needing a character or a recognisable object in the foreground."
+choose = "Place the bright galactic core away from desktop shortcuts or the phone clock. Darker edges help a dock blend in, while a brighter core can anchor an otherwise empty monitor."
+
+[mountain]
+guide = "Mountain wallpapers give a desktop a strong horizon and a natural sense of depth. Layered ridges are especially practical because the eye reads the scene quickly while the sky remains available for icons."
+choose = "Golden-hour scenes suit light themes; blue-hour and snow scenes are calmer for evening work. Check whether the peak sits behind your widgets and whether white icon labels remain readable over snow or sky."
+
+[streets]
+guide = "Street wallpapers bring structure and reflection to a screen: pavements, windows, signs without readable brands, and wet roads that carry colour across the frame. Nexivo street scenes are original places, not copies of real neighbourhoods."
+choose = "Neon streets suit dark mode and lock screens. For a working desktop, choose a scene with a darker building or sky area for shortcuts and avoid dense signs behind text."
+
+[planets]
+guide = "Planet wallpapers use one large sphere or horizon to anchor the composition. The surrounding space provides natural negative space, so a well-placed planet can be dramatic and still leave room for icons."
+choose = "Keep the brightest limb of the planet away from white icon labels and the phone clock. A planet low in the frame suits a desktop dock; a planet to one side suits shortcuts on the opposite side."
+
+[aliens]
+guide = "Alien wallpapers imagine places that do not exist: unusual skies, strange plants, distant moons, and landscapes with a science-fiction mood. Nexivo avoids existing characters, franchises, logos, and recognisable film designs."
+choose = "Choose a scene with a calm sky or shadow area if icons will sit over it. Brighter alien landscapes work well as lock screens, while darker worlds are easier behind work windows."
+
+[ocean]
+guide = "Ocean wallpapers are naturally calming because the horizon divides the frame into two simple areas: sky and water. That structure leaves room for icons while reflections and waves keep the image from feeling flat."
+choose = "A darker sea suits white labels; a pale sky can erase them. For phones, keep the horizon away from the clock. For desktops, a low horizon leaves the upper screen quiet."
+
+[forest]
+guide = "Forest wallpapers offer depth through layers: foreground ferns, mid-ground trunks, and mist behind them. The challenge is detail. Nexivo forest pairs keep one side darker and calmer so the image can sit behind icons without becoming noise."
+choose = "Mistwood and dawn scenes suit dark mode; brighter clearings suit light desktops. Check that fine branches do not sit behind small file names, and choose a stream or lake reflection for a larger monitor."
+
+[desert]
+guide = "Desert wallpapers are naturally minimal. A dune curve, a long shadow, and a large sky can fill a screen without clutter, making them excellent for icons and widgets."
+choose = "Warm sand pairs well with light themes; blue-hour desert scenes are calmer for evening use. Watch contrast where pale sand meets white labels, and use the shadow side for shortcuts when possible."
+
+[city-nights]
+guide = "City-night wallpapers combine dark buildings with small points of light. They suit dark mode, but dense windows can compete with desktop text if the whole frame is busy."
+choose = "Choose a skyline with a darker sky or river area for icons. Reflections along the bottom can clash with a dock, so preview the real desktop before keeping the image."
+
+[sunset]
+guide = "Sunset wallpapers are chosen for colour: amber, peach, violet, and deep blue in one frame. A silhouette or horizon keeps the composition simple enough for a desktop."
+choose = "Bright sunsets suit lock screens and light themes. For work, choose a scene where the sun is away from shortcuts and the foreground is dark enough for white labels."
+
+[winter]
+guide = "Winter wallpapers are calm and bright, with snow simplifying the landscape into soft shapes. That brightness is beautiful on a lock screen but needs care behind white icon labels."
+choose = "Choose blue shadow, dark pines, or a dusk sky for the icon side of the screen. Pale snow scenes pair well with dark text and light themes; darker snowfall scenes suit evening use."
+
+[animals]
+guide = "Animal wallpapers need a clear subject and a background that does not fight with it. Nexivo animal scenes are AI-generated and checked for distorted anatomy, extra limbs, and accidental text before publishing."
+choose = "Keep the animal away from the clock, dock, and shortcut columns. A darker background helps white labels, while a soft natural background keeps the subject from looking pasted onto the screen."
+
+[anime-inspired]
+guide = "Anime-inspired wallpapers use bold shapes, clean colour, and dramatic skies without copying existing characters, uniforms, logos, or scenes. The style is expressive, so composition matters: a calm sky or street area keeps icons readable."
+choose = "Choose a scene with the subject to one side for desktop shortcuts. On phones, keep faces and key details below the clock. Saturated scenes work best as lock screens; softer dusk scenes are easier for daily use."
+
+[3d-cartoon]
+guide = "3D-cartoon wallpapers use rounded forms, soft shadows, and miniature landscapes to create a friendly desktop. The shapes are simple enough for icons when the background remains uncluttered."
+choose = "Choose a scene with a plain sky or ground area for shortcuts and widgets. Bright cartoon images suit light themes and lock screens; dusk versions are calmer for work."

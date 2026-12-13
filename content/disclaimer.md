@@ -1,12 +1,12 @@
 ---
 title: "Disclaimer"
 date: 2026-10-01
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 draft: false
 description: "Disclaimer for Nexivo."
 ---
 
-*Last updated: December 10, 2026*
+*Last updated: December 13, 2026*
 
 ## General information
 
@@ -26,8 +26,8 @@ person before publishing, some flaws may remain. If you spot one,
 
 ## How collections are produced
 
-Collections are generated in small batches and reviewed by the
-author before publication, as described in the
+Daily wallpaper pairs are generated for one theme and reviewed
+before publication, as described in the
 [editorial policy](/editorial-policy/). Even so, mistakes can
 happen — a wrong resolution note, a mislabelled theme, or an image
 that does not fit its collection. If you spot an error,

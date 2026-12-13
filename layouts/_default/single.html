@@ -1,17 +1,17 @@
 {{ define "main" }}
 {{ $img := .Params.image | default "" }}
-{{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "wallpapers") "Wallpaper" site.Title) }}
+{{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "wallpapers") "Wallpaper" (cond (eq .Section "guides") "Guide" site.Title)) }}
 <article class="container">
     <div class="article-head">
         <span class="fc-cat">{{ $cat }}</span>
         <h1>{{ .Title }}</h1>
-        {{ if eq .Section "wallpapers" }}
+        {{ if in (slice "wallpapers" "guides") .Section }}
         <div class="article-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
             <span class="dot" aria-hidden="true"></span>
             {{ with (or .Params.author site.Params.authorName) }}<span class="a-author">Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ . }}</a></span><span class="dot" aria-hidden="true"></span>{{ end }}
             {{ if and .Lastmod (gt (.Lastmod.Sub .Date).Hours 24) }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span><span class="dot" aria-hidden="true"></span>{{ end }}
-            {{ $n := len (findRE `!\[[^\]]*\]\(/images/wallpapers/` .RawContent) }}<span>{{ $n }} wallpapers · AI-generated</span>
+            {{ if eq .Section "wallpapers" }}{{ $n := len (findRE `!\[[^\]]*\]\(/images/wallpapers/` .RawContent) }}<span>{{ $n }} wallpapers · AI-generated</span>{{ else }}<span>Wallpaper guide</span>{{ end }}
         </div>
         {{ end }}
     </div>
@@ -45,7 +45,7 @@
 
     {{ $related := slice }}
     {{ with $cat }}
-        {{ $pool := where (where site.RegularPages "Section" "wallpapers") "Params.categories" "intersect" (slice .) }}
+        {{ $pool := where (where site.RegularPages "Section" $.Section) "Params.categories" "intersect" (slice .) }}
         {{ $related = first 3 (where $pool "Permalink" "!=" $.Permalink) }}
     {{ end }}
     {{ with $related }}
@@ -57,9 +57,9 @@
     </aside>
     {{ end }}
 
-    {{ if eq .Section "wallpapers" }}
+    {{ if in (slice "wallpapers" "guides") .Section }}
     <aside class="author-box">
-        <p style="margin: 0 0 .5rem;"><strong>Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ site.Params.authorName }}</a></strong>, a B.Tech student at Parul University who builds and runs {{ site.Title }}. Every image in this collection is AI-generated and was checked by a person before publishing. {{ with site.Params.authorGithub }}More work on <a href="{{ . }}" rel="noopener me" target="_blank">GitHub</a>.{{ end }}</p>
+        <p style="margin: 0 0 .5rem;"><strong>Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ site.Params.authorName }}</a></strong>, a B.Tech student at Parul University who builds and runs {{ site.Title }}. {{ if eq .Section "wallpapers" }}Every image in this collection is AI-generated and was checked before publishing.{{ else }}Nexivo guides explain the practical choices behind the wallpapers, including honest resolution and AI disclosure.{{ end }} {{ with site.Params.authorGithub }}More work on <a href="{{ . }}" rel="noopener me" target="_blank">GitHub</a>.{{ end }}</p>
         <p style="margin: 0; opacity: .85;">Spotted a problem with an image? <a href="/contact/">Send a correction</a>. Read the <a href="/editorial-policy/">editorial policy</a>.</p>
     </aside>
     {{ end }}

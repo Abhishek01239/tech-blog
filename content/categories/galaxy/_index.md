@@ -1,6 +1,12 @@
 ---
 title: "Galaxy"
-description: "AI-generated galaxy wallpapers — spiral galaxies, nebulae and deep-space starfields in violet, teal and gold."
+description: "AI-generated galaxy wallpapers with spiral arms, star fields, and violet or blue nebula colour."
 ---
 
-Galaxy wallpapers from Nexivo: spiral galaxies, glowing nebulae and deep-space starfields, generated with AI and curated by hand. The mood is vast and calm, with dark backgrounds that keep desktop icons readable. Best on desktop and laptop screens, especially in dark mode, and a good fit for evening use.
+Galaxy wallpapers are about scale: a spiral structure, layered stars, and colour that fades into black. They are dramatic without needing a character or a recognisable object in the foreground.
+
+Place the bright galactic core away from desktop shortcuts or the phone clock. Darker edges help a dock blend in, while a brighter core can anchor an otherwise empty monitor.
+
+For a calmer screen, choose a galaxy image with a broad dark border rather than edge-to-edge stars.
+
+Browse the [laptop and desktop galaxy wallpapers](/desktop/galaxy/) for 16:9 downloads, or the [phone galaxy wallpapers](/phone/galaxy/) for portrait screens. Every image is AI-generated, checked before publishing, and free for personal use. Daily desktop pairs include an HD original and a 3840 × 2160 upscaled file, with the dimensions stated on the collection page.
