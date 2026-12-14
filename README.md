@@ -1,8 +1,38 @@
 # Nexivo
 
+<!-- auto:badges:start -->
+[![Site checks](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml) [![Weekly maintenance](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml) [![Make 4K](https://github.com/Abhishek01239/tech-blog/actions/workflows/make-4k.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/make-4k.yml) ![Wallpapers](https://img.shields.io/badge/wallpapers-46-FF2D95) ![Guides](https://img.shields.io/badge/guides-5-007BA7)
+<!-- auto:badges:end -->
+
 A wallpaper publication built with Hugo and deployed on Vercel.
 
 Live: https://www.nexivo.org.in
+
+<!-- auto:stats:start -->
+| Library | Count |
+|---|---|
+| Daily wallpaper collections | 2 |
+| Laptop & desktop wallpapers | 28 |
+| 4K (AI-upscaled) copies | 28 |
+| Phone wallpapers | 18 |
+| Styles | 18 |
+| Guides | 5 |
+| Words of written content | 10,226 |
+
+_Updated automatically on 2026-12-14 by the weekly maintenance workflow._
+<!-- auto:stats:end -->
+
+## Contents
+
+<!-- auto:toc:start -->
+- [Publishing](#publishing)
+- [Structure](#structure)
+- [Deployment](#deployment)
+- [Local development](#local-development)
+- [Google AdSense](#google-adsense)
+- [Repository maintenance](#repository-maintenance)
+- [Repository layout](#repository-layout)
+<!-- auto:toc:end -->
 
 ## Publishing
 
@@ -51,3 +81,67 @@ npx hugo --minify
   owner-only AdSense and Search Console steps.
 - A successful Vercel deployment is not AdSense approval, and approval
   is never guaranteed.
+
+## Repository maintenance
+
+`scripts/maintenance.py` checks the site and the repository. It only reads
+files and writes reports; it never creates or publishes wallpapers.
+
+```bash
+python3 scripts/maintenance.py check          # fast checks (front matter, wallpapers, links, Markdown, config)
+python3 scripts/maintenance.py report         # full dashboard -> reports/maintenance.md
+python3 scripts/maintenance.py --help         # every individual tool
+```
+
+| Workflow | When | What it does |
+|---|---|---|
+| Site checks | every push and pull request | builds with Hugo, then fails on broken links, missing images, bad front matter or a missing AI disclosure |
+| Pull request checks | pull requests | commit messages, PR checklist, merge conflicts |
+| Weekly maintenance | Mondays | dashboard, external links, dependency updates, README stats, changelog, git backup |
+| Stale | daily | marks inactive issues and pull requests |
+| Labels | label file changes, new issues and PRs | syncs labels and applies them automatically |
+| Release | manual | tags a dated release with grouped notes |
+
+Reports live in `reports/` ([dashboard](reports/maintenance.md)) and the
+weekly run's summary page.
+
+## Repository layout
+
+<!-- auto:tree:start -->
+```text
+tech-blog/
+├── .github/  (2 files)
+    ├── workflows/  (2 files)
+├── .marketing/  (5 files)
+├── archive/  (348 files)
+    ├── posts/  (327 files)
+    ├── tech-blog-2026-12-10/  (20 files)
+├── content/  (38 files)
+    ├── categories/  (18 files)
+    ├── desktop/  (2 files)
+    ├── guides/  (6 files)
+    ├── phone/  (2 files)
+    ├── wallpapers/  (3 files)
+├── data/  (4 files)
+├── docs/  (1 files)
+├── layouts/  (29 files)
+    ├── _default/  (6 files)
+    ├── device/  (2 files)
+    ├── partials/  (16 files)
+    ├── shortcodes/  (1 files)
+├── scripts/  (12 files)
+├── static/  (429 files)
+    ├── css/  (9 files)
+    ├── data/  (1 files)
+    ├── images/  (400 files)
+    ├── js/  (17 files)
+├── .gitignore
+├── ADSENSE-CHECKLIST.md
+├── README.md
+├── build.sh
+├── hugo.toml
+├── package-lock.json
+├── package.json
+├── vercel.json
+```
+<!-- auto:tree:end -->

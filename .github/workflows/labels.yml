@@ -1,0 +1,64 @@
+# Keeps labels in sync with .github/labels.json and applies them automatically:
+# pull requests by the files they change, new issues by keywords.
+name: Labels
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/labels.json"]
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -c '.[]' .github/labels.json | while read -r l; do
+            name=$(jq -r .name <<<"$l"); color=$(jq -r .color <<<"$l"); desc=$(jq -r .description <<<"$l")
+            gh label create "$name" --color "$color" --description "$desc" --force --repo "$GITHUB_REPOSITORY"
+          done
+
+  pull-request:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    steps:
+      # Reads the labeler config from the base branch only; never runs PR code.
+      - uses: actions/labeler@v5
+        with:
+          sync-labels: false
+
+  issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const text = `${context.payload.issue.title}\n${context.payload.issue.body || ''}`.toLowerCase();
+            const rules = {
+              bug: /\b(bug|broken|error|fails?|crash|404|not working)\b/,
+              wallpaper: /wallpaper|image|\b4k\b|phone|download/,
+              adsense: /adsense|ads\.txt|consent|\bads?\b/,
+              seo: /\bseo\b|sitemap|search console|google index/,
+              design: /\b(css|theme|layout|design|ui|dark mode)\b/,
+              automation: /workflow|github action|\bci\b|automation/,
+              documentation: /readme|\bdocs?\b|guide|typo/,
+            };
+            const labels = Object.entries(rules).filter(([, re]) => re.test(text)).map(([l]) => l);
+            if (labels.length) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: context.issue.number, labels });
+            }

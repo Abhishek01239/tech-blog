@@ -1,0 +1,14 @@
+[
+  {"name": "bug", "color": "d73a4a", "description": "Something on the site is broken"},
+  {"name": "wallpaper", "color": "FF2D95", "description": "Wallpaper posts, images or the 4K copies"},
+  {"name": "design", "color": "007BA7", "description": "Layout, theme, CSS or JavaScript"},
+  {"name": "seo", "color": "0e8a16", "description": "Search, sitemap, structured data"},
+  {"name": "adsense", "color": "fbca04", "description": "AdSense readiness and ads"},
+  {"name": "automation", "color": "5319e7", "description": "Workflows and scripts"},
+  {"name": "documentation", "color": "0075ca", "description": "README, docs and guides"},
+  {"name": "dependencies", "color": "0366d6", "description": "Package or action updates"},
+  {"name": "security", "color": "b60205", "description": "Security issue; never marked stale"},
+  {"name": "pinned", "color": "c2e0c6", "description": "Keep open; never marked stale"},
+  {"name": "stale", "color": "ededed", "description": "No recent activity"},
+  {"name": "good first issue", "color": "7057ff", "description": "Small and well-defined"}
+]

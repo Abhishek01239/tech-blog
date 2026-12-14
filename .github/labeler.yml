@@ -1,0 +1,19 @@
+# Labels pull requests by the files they change (used by workflows/labels.yml).
+wallpaper:
+  - changed-files:
+      - any-glob-to-any-file: ["content/wallpapers/**", "static/images/wallpapers/**", "data/wallpaper-log.json", "data/phone_wallpapers.toml", "data/styles.toml"]
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "docs/**"]
+design:
+  - changed-files:
+      - any-glob-to-any-file: ["layouts/**", "static/css/**", "static/js/**"]
+automation:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/**", "build.sh"]
+adsense:
+  - changed-files:
+      - any-glob-to-any-file: ["static/ads.txt", "content/privacy.md", "ADSENSE-CHECKLIST.md"]
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "package-lock.json"]

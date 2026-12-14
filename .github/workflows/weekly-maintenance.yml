@@ -1,0 +1,77 @@
+# Weekly repository maintenance. Reads the repo and writes reports only;
+# it never creates, edits or publishes wallpapers or posts.
+name: Weekly maintenance
+
+on:
+  schedule:
+    - cron: "37 2 * * 1" # Mondays 02:37 UTC (08:07 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write       # commit reports/, README stats and CHANGELOG.md
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: weekly-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build with Hugo
+        run: bash build.sh
+
+      - name: Full report (links, dependencies, history, branches, PRs, issues)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/maintenance.py report --public public --network --github
+
+      - name: Update README and CHANGELOG
+        run: |
+          python3 scripts/maintenance.py readme
+          python3 scripts/maintenance.py changelog
+
+      - name: Back up the full git history
+        run: |
+          mkdir -p backup
+          git bundle create "backup/tech-blog-$(date -u +%F).bundle" --all
+          git bundle verify "backup/tech-blog-$(date -u +%F).bundle"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: git-backup-${{ github.run_id }}
+          path: backup/*.bundle
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maintenance-report-${{ github.run_id }}
+          path: reports/
+          retention-days: 90
+
+      - name: Commit reports
+        run: |
+          git config user.name "nexivo-bot"
+          git config user.email "nexivo-bot@users.noreply.github.com"
+          git add reports README.md CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore: weekly maintenance report $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push the report after 4 tries"
+          exit 1

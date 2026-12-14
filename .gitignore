@@ -22,3 +22,7 @@ Thumbs.db
 .vercel
 .env*
 models/
+
+# Logs and reports scratch
+*.log
+backup/
