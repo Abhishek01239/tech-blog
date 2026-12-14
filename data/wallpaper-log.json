@@ -5,7 +5,7 @@
   "collections": [
     {
       "slug": "minimal-mountains-golden-hour",
-      "title": "Minimal Mountain Landscapes at Golden Hour \u2014 8 Free Desktop Wallpapers",
+      "title": "Minimal Mountain Landscapes at Golden Hour — 8 Free Desktop Wallpapers",
       "date": "2026-12-10",
       "categories": [
         "Nature",
@@ -59,7 +59,7 @@
     },
     {
       "slug": "2026-12-13-emerald-forest-dawn",
-      "title": "Emerald Forest at Dawn \u2014 2 Free 4K Desktop Wallpapers",
+      "title": "Emerald Forest at Dawn — 2 Free 4K Desktop Wallpapers",
       "date": "2026-12-13",
       "categories": [
         "Nature",
@@ -78,6 +78,30 @@
           "file": "2026-12-13-mistwood-stream.jpg",
           "name": "Mistwood Stream",
           "description": "Fern-lined forest stream with dawn light on the left and deep shadow on the right"
+        }
+      ]
+    },
+    {
+      "slug": "2026-12-14-winter-stillness",
+      "title": "Winter Stillness — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-14",
+      "categories": [
+        "Winter",
+        "Nature"
+      ],
+      "theme": "Winter stillness: frozen lake at dawn and snowfall cabin at blue hour",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-14-frozen-lake-dawn.jpg",
+          "name": "Frozen Lake Dawn",
+          "description": "Cracked clear blue ice with trapped bubbles on a frozen lake, low snowy hills, pale rose and powder-blue dawn sky"
+        },
+        {
+          "file": "2026-12-14-snowfall-cabin-blue-hour.jpg",
+          "name": "Snowfall Cabin at Blue Hour",
+          "description": "Small log cabin with warm amber windows in a snow-covered valley at deep blue dusk, gentle snowfall, snow-heavy pines"
         }
       ]
     }
