@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Any laptop wallpapers missing a 4K copy?
         id: check
@@ -36,7 +36,7 @@ jobs:
           done < <(find static/images/wallpapers -path static/images/wallpapers/phone -prune -o -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print)
           echo "missing=$missing" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.check.outputs.missing != '0'
         with:
           python-version: "3.12"
@@ -65,7 +65,7 @@ jobs:
 
       - name: Cache Real-ESRGAN weights
         if: steps.check.outputs.missing != '0'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: models
           key: realesrgan-x2plus-v0.2.1
