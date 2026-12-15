@@ -104,6 +104,30 @@
           "description": "Small log cabin with warm amber windows in a snow-covered valley at deep blue dusk, gentle snowfall, snow-heavy pines"
         }
       ]
+    },
+    {
+      "slug": "2026-12-15-quiet-ocean-light",
+      "title": "Quiet Ocean Light — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-15",
+      "categories": [
+        "Ocean",
+        "Nature"
+      ],
+      "theme": "Quiet ocean light: aerial turquoise lagoon sandbars and basalt sea stacks at dusk",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-15-turquoise-sandbar.jpg",
+          "name": "Turquoise Sandbar",
+          "description": "Aerial turquoise lagoon with curved pale sandbars winding through mint to deep teal water, quiet upper left"
+        },
+        {
+          "file": "2026-12-15-basalt-tide.jpg",
+          "name": "Basalt Tide",
+          "description": "Dark basalt sea stacks on the right of a moody teal dusk coast, silky white foam around black rocks, dark gradient upper left"
+        }
+      ]
     }
   ]
 }
