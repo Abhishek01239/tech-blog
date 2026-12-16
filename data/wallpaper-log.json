@@ -128,6 +128,30 @@
           "description": "Dark basalt sea stacks on the right of a moody teal dusk coast, silky white foam around black rocks, dark gradient upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-16-desert-light",
+      "title": "Desert Light — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-16",
+      "categories": [
+        "Desert",
+        "Nature"
+      ],
+      "theme": "Desert light: apricot dune ridge under a calm morning sky and terracotta slot canyon with a shaft of sunlight",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-16-apricot-dune-ridge.jpg",
+          "name": "Apricot Dune Ridge",
+          "description": "Sweeping apricot-orange dune ridge with wind ripples in the lower right, vast peach-to-blue morning sky in the upper left"
+        },
+        {
+          "file": "2026-12-16-canyon-light-shaft.jpg",
+          "name": "Canyon Light Shaft",
+          "description": "Terracotta slot canyon walls curving on the right, soft shaft of sunlight on the sandy floor, deep plum-brown shadow on the left"
+        }
+      ]
     }
   ]
 }
