@@ -152,6 +152,30 @@
           "description": "Terracotta slot canyon walls curving on the right, soft shaft of sunlight on the sandy floor, deep plum-brown shadow on the left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-17-quiet-galaxy",
+      "title": "Quiet Galaxy — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-17",
+      "categories": [
+        "Galaxy",
+        "Space"
+      ],
+      "theme": "Quiet galaxy: violet-gold spiral galaxy on the right with dark left, and teal nebula veil in the lower right under dark indigo space",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-17-violet-spiral-drift.jpg",
+          "name": "Violet Spiral Drift",
+          "description": "Tilted violet and gold spiral galaxy across the right half, warm glowing core, deep black sparse-star space on the left"
+        },
+        {
+          "file": "2026-12-17-teal-nebula-veil.jpg",
+          "name": "Teal Nebula Veil",
+          "description": "Wispy teal and indigo nebula filaments across the lower right, deep dark blue-black quiet space in the upper left"
+        }
+      ]
     }
   ]
 }
