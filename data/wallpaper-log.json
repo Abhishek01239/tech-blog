@@ -176,6 +176,30 @@
           "description": "Wispy teal and indigo nebula filaments across the lower right, deep dark blue-black quiet space in the upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-18-warm-abstract",
+      "title": "Warm Abstract — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-18",
+      "categories": [
+        "Abstract",
+        "Minimal"
+      ],
+      "theme": "Warm abstract: matte terracotta and sage concentric arcs with a mustard circle on cream, and flowing burgundy-amber translucent ribbons on ivory",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-18-terracotta-arcs.jpg",
+          "name": "Terracotta Arcs",
+          "description": "Matte concentric arcs in terracotta, dusty rose, sage and mustard rising from the lower right with a solid mustard circle, calm cream paper-textured space on the left"
+        },
+        {
+          "file": "2026-12-18-amber-ribbon-flow.jpg",
+          "name": "Amber Ribbon Flow",
+          "description": "Flowing translucent ribbons in burgundy, amber, copper and blush sweeping across the lower right on warm ivory, quiet empty upper left"
+        }
+      ]
     }
   ]
 }
