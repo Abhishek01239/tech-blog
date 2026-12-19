@@ -200,6 +200,30 @@
           "description": "Flowing translucent ribbons in burgundy, amber, copper and blush sweeping across the lower right on warm ivory, quiet empty upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-19-city-nights-after-rain",
+      "title": "City Nights After Rain — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-19",
+      "categories": [
+        "City Nights",
+        "Streets"
+      ],
+      "theme": "City nights after rain: blue-hour skyline across a calm river with a lit arched bridge, and a rain-wet street with amber lamps and neon reflections",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-19-blue-hour-skyline.jpg",
+          "name": "Blue Hour Skyline",
+          "description": "Fictional skyline at blue hour across a calm dark river, towers and lit arched bridge on the right, smooth indigo sky upper left"
+        },
+        {
+          "file": "2026-12-19-rainlit-street.jpg",
+          "name": "Rainlit Street",
+          "description": "Rain-wet fictional city street at night, amber lamps and teal-rose neon reflections in wet pavement, bicycles on the right, dark misty left"
+        }
+      ]
     }
   ]
 }
