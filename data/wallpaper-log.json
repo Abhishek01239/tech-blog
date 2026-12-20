@@ -224,6 +224,30 @@
           "description": "Rain-wet fictional city street at night, amber lamps and teal-rose neon reflections in wet pavement, bicycles on the right, dark misty left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-20-sunset-last-light",
+      "title": "Sunset Last Light — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-20",
+      "categories": [
+        "Sunset",
+        "Nature"
+      ],
+      "theme": "Sunset last light: lavender rows curving toward a setting sun with cypress silhouettes, and a red-and-white lighthouse on rocky cliffs over a calm amber sea",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-20-lavender-rows-dusk.jpg",
+          "name": "Lavender Rows at Dusk",
+          "description": "Purple lavender rows curving from the lower right toward a setting sun and cypress silhouettes on the right, smooth violet-rose-peach sky upper left"
+        },
+        {
+          "file": "2026-12-20-lighthouse-last-light.jpg",
+          "name": "Lighthouse at Last Light",
+          "description": "Red-and-white striped lighthouse on dark rocky cliffs on the right, calm sea reflecting amber sunset light, dusky blue to orange sky upper left"
+        }
+      ]
     }
   ]
 }
