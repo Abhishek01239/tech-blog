@@ -248,6 +248,30 @@
           "description": "Red-and-white striped lighthouse on dark rocky cliffs on the right, calm sea reflecting amber sunset light, dusky blue to orange sky upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-21-quiet-wildlife",
+      "title": "Quiet Wildlife — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-21",
+      "categories": [
+        "Animals",
+        "Nature"
+      ],
+      "theme": "Quiet wildlife: red fox in a misty frosted meadow at first light, and barn owl on a mossy branch against deep teal dusk",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-21-meadow-fox-first-light.jpg",
+          "name": "Meadow Fox at First Light",
+          "description": "Red fox sitting alert in the right third of a frosty autumn meadow, pale mist and sage-green grasses filling the calm left side"
+        },
+        {
+          "file": "2026-12-21-barn-owl-dusk.jpg",
+          "name": "Barn Owl at Dusk",
+          "description": "Barn owl with heart-shaped white face perched on a mossy branch on the right, smooth deep teal-blue twilight woodland on the left"
+        }
+      ]
     }
   ]
 }
