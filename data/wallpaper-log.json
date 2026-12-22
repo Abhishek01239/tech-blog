@@ -272,6 +272,30 @@
           "description": "Barn owl with heart-shaped white face perched on a mossy branch on the right, smooth deep teal-blue twilight woodland on the left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-22-tiny-3d-worlds",
+      "title": "Tiny 3D Worlds — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-22",
+      "categories": [
+        "3D cartoon",
+        "Minimal"
+      ],
+      "theme": "Tiny 3D worlds: floating cottage island with waterfall in pastel morning light, and moonlit miniature mountain diorama on a wooden base",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-22-floating-cottage-isle.jpg",
+          "name": "Floating Cottage Isle",
+          "description": "Soft 3D cartoon floating island on the right with cream cottage, coral-red roof, mint tree, stone path and waterfall into clouds, smooth peach-to-mint gradient on the left"
+        },
+        {
+          "file": "2026-12-22-moonlit-mountain-diorama.jpg",
+          "name": "Moonlit Mountain Diorama",
+          "description": "Soft 3D cartoon miniature mountain diorama on a round wooden base on the right, snow-capped lavender peak, teal pines, tiny lit cabin, pond and crescent moon, deep indigo-to-plum gradient on the left"
+        }
+      ]
     }
   ]
 }
