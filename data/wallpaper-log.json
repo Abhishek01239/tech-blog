@@ -296,6 +296,30 @@
           "description": "Soft 3D cartoon miniature mountain diorama on a round wooden base on the right, snow-capped lavender peak, teal pines, tiny lit cabin, pond and crescent moon, deep indigo-to-plum gradient on the left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-23-quiet-planets",
+      "title": "Quiet Planets — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-23",
+      "categories": [
+        "Planets",
+        "Space"
+      ],
+      "theme": "Quiet planets: rose-banded ringed giant with a small moon against deep plum space, and teal ocean planet horizon from low orbit with a crescent moon",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-23-roseband-giant.jpg",
+          "name": "Roseband Giant",
+          "description": "Large imagined ringed planet with apricot, sand and rose bands in the right third, thin pale tilted rings, small pale moon above, deep charcoal-plum space on the left"
+        },
+        {
+          "file": "2026-12-23-teal-horizon.jpg",
+          "name": "Teal Horizon",
+          "description": "Curved horizon of an imagined teal and emerald ocean planet across the lower right, swirling white clouds, glowing cyan atmosphere line, small crescent moon upper right, deep navy-black space upper left"
+        }
+      ]
     }
   ]
 }
