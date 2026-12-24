@@ -320,6 +320,30 @@
           "description": "Curved horizon of an imagined teal and emerald ocean planet across the lower right, swirling white clouds, glowing cyan atmosphere line, small crescent moon upper right, deep navy-black space upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-24-painted-summer-skies",
+      "title": "Painted Summer Skies — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-24",
+      "categories": [
+        "Anime-inspired",
+        "Nature"
+      ],
+      "theme": "Painted summer skies: anime-inspired green hilltop tree under towering cumulus, and wildflower cliff over a sparkling teal sea at dusk",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-24-cloudsea-hilltop.jpg",
+          "name": "Cloudsea Hilltop",
+          "description": "Painted anime-inspired green hill on the right with one leafy tree, wooden fence and wildflowers, towering white cumulus behind, calm cerulean sky on the left"
+        },
+        {
+          "file": "2026-12-24-wildflower-cliff-dusk.jpg",
+          "name": "Wildflower Cliff at Dusk",
+          "description": "Painted anime-inspired coastal cliff with pink, coral and white wildflowers in the lower right, sparkling deep-teal sea with headlands, smooth rose-peach-lavender dusk sky upper left"
+        }
+      ]
     }
   ]
 }
