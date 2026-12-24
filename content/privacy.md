@@ -1,12 +1,12 @@
 ---
 title: "Privacy Policy"
 date: 2026-10-01
-lastmod: 2026-12-13
+lastmod: 2026-12-24
 draft: false
 description: "How Nexivo handles website requests, email correspondence, cookies, and advertising."
 ---
 
-*Last updated: December 13, 2026*
+*Last updated: December 24, 2026*
 
 ## About this policy
 
@@ -33,6 +33,20 @@ The Site's AdSense publisher verification metadata and ads.txt record may be pre
 If advertising is enabled in the future, we will update this policy and configure an appropriate Google-certified consent management platform for regions where Google requires one before serving ads or using advertising-related storage. Visitors will be given the choices and controls provided by that consent platform.
 
 When a consent message is active, the **Cookie choices** link in the footer reopens the choices provided by the consent platform. You can also control cookies through your browser settings. Blocking essential browser or hosting functionality may affect how the Site works.
+
+Third-party vendors, including Google, may use cookies to serve ads
+based on a visitor's prior visits to this Site or other websites when
+advertising is enabled. Google's use of advertising cookies enables it
+and its partners to serve ads based on visits to this Site and other
+sites on the internet. Visitors may opt out of personalised
+advertising through
+[Google Ads Settings](https://adssettings.google.com/) and may opt
+out of some third-party vendors' use of cookies for personalised
+advertising through
+[aboutads.info](https://www.aboutads.info/choices/). Where Google
+requires a certified consent management platform, advertising storage
+and personalised ads will only be used in line with the choices made
+in that consent message.
 
 ## Third-party websites
 

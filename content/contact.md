@@ -44,3 +44,14 @@ Broken page, bad link, or something not rendering correctly on your device? Incl
 We aim to reply within 2–3 business days. Corrections are prioritised and usually handled faster.
 
 For how we handle your information, see our [Privacy Policy](/privacy/); for the terms of use, see [Terms of Service](/terms/).
+
+### Copyright, privacy, and advertising questions
+
+If you believe an image on Nexivo infringes your rights, email the
+collection URL, identify the image, and explain the basis of the
+claim so it can be reviewed and removed if necessary. Privacy
+questions are answered under the [Privacy Policy](/privacy/), and
+advertising questions under the advertising notes in the
+[Terms of Service](/terms/) and [Disclaimer](/disclaimer/). Nexivo
+does not sell wallpapers, does not ask for payment to download them,
+and will never ask for your password or payment details by email.
