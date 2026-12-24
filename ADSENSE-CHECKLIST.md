@@ -29,6 +29,15 @@ guarantee approval.
   RSS discovery, and descriptive image alt text are present.
 - [x] Thin taxonomy/category pages are kept out of the sitemap until
   they have enough real collections.
+- [x] 2026-12-24 full-page audit: the 36 templated phone/desktop style
+  pages (1–3 wallpapers each) are `noindex, follow` and out of the
+  sitemap until each holds a substantial unique collection; the
+  phone/desktop hubs stay indexable. Pagination pages beyond page 1
+  are noindexed. Every indexable page now has a unique title and meta
+  description, and the Collections, Guides, Contact, phone, and
+  desktop hub pages carry expanded original guidance. Privacy Policy
+  includes Google third-party cookie and personalised-ad opt-out
+  disclosure.
 - [x] The orphan Vulnerability Watch tool page is noindexed so it does
   not dilute the wallpaper site's topical focus.
 - [x] Practical wallpaper guides cover resolution choice, setup on
