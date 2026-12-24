@@ -7,9 +7,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ if .IsHome }}{{ .Site.Title }} — Free AI wallpapers, curated collections{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta name="description" content="{{ with or .Description .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <meta name="author" content="{{ or .Params.author .Site.Params.authorName }}">
-    {{ $noindex := .Params.noindex | default false }}{{ if eq .Kind "taxonomy" }}{{ $noindex = true }}{{ end }}{{ if eq .Kind "term" }}{{ $noindex = true }}{{ end }}
+    {{ $noindex := .Params.noindex | default false }}{{ if and .IsNode .Paginator (gt .Paginator.PageNumber 1) }}{{ $noindex = true }}{{ end }}{{ if eq .Kind "taxonomy" }}{{ $noindex = true }}{{ end }}{{ if eq .Kind "term" }}{{ $noindex = true }}{{ end }}
     <meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}">
     <meta name="theme-color" content="#09090b">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
     </script>
     {{ end }}
     <meta property="og:title" content="{{ .Title }}">
-    <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta property="og:description" content="{{ with or .Description .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -40,7 +40,7 @@
     {{ end }}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ .Title }}">
-    <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta name="twitter:description" content="{{ with or .Description .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <link rel="canonical" href="{{ .Permalink }}">
     {{ if and .IsPage (in (slice "wallpapers" "guides") .Section) $img }}
     {{ $h800 := partial "img.html" (dict "src" .Params.image "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" .Params.image "w" 1600) }}
