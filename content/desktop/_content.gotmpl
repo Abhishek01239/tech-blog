@@ -4,7 +4,7 @@
       "kind" "page"
       "path" .slug
       "title" (printf "%s laptop & desktop wallpapers" .title)
-      "params" (dict "style" .slug "styleTitle" .title "description" (replace "Free AI-generated {t} laptop and desktop wallpapers in 16:9, with 4K (AI-upscaled) and HD downloads." "{t}" .title))
+      "params" (dict "noindex" true "style" .slug "styleTitle" .title "description" (replace "Free AI-generated {t} laptop and desktop wallpapers in 16:9, with 4K (AI-upscaled) and HD downloads." "{t}" .title))
       "content" (dict "mediaType" "text/markdown" "value" "")
   ) }}
 {{ end }}
