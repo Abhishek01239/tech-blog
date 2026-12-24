@@ -4,7 +4,7 @@
       "kind" "page"
       "path" .slug
       "title" (printf "%s phone wallpapers" .title)
-      "params" (dict "style" .slug "styleTitle" .title "description" (replace "Free AI-generated {t} phone wallpapers in portrait for Android phones and iPhones. Download in one tap." "{t}" .title))
+      "params" (dict "noindex" true "style" .slug "styleTitle" .title "description" (replace "Free AI-generated {t} phone wallpapers in portrait for Android phones and iPhones. Download in one tap." "{t}" .title))
       "content" (dict "mediaType" "text/markdown" "value" "")
   ) }}
 {{ end }}
