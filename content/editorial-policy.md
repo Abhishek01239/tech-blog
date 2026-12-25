@@ -1,69 +1,40 @@
 ---
 title: "Editorial Policy"
 date: 2026-10-01
-lastmod: 2026-12-13
-draft: false
-description: "How Nexivo chooses wallpaper themes, generates and checks collections, discloses AI use, and handles corrections."
+lastmod: 2026-12-25
+description: "How Nexivo chooses, tests, describes and labels games, how AI tools are used, and how corrections and advertising are handled."
 ---
 
-## Independence
+This page explains the standards behind what appears on Nexivo. The site is run by [Jaiswar Abhishek](/about/), who is responsible for every page.
 
-Nexivo is an independent site run by [Jaiswar Abhishek](/about/). Advertisers, sponsors, and affiliate partners do not control what is published. Sponsored material or affiliate relationships, if ever used, will be clearly disclosed on the page where they appear.
+## Which games are published
 
-## What gets published
+A game must be complete, playable and either original to Nexivo or licensed from its publisher. We do not list games that are "coming soon", copy games from other sites or use characters, logos or music that belong to someone else.
 
-Nexivo publishes two desktop wallpapers every day on one theme,
-rather than bulk-uploading hundreds of images. Themes rotate through
-nature, minimal, abstract, space, galaxy, mountain, streets, planets,
-aliens, ocean, forest, desert, city nights, sunset, winter, animals,
-anime-inspired, and 3D cartoon. A theme is not repeated as a renamed
-copy of an earlier pair.
+We also avoid gambling, realistic violence and sexual content.
 
-The tech blog that Nexivo used to be was retired on 10 December
-2026; its 13 guides are archived in the site's repository, not
-published here.
+## How games are tested
 
-## How collections are made — and the AI disclosure
+Each original game is played with a keyboard and with touch input, at phone and desktop sizes. We confirm that it starts, keeps score, ends and restarts, and that it recovers when it is paused or the window changes size. Automated checks repeat the basics whenever the site is updated.
 
-Every wallpaper on Nexivo is **AI-generated**. That is stated on the
-homepage and on every collection page. The images are not
-photographs, do not depict real places or real people, and are not
-copies of existing artwork, characters, logos, or brands.
+## How descriptions are written
 
-Before a collection is published, the author:
+Descriptions, rules and tips are written for each game and compared with how the game really behaves. If a page says a bonus lasts eight seconds, it lasts eight seconds. We do not copy descriptions from other websites.
 
-1. Generates two images for one theme, with prompts
-   that exclude text, logos, brands, real people, and existing
-   characters.
-2. Opens every image and removes any with garbled text, distorted
-   shapes, the wrong theme, or a flaw that would look bad as a
-   wallpaper.
-3. Checks that no two images in the collection are near-duplicates
-   of each other or of an earlier collection.
-4. Writes the daily collection page: what each
-   image shows, what it is best for, its real resolution, and how
-   to set it as a wallpaper.
-5. Reviews the title and summary so they are not misleading — in
-   particular, an image is never claimed to be 4K unless it is.
+## Labels you can trust
 
-A daily pair that does not meet these checks is not published; replacement images are generated and checked instead.
+- **Featured** and **Popular** games are chosen by hand. They are recommendations, not measurements.
+- **New** games are sorted by the date they were added.
+- We do not publish play counts, star ratings or reviews, because we have no genuine data for them.
 
-## Corrections and updates
+## Use of AI
 
-Errors are corrected as soon as they are confirmed — a broken
-download, a wrong resolution note, or an image that should not be
-on the site. Significant corrections get a dated note on the
-collection page explaining what changed. To report a problem, email
-**jaiswarabhishek12@gmail.com** with the collection URL and the
-evidence.
+AI tools help to develop the games, artwork and text on Nexivo. The site owner decides what is published and is accountable for it.
+
+## Corrections
+
+If a page is wrong or a game is broken, email **jaiswarabhishek12@gmail.com** with the address of the page. Confirmed problems are fixed as soon as possible, and a game that cannot be played is taken offline until it is repaired.
 
 ## Advertising
 
-Ads, if shown, are served by Google AdSense and are visually
-separated from collection content and labelled as advertising.
-Advertising does not influence which collections are published.
-No AdSense approval is claimed or guaranteed.
-
-## Contact
-
-Editorial questions, corrections, and suggestions: **jaiswarabhishek12@gmail.com**.
+Advertising does not influence which games are published or how they are described. Ads are labelled, kept away from games and controls, and never disguised as a Play or Download button.

@@ -1,11 +1,8 @@
 {{ define "main" }}
-<section class="container nx-404">
-    <span class="eyebrow">404</span>
-    <h1>Page not found</h1>
-    <p>
-        The page you were looking for has moved or no longer exists. The tech blog that used to live here was retired on 10 December 2026, when Nexivo became a wallpaper site. Try the homepage, or browse the wallpaper collections.
-    </p>
-    <a class="btn btn-outline" href="/">Back to home</a>
-    <a class="btn btn-outline" href="/wallpapers/">All collections</a>
-</section>
+{{- $g := partialCached "games.html" . -}}{{- $l := site.GetPage "/games/lantern-maze" | default (index $g 0) -}}
+<section class="wrap nf"><div class="nf-art" aria-hidden="true">{{ with resources.Get "images/ui/portal.webp" }}<img class="nf-ring" src="{{ (.Resize "600x webp q82").RelPermalink }}" width="600" height="510" alt="">{{ end }}{{ partial "thumb.html" (dict "page" $l "kind" "cut" "class" "nf-hero" "sizes" "260px" "eager" true) }}</div>
+<div><h1>This level doesn't exist</h1>
+<p class="lead">The page you asked for has moved or been removed. Nexivo used to publish wallpapers, and those pages were retired when it became a games site in December 2026.</p>
+<div class="row"><a class="btn btn-lg" href="/games/">Explore Games</a>{{ partial "surprise.html" (dict "class" "btn btn-lg btn-ghost" "text" "Surprise me") }}</div></div></section>
+<section class="wrap sec">{{ partial "head-row.html" (dict "title" "Play one of these instead" "icon" "pad" "url" "/games/") }}<div class="rail rail-wide" tabindex="0" role="group" aria-label="Suggested games">{{ range first 4 (where $g "Params.popular" true) }}{{ partial "card.html" (dict "page" . "sizes" "(max-width: 640px) 74vw, 330px") }}{{ end }}</div></section>
 {{ end }}

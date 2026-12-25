@@ -2,99 +2,105 @@ baseURL = "https://www.nexivo.org.in/"
 locale = "en-us"
 title = "Nexivo"
 enableRobotsTXT = true
+# The wallpaper section was retired in December 2026. Anything an old process still
+# adds there is ignored, so it can never appear on the games site.
+ignoreFiles = ['content/wallpapers/']
 
-# Categories only. Tag pages were removed: 374 of 469 tags held a single post,
-# which added hundreds of near-empty pages for crawlers to index.
 [taxonomies]
   category = "categories"
 
 [params]
-  description = "Two original AI-generated 4K-ready desktop wallpapers every day, plus portrait phone wallpapers and practical setup guides. Every image is checked before publishing and free for personal use."
+  tagline = "Enter the Play Zone."
+  description = "Play free online games instantly on Nexivo. Original HTML5 action, puzzle, racing, strategy and sports games for phone and desktop. No downloads, no sign-up."
   author = "Jaiswar Abhishek"
-  # Shown in bylines, the author box and structured data. Confirm the spelling.
   authorName = "Jaiswar Abhishek"
   authorUrl = "/about/"
   authorGithub = "https://github.com/Abhishek01239"
   github_repo = "https://github.com/Abhishek01239/tech-blog"
   contactEmail = "jaiswarabhishek12@gmail.com"
+
+  # File name (without .md) of the game shown in the homepage hero.
+  heroGame = "space-defender"
+  # Category pages with fewer games than this stay usable but are noindex and
+  # out of the sitemap, so search engines never see thin category pages.
+  minGamesToIndex = 2
+
   # Google AdSense publisher ID, used for the verification meta tag and ads.txt.
   adsensePublisher = "ca-pub-1455389319625277"
-  # Keep false until the owner has configured Google's certified consent message
-  # in AdSense and the site is approved. Verification metadata and ads.txt stay live.
+  # Keep false until Google has approved the site AND the certified consent
+  # message is live in AdSense > Privacy & messaging. See ADSENSE-CHECKLIST.md.
   adsenseEnabled = false
-  # Ad unit IDs from AdSense > Ads > By ad unit. Leave empty until units exist;
-  # ad slots render nothing while empty, so no empty boxes appear on the site.
-  adsenseSlotArticle = "5005825680"
-  adsenseSlotSidebar = "2950507980"
+  # Shows labelled boxes where ads would go. Always on under `hugo server`;
+  # keep false here so visitors never see empty ad boxes.
+  adPlaceholders = false
+
   # Search Console ownership token (HTML tag method). Empty = no meta tag emitted.
   googleSiteVerification = ""
   # GA4 measurement ID (G-XXXXXXXXXX). Empty = no analytics script at all.
   ga4MeasurementId = ""
 
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.parser]
-      # Lets the image render hook output a <figure> with a download button (no wrapping <p>).
-      wrapStandAloneImageWithinParagraph = false
-    [markup.goldmark.renderer]
-      unsafe = true
+  # Ad unit IDs from AdSense > Ads > By ad unit. An empty ID renders nothing.
+  [params.adSlots]
+    home = ""
+    listing = ""
+    game = "5005825680"
+    sidebar = "2950507980"
+
+[markup.goldmark.renderer]
+  unsafe = true
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "search"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[outputFormats.search]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
 
 [sitemap]
   changefreq = "weekly"
   priority = 0.5
 
+[pagination]
+  pagerSize = 24
+
 [[menu.main]]
   name = "Home"
   url = "/"
   weight = 1
-
 [[menu.main]]
-  name = "📱 Phone"
-  url = "/phone/"
+  name = "All Games"
+  url = "/games/"
   weight = 2
-
 [[menu.main]]
-  name = "💻 Laptop"
-  url = "/desktop/"
+  name = "Categories"
+  url = "/categories/"
   weight = 3
-
 [[menu.main]]
-  name = "Collections"
-  url = "/wallpapers/"
+  name = "Popular Games"
+  url = "/popular-games/"
   weight = 4
-
 [[menu.main]]
-  name = "Guides"
-  url = "/guides/"
+  name = "New Games"
+  url = "/new-games/"
   weight = 5
 
-[[menu.main]]
-  name = "Contact"
-  url = "/contact/"
-  weight = 6
+[caches.images]
+  dir = ":cacheDir/images"
 
-[caches]
-  [caches.images]
-    dir = ":cacheDir/images"
-
-[pagination]
-  pagerSize = 12
-
-# static/css and static/js are also mounted as assets so the base template can bundle,
-# minify and fingerprint them (the files stay reachable at their old /css and /js URLs too).
+# static/images is also mounted as assets so uploaded JPG/PNG thumbnails can be
+# resized to WebP at build time.
 [module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
   [[module.mounts]]
     source = "static"
     target = "static"
-  [[module.mounts]]
-    source = "static/css"
-    target = "assets/css"
-  [[module.mounts]]
-    source = "static/js"
-    target = "assets/js"
   [[module.mounts]]
     source = "static/images"
     target = "assets/images"

@@ -1,31 +1,29 @@
 # Nexivo
 
 <!-- auto:badges:start -->
-[![Site checks](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml) [![Weekly maintenance](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml) [![Make 4K](https://github.com/Abhishek01239/tech-blog/actions/workflows/make-4k.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/make-4k.yml) ![Wallpapers](https://img.shields.io/badge/wallpapers-60-FF2D95) ![Guides](https://img.shields.io/badge/guides-5-007BA7)
+[![Site checks](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml) [![Weekly maintenance](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml) ![Games](https://img.shields.io/badge/games-10-C8FF3E)
 <!-- auto:badges:end -->
 
-A wallpaper publication built with Hugo and deployed on Vercel.
+A free HTML5 games portal built with Hugo and deployed on Vercel.
 
 Live: https://www.nexivo.org.in
 
 <!-- auto:stats:start -->
 | Library | Count |
 |---|---|
-| Daily wallpaper collections | 10 |
-| Laptop & desktop wallpapers | 42 |
-| 4K (AI-upscaled) copies | 42 |
-| Phone wallpapers | 18 |
-| Styles | 18 |
-| Guides | 5 |
-| Words of written content | 20,672 |
+| Published games | 10 |
+| Original games | 10 |
+| Licensed embeds | 0 |
+| Categories | 12 |
+| Words of written content | 6,192 |
 
-_Updated automatically on 2026-12-21 by the weekly maintenance workflow._
+_Updated automatically on 2026-12-25 by the weekly maintenance workflow._
 <!-- auto:stats:end -->
 
 ## Contents
 
 <!-- auto:toc:start -->
-- [Publishing](#publishing)
+- [Games](#games)
 - [Structure](#structure)
 - [Deployment](#deployment)
 - [Local development](#local-development)
@@ -34,68 +32,67 @@ _Updated automatically on 2026-12-21 by the weekly maintenance workflow._
 - [Repository layout](#repository-layout)
 <!-- auto:toc:end -->
 
-## Publishing
+## Games
 
-Muse personally creates, visually checks, and posts **two new desktop
-wallpapers every day** on one theme. Daily posts include substantive
-notes on composition, icon readability, screen sizes, setup, honest
-AI/upscaling disclosure, and the personal-use licence.
+Each game is one file in `content/games/`, and original games have their code in
+`assets/games/`. To add, feature, hide or license a game, read
+[docs/game-management.md](docs/game-management.md). Licence records are in
+[docs/game-licenses.md](docs/game-licenses.md).
 
-Do not create a GitHub Actions workflow or other automation inside
-this repository to do the daily posting. The operating runbook is
-`docs/wallpaper-automation.md`; the uniqueness record is
-`data/wallpaper-log.json`.
+The site published wallpapers until 25 December 2026. That version is in
+`archive/wallpaper-site-2026-12-25/`. Do not add wallpapers here.
 
 ## Structure
 
 | Path | Purpose |
 | --- | --- |
-| `content/wallpapers/` | Daily wallpaper collection posts |
-| `content/guides/` | Practical wallpaper guides |
-| `content/categories/` | Style descriptions |
-| `content/desktop/`, `content/phone/` | Device and style pages |
+| `content/games/` | Game records and page text |
+| `content/categories/` | The 12 game categories |
+| `assets/games/` | Original game code and the shared game kit |
+| `assets/css/`, `assets/js/` | Site styles, search, menu and player |
 | `layouts/` | Hugo templates |
-| `static/` | CSS, JS, images, favicon, and ads.txt |
-| `data/wallpaper-log.json` | Published-theme uniqueness log |
-| `build.sh` | Installs Hugo and builds the site for Vercel |
+| `data/publishers.yaml` | Which publishers and hosts may be embedded |
+| `static/admin/` | Admin page (Sveltia CMS, signs in through GitHub) |
+| `tests/` | Browser tests for every page and game |
 
 ## Deployment
 
-The site is connected to Vercel through GitHub. A push to `main`
-triggers a website build and deployment.
+A push to `main` builds and publishes the site through Vercel. Steps, rollback
+and what happened to old addresses: [docs/deployment.md](docs/deployment.md).
 
 ## Local development
 
 ```bash
 npm install
 npx hugo server
-npx hugo --minify
+```
+
+To run the checks, build first (`bash build.sh`), then:
+
+```bash
+npm test
+npm run check
 ```
 
 ## Google AdSense
 
-- Publisher verification metadata and `static/ads.txt` are live.
-- Ad requests remain disabled until the owner configures Google's
-  certified consent message in AdSense and the site is approved.
-- `ADSENSE-CHECKLIST.md` separates completed site work from
-  owner-only AdSense and Search Console steps.
-- A successful Vercel deployment is not AdSense approval, and approval
-  is never guaranteed.
+Ads are off. `ADSENSE-CHECKLIST.md` lists what is ready and what only the
+account owner can do.
 
 ## Repository maintenance
 
 `scripts/maintenance.py` checks the site and the repository. It only reads
-files and writes reports; it never creates or publishes wallpapers.
+files and writes reports; it never creates or publishes games.
 
 ```bash
-python3 scripts/maintenance.py check          # fast checks (front matter, wallpapers, links, Markdown, config)
+python3 scripts/maintenance.py check          # fast checks (front matter, games, links, Markdown, config)
 python3 scripts/maintenance.py report         # full dashboard -> reports/maintenance.md
 python3 scripts/maintenance.py --help         # every individual tool
 ```
 
 | Workflow | When | What it does |
 |---|---|---|
-| Site checks | every push and pull request | builds with Hugo, then fails on broken links, missing images, bad front matter or a missing AI disclosure |
+| Site checks | every push and pull request | builds with Hugo, then fails on broken links, missing images, bad front matter or a game without its files or licence record |
 | Pull request checks | pull requests | commit messages, PR checklist, merge conflicts |
 | Weekly maintenance | Mondays | dashboard, external links, dependency updates, README stats, changelog, git backup |
 | Stale | daily | marks inactive issues and pull requests |
@@ -110,33 +107,39 @@ weekly run's summary page.
 <!-- auto:tree:start -->
 ```text
 tech-blog/
-├── .github/  (13 files)
-    ├── workflows/  (8 files)
+├── .github/  (12 files)
+    ├── workflows/  (7 files)
 ├── .marketing/  (5 files)
-├── archive/  (348 files)
+├── archetypes/  (1 files)
+├── archive/  (904 files)
     ├── posts/  (327 files)
     ├── tech-blog-2026-12-10/  (20 files)
-├── content/  (46 files)
-    ├── categories/  (18 files)
-    ├── desktop/  (2 files)
-    ├── guides/  (6 files)
-    ├── phone/  (2 files)
-    ├── wallpapers/  (11 files)
-├── data/  (4 files)
-├── docs/  (1 files)
-├── layouts/  (29 files)
+    ├── wallpaper-site-2026-12-25/  (556 files)
+├── assets/  (15 files)
+    ├── css/  (1 files)
+    ├── games/  (12 files)
+    ├── js/  (2 files)
+├── content/  (34 files)
+    ├── categories/  (13 files)
+    ├── games/  (11 files)
+├── data/  (1 files)
+├── docs/  (4 files)
+├── layouts/  (31 files)
     ├── _default/  (6 files)
-    ├── device/  (2 files)
-    ├── partials/  (16 files)
-    ├── shortcodes/  (1 files)
+    ├── games/  (2 files)
+    ├── partials/  (15 files)
+    ├── shortcodes/  (2 files)
 ├── reports/  (5 files)
     ├── history/  (1 files)
-├── scripts/  (13 files)
-├── static/  (457 files)
-    ├── css/  (9 files)
+├── scripts/  (12 files)
+├── static/  (61 files)
+    ├── admin/  (32 files)
+    ├── css/  (1 files)
     ├── data/  (1 files)
-    ├── images/  (428 files)
-    ├── js/  (17 files)
+    ├── fonts/  (2 files)
+    ├── images/  (21 files)
+    ├── js/  (1 files)
+├── tests/  (4 files)
 ├── .gitignore
 ├── ADSENSE-CHECKLIST.md
 ├── CHANGELOG.md

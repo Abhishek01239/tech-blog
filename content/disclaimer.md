@@ -1,65 +1,34 @@
 ---
 title: "Disclaimer"
 date: 2026-10-01
-lastmod: 2026-12-13
-draft: false
-description: "Disclaimer for Nexivo."
+lastmod: 2026-12-25
+description: "Important information about using Nexivo: entertainment purpose, playing safely, educational games, trademarks, ads and external links."
 ---
 
-*Last updated: December 13, 2026*
+## For entertainment
 
-## General information
+Nexivo publishes games for entertainment. Scores and results have no cash value, and the Site offers no gambling, prizes or purchases.
 
-Everything on Nexivo is published for general use. It is not
-professional advice, and it should not be treated as a substitute
-for advice from a qualified professional.
+## Play comfortably
 
-## AI-generated images
+Some games include fast movement, flashing effects and bright colours. If you or someone in your family has had seizures or has epilepsy, speak to a doctor before playing. Stop straight away if you feel dizzy, sick or notice changes in your vision. Take regular breaks, and do not play while driving or doing anything else that needs your attention.
 
-Every wallpaper on Nexivo is AI-generated. The images are not
-photographs, do not depict real places or real people, and are not
-copies of existing artwork, characters, logos, or brands. AI image
-generation can produce small flaws — distorted shapes, odd details,
-or garbled text — and although each collection is checked by a
-person before publishing, some flaws may remain. If you spot one,
-[tell us](/contact/) and we will remove or replace the image.
+## Educational games
 
-## How collections are produced
+Games in the educational category give practice in skills such as arithmetic and memory. They are not a course of study and are not a substitute for teaching or professional assessment. We make no claim that they improve test results or have any medical benefit.
 
-Daily wallpaper pairs are generated for one theme and reviewed
-before publication, as described in the
-[editorial policy](/editorial-policy/). Even so, mistakes can
-happen — a wrong resolution note, a mislabelled theme, or an image
-that does not fit its collection. If you spot an error,
-[tell us](/contact/) and we will correct it.
+## Game styles and trademarks
 
-## Accuracy and timeliness
+Some games use classic ideas, such as snake or matching pairs. Our versions have their own code and artwork and are not connected with, or approved by, the makers of any other product. Trademarks mentioned anywhere on the Site belong to their owners.
 
-We state the real resolution of each collection's images and the
-devices they suit best, and we do not claim an image is 4K unless
-it is. We do not guarantee that any page is current, complete, or
-free of error, and we are not obligated to update older collections.
+## Accuracy
 
-## External links
+We test the instructions and descriptions against the games, but mistakes can happen and games change. If something is wrong, [tell us](/contact/) and we will correct it.
 
-We link to external websites. We do not control those sites and are
-not responsible for their content, availability, or accuracy.
+## Games from other publishers
 
-## Advertising
+Every game on the Site today is our own. If we carry games from other publishers in future, those publishers will be responsible for the content of their games.
 
-Advertising requests and ad placements are currently disabled while
-we complete the required consent-management configuration. If
-advertising is enabled in the future, ads will be served by Google
-AdSense, selected automatically by Google and its partners. Their
-appearance does not constitute an endorsement by Nexivo, and we are
-not responsible for the products or services advertised.
+## Advertising and external links
 
-## Professional and legal reliance
-
-You use the wallpapers and information on this Site at your own
-risk. Nexivo and its operator accept no liability for loss or damage
-arising from reliance on anything published here.
-
-## Contact
-
-Corrections or questions: **jaiswarabhishek12@gmail.com**
+{{< ads-status >}} An advertisement or external link is not an endorsement, and we are not responsible for the products, services or websites it leads to.

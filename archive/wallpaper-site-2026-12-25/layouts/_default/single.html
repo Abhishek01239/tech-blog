@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $img := .Params.image | default "" }}
+{{ $cat := index (.Params.categories | default slice) 0 | default (cond (eq .Section "wallpapers") "Wallpaper" (cond (eq .Section "guides") "Guide" site.Title)) }}
+<article class="container">
+    <div class="article-head">
+        <span class="fc-cat">{{ $cat }}</span>
+        <h1>{{ .Title }}</h1>
+        {{ if in (slice "wallpapers" "guides") .Section }}
+        <div class="article-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            <span class="dot" aria-hidden="true"></span>
+            {{ with (or .Params.author site.Params.authorName) }}<span class="a-author">Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ . }}</a></span><span class="dot" aria-hidden="true"></span>{{ end }}
+            {{ if and .Lastmod (gt (.Lastmod.Sub .Date).Hours 24) }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span><span class="dot" aria-hidden="true"></span>{{ end }}
+            {{ if eq .Section "wallpapers" }}{{ $n := len (findRE `!\[[^\]]*\]\(/images/wallpapers/` .RawContent) }}<span>{{ $n }} wallpapers · AI-generated</span>{{ else }}<span>Wallpaper guide</span>{{ end }}
+        </div>
+        {{ end }}
+    </div>
+
+    {{ if $img }}
+    <div class="article-hero">
+        {{ $h800 := partial "img.html" (dict "src" $img "w" 800) }}{{ $h1600 := partial "img.html" (dict "src" $img "w" 1600) }}
+        {{ $cp := printf "%s-phone.jpg" (strings.TrimSuffix (path.Ext $img) $img) }}
+        <picture>
+            {{ if resources.Get (strings.TrimPrefix "/" $cp) }}<source media="(max-width: 700px)" srcset="{{ partial "img.html" (dict "src" $cp "w" 720) }}">{{ end }}
+            <img src="{{ $h1600 }}"{{ if ne $h800 $h1600 }} srcset="{{ $h800 }} 800w, {{ $h1600 }} 1600w" sizes="(max-width: 1100px) 100vw, 1100px"{{ end }} alt="{{ .Title }}" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
+        </picture>
+        {{ if eq .Section "wallpapers" }}
+        <div class="hero-actions">
+            {{ partial "dl-pair.html" (dict "src" $img "label" "cover") }}
+            <a class="btn btn-ghost" href="#the-wallpapers">See all wallpapers ↓</a>
+        </div>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="article-body">
+        {{ .Content }}
+    </div>
+
+    {{ partial "ad-slots.html" (dict "slot" site.Params.adsenseSlotArticle "class" "ad-article") }}
+
+    <div class="article-tags">
+        {{ range .Params.categories }}<a class="tag" href="/categories/{{ . | urlize }}/">{{ . }}</a>{{ end }}
+    </div>
+
+    {{ $related := slice }}
+    {{ with $cat }}
+        {{ $pool := where (where site.RegularPages "Section" $.Section) "Params.categories" "intersect" (slice .) }}
+        {{ $related = first 3 (where $pool "Permalink" "!=" $.Permalink) }}
+    {{ end }}
+    {{ with $related }}
+    <aside class="related">
+        <h2 style="font-size: 1.3rem; margin: 0 0 1rem;">More in {{ $cat }}</h2>
+        <ul>
+            {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+    </aside>
+    {{ end }}
+
+    {{ if in (slice "wallpapers" "guides") .Section }}
+    <aside class="author-box">
+        <p style="margin: 0 0 .5rem;"><strong>Curated by <a href="{{ site.Params.authorUrl | default "/about/" }}" rel="author">{{ site.Params.authorName }}</a></strong>, a B.Tech student at Parul University who builds and runs {{ site.Title }}. {{ if eq .Section "wallpapers" }}Every image in this collection is AI-generated and was checked before publishing.{{ else }}Nexivo guides explain the practical choices behind the wallpapers, including honest resolution and AI disclosure.{{ end }} {{ with site.Params.authorGithub }}More work on <a href="{{ . }}" rel="noopener me" target="_blank">GitHub</a>.{{ end }}</p>
+        <p style="margin: 0; opacity: .85;">Spotted a problem with an image? <a href="/contact/">Send a correction</a>. Read the <a href="/editorial-policy/">editorial policy</a>.</p>
+    </aside>
+    {{ end }}
+
+    <div class="post-footer">
+        {{ with .PrevInSection }}<a class="btn btn-outline" href="{{ .Permalink }}">← {{ .Title | truncate 40 }}</a>{{ end }}
+        {{ with .NextInSection }}<a class="btn btn-outline" href="{{ .Permalink }}">{{ .Title | truncate 40 }} →</a>{{ end }}
+    </div>
+</article>
+{{ end }}

@@ -1,6 +1,6 @@
 [
   {"name": "bug", "color": "d73a4a", "description": "Something on the site is broken"},
-  {"name": "wallpaper", "color": "FF2D95", "description": "Wallpaper posts, images or the 4K copies"},
+  {"name": "game", "color": "C8FF3E", "description": "Games, game pages or the player"},
   {"name": "design", "color": "007BA7", "description": "Layout, theme, CSS or JavaScript"},
   {"name": "seo", "color": "0e8a16", "description": "Search, sitemap, structured data"},
   {"name": "adsense", "color": "fbca04", "description": "AdSense readiness and ads"},

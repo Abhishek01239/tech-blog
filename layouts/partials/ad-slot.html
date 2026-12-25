@@ -1,0 +1,15 @@
+{{- /* AD PLACEHOLDER COMPONENT. Usage: partial "ad-slot.html" (dict "slot" "home")
+     Slots are configured in hugo.toml under [params.adSlots].
+       live     adsenseEnabled = true and the slot has an ad unit ID
+       preview  a labelled box under `hugo server` or with adPlaceholders = true
+       nothing  otherwise, so visitors never see an empty box
+     Never place this inside or next to the player, the Play button or the player bar. */ -}}
+{{- $id := index site.Params.adSlots .slot | default "" -}}
+{{- if and site.Params.adsenseEnabled site.Params.adsensePublisher $id }}
+<aside class="ad ad-{{ .slot }}" aria-label="Advertisement"><span>Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.Params.adsensePublisher }}" data-ad-slot="{{ $id }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+{{- else if or hugo.IsServer site.Params.adPlaceholders }}
+<aside class="ad ad-{{ .slot }} ad-preview" aria-label="Ad placeholder"><span>Ad placeholder: {{ .slot }}</span></aside>
+{{- end -}}

@@ -1,0 +1,20 @@
+{{- /* Returns the URL that runs inside the player, and stops the build when a game is not allowed to be published. */ -}}
+{{- $p := .Params -}}{{- $name := .File.Path -}}{{- $url := "" -}}
+{{- $pub := index hugo.Data.publishers $p.publisher -}}
+{{- if not $pub }}{{ errorf "%s: publisher %q is not in data/publishers.yaml" $name $p.publisher }}{{ end -}}
+{{- if eq $p.source "original" -}}
+  {{- if ne $p.licenseStatus "original" }}{{ errorf "%s: source is original, so licenseStatus must be original" $name }}{{ end -}}
+  {{- $src := resources.Get (printf "games/%s.js" $p.engine) -}}
+  {{- if not $src }}{{ errorf "%s: assets/games/%s.js does not exist" $name $p.engine }}{{ else -}}
+  {{- $js := $src | js.Build (dict "minify" true "target" "es2020" "targetPath" (printf "bundle/game-%s.js" $p.engine)) | fingerprint -}}
+  {{- $css := (resources.Get "games/kit.css" | minify).Content -}}
+  {{- $html := printf `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>%s</title><style>%s</style></head><body><script src="%s"></script></body></html>` (htmlEscape .Title) $css $js.RelPermalink -}}
+  {{- $url = (resources.FromString (printf "games/%s/play.html" .File.ContentBaseName) $html).RelPermalink }}{{ end -}}
+{{- else if eq $p.source "embed" -}}
+  {{- $url = $p.embedUrl | default "" -}}{{- $u := urls.Parse $url -}}
+  {{- if ne $p.licenseStatus "licensed" }}{{ errorf "%s: an embedded game needs licenseStatus: licensed before it can be published" $name }}{{ end -}}
+  {{- if not $p.licenseReference }}{{ errorf "%s: an embedded game needs a licenseReference (see docs/game-licenses.md)" $name }}{{ end -}}
+  {{- if not (and $pub $pub.approved) }}{{ errorf "%s: publisher %q is not approved in data/publishers.yaml" $name $p.publisher }}{{ end -}}
+  {{- if or (ne $u.Scheme "https") (not (in ($pub.hosts | default slice) $u.Host)) }}{{ errorf "%s: embedUrl must be https and use a host listed for %q in data/publishers.yaml" $name $p.publisher }}{{ end -}}
+{{- else }}{{ errorf "%s: source must be original or embed" $name }}{{ end -}}
+{{- return $url -}}

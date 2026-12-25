@@ -1,0 +1,21 @@
+# Approved game publishers. A game with `source: embed` only builds when its
+# publisher is listed here with `approved: true` and its embed URL uses one of
+# the listed hosts. Record the agreement in docs/game-licenses.md first.
+#
+# Nothing external is approved yet: no publisher account or written permission
+# was available when the portal was built.
+nexivo:
+  name: Nexivo
+  url: /about/
+  approved: true
+  hosts: []
+gamemonetize:
+  name: GameMonetize
+  url: https://gamemonetize.com/
+  approved: false
+  hosts: []
+gamedistribution:
+  name: GameDistribution
+  url: https://gamedistribution.com/
+  approved: false
+  hosts: []

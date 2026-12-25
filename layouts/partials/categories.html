@@ -1,0 +1,4 @@
+{{- /* Category pages in display order, only those holding at least one published game. */ -}}
+{{- $out := slice -}}
+{{- range (site.GetPage "/categories").Pages.ByWeight }}{{ if .Pages }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

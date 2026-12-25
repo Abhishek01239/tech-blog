@@ -1,153 +1,75 @@
 {{ define "main" }}
-{{ $collections := where .Site.RegularPages "Section" "wallpapers" }}
-{{ $walls := partial "wp-collect.html" (dict "pages" $collections) }}
-{{ $mosaic := first 6 $walls }}
-{{ $desk := partial "wp-gather.html" (dict "device" "desktop") }}{{ $phones := partial "wp-gather.html" (dict "device" "phone") }}
-
-{{/* ============ HERO: text + drifting mosaic of real wallpapers (CSS only) ============ */}}
-<section class="hero">
-    <div class="container hero-grid">
-        <div class="hero-copy">
-            <span class="eyebrow">2 new wallpapers daily · no sign-up</span>
-            <h1>Wallpapers worth<br><span class="outline">staring at.</span></h1>
-            <p class="hero-desc">Two original AI-generated desktop wallpapers every day, checked before publishing, with honest 4K notes and practical setup guides. Tap download, set it, done.</p>
-            <div class="hero-cta">
-                <a href="/phone/" class="btn" data-door-cta="phone">📱 Phone wallpapers</a>
-                <a href="/desktop/" class="btn btn-ghost" data-door-cta="desktop">💻 Laptop wallpapers</a>
-            </div>
-            <ul class="hero-stats" aria-label="About Nexivo">
-                <li><strong>{{ add (len $desk) (len $phones) }}</strong><span>wallpapers</span></li>
-                <li><strong>{{ len $collections }}</strong><span>collection{{ if ne (len $collections) 1 }}s{{ end }}</span></li>
-                <li><strong>18</strong><span>styles</span></li>
-            </ul>
-        </div>
-        {{ with $mosaic }}
-        <div class="hero-mosaic" aria-hidden="true">
-            <div class="mosaic-track">
-                {{ range $i, $w := . }}
-                <img src="{{ partial "img.html" (dict "src" $w.src "w" 480) }}" alt="" width="480" height="270" decoding="async" {{ if lt $i 2 }}loading="eager"{{ else }}loading="lazy"{{ end }}>
-                {{ end }}
-            </div>
-        </div>
-        {{ end }}
+{{- $games := partialCached "games.html" . -}}
+{{- $hero := site.GetPage (printf "/games/%s" site.Params.heroGame) | default (index $games 0) -}}
+{{- $featured := where $games "Params.featured" true -}}{{- $popular := where $games "Params.popular" true -}}
+{{- $show := slice $hero }}{{ range $featured }}{{ if and (ne .RelPermalink $hero.RelPermalink) (lt (len $show) 5) }}{{ $show = $show | append . }}{{ end }}{{ end -}}
+{{- $in := newScratch }}{{ range $k, $v := dict "action" (slice "action-games" "adventure-games" "shooting-games") "puzzle" (slice "puzzle-games") "racing" (slice "racing-games") "arcade" (slice "arcade-games") "casual" (slice "casual-games") }}{{ $l := slice }}{{ range $g := $games }}{{ if intersect $g.Params.categories $v }}{{ $l = $l | append $g }}{{ end }}{{ end }}{{ $in.Set $k $l }}{{ end -}}
+{{- $portal := resources.Get "images/ui/portal.webp" -}}{{- $hc := partial "cat.html" $hero -}}
+<section class="hero" data-hero style="{{ partial "tint.html" $hc }}">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="tag">{{ site.Params.tagline }}</p>
+      <h1>Your next <em>obsession</em> starts here.</h1>
+      <p>Discover epic browser games. Jump in instantly. No downloads. Just unlimited fun.</p>
+      <div class="row"><a class="btn btn-lg" href="/games/">Explore Games</a><a class="btn btn-lg btn-glass" href="{{ $hero.RelPermalink }}#play" data-hero-play>{{ partial "icon.html" "play" }}Play Featured Game</a></div>
     </div>
-</section>
-
-{{/* ============ CHOOSE YOUR DEVICE ============ */}}
-<section class="section section-doors" id="devices">
-    <div class="container">
-        <div class="doors">
-            <a class="door door-phone" href="/phone/" data-door="phone">
-                <span class="door-tag">Recommended for you</span>
-                <div class="door-art">
-                    {{ range first 3 $phones }}<img src="{{ partial "img.html" (dict "src" .src "w" 360) }}" alt="" width="360" height="640" loading="lazy" decoding="async">{{ else }}<span class="phone-frame"></span><span class="phone-frame"></span><span class="phone-frame"></span>{{ end }}
-                </div>
-                <div class="door-text">
-                    <span class="eyebrow">📱 Android &amp; iPhone</span>
-                    <h2>Phone wallpapers</h2>
-                    <p>Made in portrait for phones, every style. Fills your screen, no zooming.</p>
-                    <span class="btn">Browse phone wallpapers →</span>
-                </div>
-            </a>
-            <a class="door door-desktop" href="/desktop/" data-door="desktop">
-                <span class="door-tag">Recommended for you</span>
-                <div class="door-art">
-                    {{ range first 2 $desk }}<img src="{{ partial "img.html" (dict "src" .src "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
-                </div>
-                <div class="door-text">
-                    <span class="eyebrow">💻 Laptop &amp; desktop</span>
-                    <h2>Laptop wallpapers</h2>
-                    <p>Two new 16:9 wallpapers daily, in 4K (3840×2160, AI-upscaled) and HD.</p>
-                    <span class="btn">Browse laptop wallpapers →</span>
-                </div>
-            </a>
-        </div>
+    <div class="stage">
+      <div class="portal">
+        <div class="portal-art">{{ range $i, $g := $show }}{{ partial "thumb.html" (dict "page" $g "eager" (eq $i 0) "alt" (cond (eq $i 0) $g.Params.thumbnailAlt "") "sizes" "(max-width: 940px) 84vw, 560px" "class" (cond (eq $i 0) "on" "")) }}{{ end }}</div>
+        <img class="portal-ring" src="{{ ($portal.Resize "900x webp q82").RelPermalink }}" srcset="{{ ($portal.Resize "600x webp q82").RelPermalink }} 600w, {{ ($portal.Resize "900x webp q82").RelPermalink }} 900w" sizes="(max-width: 940px) 100vw, 680px" width="900" height="765" alt="" decoding="async">
+        <div class="portal-pop" aria-hidden="true">{{ range $i, $g := $show }}{{ partial "thumb.html" (dict "page" $g "kind" "cut" "eager" (eq $i 0) "sizes" "(max-width: 940px) 74vw, 540px" "class" (cond (eq $i 0) "on" "")) }}{{ end }}</div>
+      </div>
+      <div class="show" data-show>
+        {{- range $i, $g := $show }}{{ $c := partial "cat.html" $g }}
+        <div class="show-card{{ if not $i }} on{{ end }}" style="{{ partial "tint.html" $c }}"{{ if $i }} hidden{{ end }}><div><a class="show-cat" href="{{ $c.RelPermalink }}">{{ $c.Title }}</a><h2>{{ $g.Title }}</h2><p>{{ $g.Params.summary }}</p></div><a class="show-play" href="{{ $g.RelPermalink }}#play" aria-label="Play {{ $g.Title }}">{{ partial "icon.html" "play" }}</a></div>{{ end }}
+      </div>
+      <div class="picker" role="group" aria-label="Choose a featured game">{{ range $i, $g := $show }}<button type="button" aria-pressed="{{ eq $i 0 }}" aria-label="Show {{ $g.Title }}" style="{{ partial "tint.html" (partial "cat.html" $g) }}">{{ partial "thumb.html" (dict "page" $g "kind" "cut" "sizes" "60px" "eager" true) }}</button>{{ end }}</div>
     </div>
+  </div>
 </section>
+<nav class="wrap shortcuts" aria-label="Category shortcuts">{{ range partialCached "categories.html" . }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</nav>
 
-{{/* ============ LATEST WALLPAPERS: every image, each with a download button ============ */}}
-<section class="section" id="latest">
-    <div class="container">
-        <div class="section-head row">
-            <div>
-                <span class="eyebrow">Fresh drops</span>
-                <h2>Latest wallpapers</h2>
-            </div>
-            <a class="link-more" href="/wallpapers/">All collections →</a>
-        </div>
-        <div class="wp-grid">
-            {{ range $i, $w := first 12 $walls }}
-            {{ partial "wp-tile.html" (dict "src" $w.src "alt" $w.alt "title" $w.name "href" $w.page.RelPermalink "eager" (lt $i 2)) }}
-            {{ end }}
-        </div>
-        <p class="ai-note">Every image on Nexivo is AI-generated and checked by a person before it is published. Free for personal use.</p>
-    </div>
-</section>
+<section class="wrap sec s-continue only-played" aria-label="Continue playing">{{ partial "head-row.html" (dict "title" "Continue playing" "icon" "clock" "url" "/my-zone/" "more" "My Zone" "rail" "r-cont") }}<div class="rail rail-wide" id="r-cont" data-list="recent" tabindex="0" role="group" aria-label="Recently played games"></div></section>
 
-{{/* ============ STYLES ============ */}}
-<section class="section" id="styles">
-    <div class="container">
-        <div class="section-head">
-            <span class="eyebrow">Find your vibe</span>
-            <h2>Browse by style</h2>
-        </div>
-        {{ partial "style-tiles.html" . }}
-    </div>
-</section>
+<section class="wrap sec">{{ partial "head-row.html" (dict "title" "Spotlight" "note" "Easy to start, hard to stop." "icon" "bolt" "url" "/popular-games/") }}
+  <div class="bento">{{ range $i, $g := first 4 $popular }}{{ partial "card.html" (dict "page" $g "desc" true "class" (printf "b%d" $i) "sizes" (cond (lt $i 2) "(max-width: 640px) 92vw, 620px" "(max-width: 640px) 46vw, 310px")) }}{{ end }}</div></section>
 
-{{/* ============ COLLECTIONS ============ */}}
-<section class="section">
-    <div class="container">
-        <div class="section-head row">
-            <div>
-                <span class="eyebrow">Curated sets</span>
-                <h2>Collections</h2>
-            </div>
-            <a class="link-more" href="/wallpapers/">See all →</a>
-        </div>
-        <div class="featured-grid">
-            {{ range first 6 $collections }}{{ partial "card.html" (dict "page" .) }}{{ end }}
-        </div>
-    </div>
-</section>
+<section class="wrap sec" style="--c:#ff4d8d;--c2:#8b5cf6">{{ partial "head-row.html" (dict "title" "Editor's Picks" "note" "Chosen by the people who make the games." "icon" "star" "url" "/games/?show=featured" "rail" "r-picks") }}
+  <div class="rail rail-tall" id="r-picks" tabindex="0" role="group" aria-label="Editor's picks">{{ range $featured }}{{ partial "card.html" (dict "page" . "kind" "tall" "desc" true "sizes" "(max-width: 640px) 62vw, 240px") }}{{ end }}</div></section>
 
-{{/* ============ EDITORIAL / GUIDES ============ */}}
-<section class="section">
-    <div class="container">
-        <div class="section-head">
-            <span class="eyebrow">Checked, disclosed, useful</span>
-            <h2>More than a download button</h2>
-            <p>Every Nexivo wallpaper is AI-generated and checked before it goes live. Daily posts explain what each image shows, where the quiet space for icons is, which screens it suits, and whether the 4K file is upscaled. That context helps you choose a wallpaper that still works behind shortcuts, widgets, and a dock.</p>
-        </div>
-        <div class="featured-grid">
-            {{ range first 3 (where .Site.RegularPages "Section" "guides") }}{{ partial "card.html" (dict "page" .) }}{{ end }}
-        </div>
-        <p class="ai-note">Read the <a href="/editorial-policy/">editorial policy</a> for how themes are chosen and checked, or browse all <a href="/guides/">wallpaper guides</a>.</p>
-    </div>
-</section>
+<section class="wrap sec" style="--c:#06d6f0;--c2:#3b82f6">{{ partial "head-row.html" (dict "title" "Newly Added Games" "icon" "spark" "url" "/new-games/" "rail" "r-new") }}
+  <div class="rail rail-wide" id="r-new" tabindex="0" role="group" aria-label="Newly added games">{{ range first 8 $games }}{{ partial "card.html" (dict "page" . "date" true "sizes" "(max-width: 640px) 74vw, 330px") }}{{ end }}</div></section>
 
-<section class="section">
-    <div class="container article-body">
-        <h2>Wallpaper questions, answered</h2>
-        <h3>Are the wallpapers really 4K?</h3>
-        <p>The 4K download is 3840 × 2160 pixels. Daily desktop originals are generated at 2048 × 1152 and upscaled, so Nexivo labels them AI-upscaled rather than native 4K photographs.</p>
-        <h3>Can I use a wallpaper for free?</h3>
-        <p>Yes, for personal use on your own laptop, desktop, tablet, or phone. Selling the images, putting them in a paid pack or product, or using them in advertising needs written permission.</p>
-        <h3>How often are new wallpapers published?</h3>
-        <p>Two new desktop wallpapers are published every day on one theme, with notes on composition, icon readability, screen sizes, and setup. Phone wallpapers are portrait and organised by style.</p>
-        <h3>Are the images photographs?</h3>
-        <p>No. Every image is AI-generated, checked before publishing, and does not depict a real person, place, logo, brand, or existing character.</p>
-    </div>
-</section>
+<section class="band" style="--c:#ff3d5a;--c2:#8b5cf6"><div class="wrap band-in">
+  <div class="band-copy"><h2>Action &amp; Adventure</h2><p>Outrun traffic, hold off an invasion or find the way out with nothing but a lantern.</p><div class="row"><a class="btn btn-ghost btn-sm" href="/categories/action-games/">View All Action</a><a class="btn btn-ghost btn-sm" href="/categories/adventure-games/">View All Adventure</a></div></div>
+  <div class="fan">{{ range first 3 ($in.Get "action") }}{{ partial "card.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 30vw, 250px") }}{{ end }}</div></div></section>
 
-{{/* ============ HOW IT WORKS ============ */}}
-<section class="section">
-    <div class="container">
-        <ol class="steps">
-            <li><strong>Pick</strong><span>Browse by style or the latest drops.</span></li>
-            <li><strong>Download</strong><span>One tap saves the full-size JPG.</span></li>
-            <li><strong>Set it</strong><span>Each daily post and guide explains how on Windows, Mac, Android and iPhone.</span></li>
-        </ol>
-    </div>
-</section>
+<section class="wrap sec" style="--c:#3b82f6;--c2:#06d6f0"><div class="board">{{ partial "head-row.html" (dict "title" "Puzzle Your Brain" "note" "Take your time. The clock is only sometimes ticking." "icon" "grid" "url" "/categories/puzzle-games/") }}
+  <div class="tiles">{{ range first 5 ($in.Get "puzzle") }}<a class="tile" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><span>{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "(max-width: 640px) 40vw, 190px") }}</span><strong>{{ .Title }}</strong><small>{{ .Params.summary }}</small></a>{{ end }}</div></div></section>
+
+{{ $race := $in.Get "racing" }}{{ with $race }}<section class="race" style="--c:#ff7a1a;--c2:#1f8bff">{{ $g := index . 0 }}
+  <div class="race-art">{{ partial "thumb.html" (dict "page" $g "sizes" "(max-width: 940px) 100vw, 900px") }}</div><div class="race-lines" aria-hidden="true"></div>
+  <div class="wrap race-in"><h2>Racing Fever</h2><p><strong>{{ $g.Title }}.</strong> {{ $g.Params.summary }}</p><div class="row"><a class="btn btn-lg" href="{{ $g.RelPermalink }}#play">{{ partial "icon.html" "play" }}Start your engine</a><a class="btn btn-lg btn-glass" href="/categories/racing-games/">View All Racing</a></div></div></section>{{ end }}
+<div class="wrap">{{ partial "ad-slot.html" (dict "slot" "home") }}</div>
+
+<section class="wrap sec" style="--c:#a855f7;--c2:#ff4d8d">{{ partial "head-row.html" (dict "title" "Arcade Classics" "note" "No coins needed." "icon" "pad" "url" "/categories/arcade-games/" "rail" "r-arc") }}
+  <div class="rail arcade" id="r-arc" tabindex="0" role="group" aria-label="Arcade games">{{ range first 8 ($in.Get "arcade") }}<a class="cab" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><strong>{{ .Title }}</strong><span class="cab-screen">{{ partial "thumb.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 56vw, 230px") }}</span><span class="cab-desk" aria-hidden="true"><i></i><b></b><b></b><b></b></span></a>{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#ff7ac6;--c2:#ffc23d">{{ partial "head-row.html" (dict "title" "Casual Fun" "note" "For coffee breaks and quiet evenings." "icon" "heart" "url" "/categories/casual-games/") }}
+  <div class="rail bubbles" tabindex="0" role="group" aria-label="Casual games">{{ range first 8 ($in.Get "casual") }}<a class="bubble" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><span>{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "170px") }}</span><strong>{{ .Title }}</strong></a>{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#ffc23d;--c2:#ff4d8d">{{ partial "head-row.html" (dict "title" "Your Most Played" "note" "Counted on this device only. Nobody else sees it." "icon" "trophy" "url" "/my-zone/" "more" "My Zone") }}
+  <ol class="top5" data-list="most">{{ range seq 5 }}<li class="slot"><b>{{ . }}</b><span>{{ if eq . 1 }}Play a game to claim first place{{ else }}Open spot{{ end }}</span></li>{{ end }}</ol></section>
+
+<section class="wrap sec"><div class="reel" data-reel style="--c:#8b5cf6;--c2:#06d6f0">
+  <div class="reel-copy"><h2>Discover Something New</h2><p data-reel-text>Can't decide? Spin the reel and play whatever it lands on.</p><div class="row"><a class="btn btn-lg" href="/games/" data-spin>{{ partial "icon.html" "dice" }}<span>Spin the reel</span></a><a class="btn btn-lg btn-glass" data-reel-play hidden>{{ partial "icon.html" "play" }}<span>Play</span></a></div></div>
+  <div class="reel-win" aria-hidden="true"><div class="reel-strip">{{ range first 12 $games }}<span data-u="{{ .RelPermalink }}" data-t="{{ .Title }}" data-s="{{ .Params.summary }}" style="{{ partial "tint.html" (partial "cat.html" .) }}">{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "220px") }}</span>{{ end }}</div></div></div></section>
+
+<section class="wrap sec why"><h2>Free games, no catch</h2>
+  <dl><div><dt>Nothing to install</dt><dd>Games run in the browser you already have. Press play and you are in.</dd></div>
+    <div><dt>Nothing to sign up for</dt><dd>No account and no locked levels. Favourites and best scores stay on your device.</dd></div>
+    <div><dt>Made for any screen</dt><dd>Every game works with a keyboard or mouse and by touch.</dd></div>
+    <div><dt>Made here</dt><dd>Each game is an original, with its own artwork, instructions and tips.</dd></div></dl></section>
+{{ partial "card-tpl.html" . }}
 {{ end }}

@@ -51,7 +51,7 @@ jobs:
             const text = `${context.payload.issue.title}\n${context.payload.issue.body || ''}`.toLowerCase();
             const rules = {
               bug: /\b(bug|broken|error|fails?|crash|404|not working)\b/,
-              wallpaper: /wallpaper|image|\b4k\b|phone|download/,
+              game: /\bgames?\b|score|controls?|fullscreen|embed/,
               adsense: /adsense|ads\.txt|consent|\bads?\b/,
               seo: /\bseo\b|sitemap|search console|google index/,
               design: /\b(css|theme|layout|design|ui|dark mode)\b/,

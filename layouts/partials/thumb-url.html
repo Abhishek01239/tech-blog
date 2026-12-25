@@ -1,0 +1,4 @@
+{{- /* One fixed-size picture URL for the search index. Args: page, kind, size. */ -}}
+{{- $r := partialCached "art.html" (dict "page" .page "kind" .kind) .page.RelPermalink .kind -}}{{- $u := "" -}}
+{{- if $r }}{{ $u = cond (eq $r.MediaType.SubType "svg") .page.Params.thumbnail "" }}{{ if not $u }}{{ $u = (cond (eq .kind "cut") ($r.Fit (printf "%s webp q84" .size)) ($r.Fill (printf "%s webp q80" .size))).RelPermalink }}{{ end }}{{ end -}}
+{{- return $u -}}

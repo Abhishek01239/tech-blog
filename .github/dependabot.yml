@@ -1,5 +1,4 @@
 # Opens pull requests when npm packages or GitHub Actions have updates.
-# torch/torchvision are pinned inside make-4k.yml on purpose and are not touched.
 version: 2
 updates:
   - package-ecosystem: npm
