@@ -7,6 +7,7 @@
     <nav class="nav" aria-label="Main">
       <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
       <a href="/games/"{{ if eq .Section "games" }} aria-current="page"{{ end }}>Games</a>
+      <a class="nav-orig" href="/originals/"{{ if eq .Section "originals" }} aria-current="page"{{ end }}>Originals</a>
       <details class="drop" data-drop><summary{{ if hasPrefix $here "/categories/" }} class="on"{{ end }}>Categories{{ partial "icon.html" "down" }}</summary>
         <div class="mega"><div class="mega-grid">{{ range partialCached "categories.html" . }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</div><a class="mega-all" href="/categories/">All categories</a></div></details>
       <a href="/new-games/"{{ if eq $here "/new-games/" }} aria-current="page"{{ end }}>New Games</a>

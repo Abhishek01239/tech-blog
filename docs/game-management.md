@@ -51,6 +51,9 @@ shortly afterwards.
 4. Add a line to [game-licenses.md](game-licenses.md).
 5. Add a player for it in `tests/games.mjs`, then run the checks below.
 
+Nexivo Originals live in `content/originals/` and `assets/originals/` and have
+their own steps in [originals/README.md](originals/README.md).
+
 ## Adding a licensed game from a publisher
 
 Nothing external is live today. Do these in order:

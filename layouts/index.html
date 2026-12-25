@@ -30,6 +30,12 @@
 </section>
 <nav class="wrap shortcuts" aria-label="Category shortcuts">{{ range partialCached "categories.html" . }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</nav>
 
+{{ with partialCached "originals.html" . }}<section class="orig" aria-labelledby="orig-h">
+  <div class="wrap orig-head"><h2 id="orig-h">Nexivo Originals <span>Only on Nexivo</span></h2><a class="btn btn-sm btn-ghost" href="/originals/">About Originals</a></div>
+  {{ partial "orig-lead.html" (dict "page" (index . 0) "level" 3) }}
+  {{ with after 1 . }}<div class="wrap orig-more">{{ range . }}{{ partial "card.html" (dict "page" . "desc" true "sizes" "(max-width: 640px) 46vw, 390px") }}{{ end }}</div>{{ end }}
+</section>{{ end }}
+
 <section class="wrap sec s-continue only-played" aria-label="Continue playing">{{ partial "head-row.html" (dict "title" "Continue playing" "icon" "clock" "url" "/my-zone/" "more" "My Zone" "rail" "r-cont") }}<div class="rail rail-wide" id="r-cont" data-list="recent" tabindex="0" role="group" aria-label="Recently played games"></div></section>
 
 <section class="wrap sec">{{ partial "head-row.html" (dict "title" "Spotlight" "note" "Easy to start, hard to stop." "icon" "bolt" "url" "/popular-games/") }}

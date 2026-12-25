@@ -191,7 +191,7 @@ def check_frontmatter() -> Result:
         if meta.get("review_status") == "needs-review" and meta.get("draft") is False:
             r.errors.append(f"`{f}`: review_status is needs-review but draft is false (the build will fail)")
         section = f.split("/")[1] if f.count("/") > 1 else ""
-        if not leaf or section != "games":
+        if not leaf or section not in ("games", "originals"):
             continue
         date = parse_date(meta.get("date"))
         if not date:
@@ -229,7 +229,7 @@ def check_games() -> Result:
         approved = {}
         r.errors.append("`data/publishers.yaml` is missing")
     for f, meta, body, _ in content_pages():
-        if not f.startswith("content/games/") or f.endswith("_index.md"):
+        if not f.startswith(("content/games/", "content/originals/")) or f.endswith("_index.md"):
             continue
         for k in ("id", "summary", "thumbnail", "thumbnailAlt", "source", "publisher", "licenseStatus",
                   "licenseReference", "controls", "categories"):
@@ -250,8 +250,9 @@ def check_games() -> Result:
                 r.errors.append(f"`{f}`: control \"{c}\" should be written as: Input | What it does")
         src, lic, live = meta.get("source"), meta.get("licenseStatus"), not meta.get("draft")
         if src == "original":
-            if not (ROOT / "assets/games" / f"{meta.get('engine')}.js").is_file():
-                r.errors.append(f"`{f}`: assets/games/{meta.get('engine')}.js does not exist")
+            code = f"originals/{meta.get('engine')}/main.js" if f.startswith("content/originals/") else f"games/{meta.get('engine')}.js"
+            if not (ROOT / "assets" / code).is_file():
+                r.errors.append(f"`{f}`: assets/{code} does not exist")
             if lic != "original" or meta.get("publisher") != "nexivo":
                 r.errors.append(f"`{f}`: an original game needs publisher nexivo and licenseStatus original")
         elif src == "embed":
@@ -1023,7 +1024,7 @@ def _replace_block(text: str, name: str, content: str) -> str:
 
 def site_stats() -> dict[str, int]:
     pages = content_pages()
-    games = [m for f, m, *_ in pages if f.startswith("content/games/") and not f.endswith("_index.md") and not m.get("draft")]
+    games = [m for f, m, *_ in pages if f.startswith(("content/games/", "content/originals/")) and not f.endswith("_index.md") and not m.get("draft")]
     return {"games": len(games), "original": sum(1 for m in games if m.get("source") == "original"),
             "licensed": sum(1 for m in games if m.get("source") == "embed"),
             "categories": sum(1 for f, *_ in pages if f.startswith("content/categories/") and f.count("/") == 3),

@@ -1,7 +1,7 @@
 # Labels pull requests by the files they change (used by workflows/labels.yml).
 game:
   - changed-files:
-      - any-glob-to-any-file: ["content/games/**", "assets/games/**", "static/images/games/**", "data/publishers.yaml"]
+      - any-glob-to-any-file: ["content/games/**", "content/originals/**", "assets/games/**", "assets/originals/**", "static/images/games/**", "data/publishers.yaml"]
 documentation:
   - changed-files:
       - any-glob-to-any-file: ["**/*.md", "docs/**"]

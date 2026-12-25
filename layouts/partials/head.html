@@ -4,7 +4,7 @@
 {{- $url := .Permalink -}}{{- $noindex := partial "noindex.html" . -}}
 {{- if and (eq .Section "games") .IsBranch }}{{ $pg := .Paginate (partial "games.html" .) }}{{ if gt $pg.PageNumber 1 }}{{ $noindex = true }}{{ $url = $pg.URL | absURL }}{{ $full = printf "%s, page %d | %s" $title $pg.PageNumber site.Title }}{{ end }}{{ end -}}
 {{- $og := "/images/og/nexivo.jpg" -}}{{- $ogAlt := "Nexivo. Enter the play zone." -}}
-{{- if and .IsPage (eq .Section "games") }}{{ $f := printf "/images/og/%s.jpg" .File.ContentBaseName }}{{ if resources.Get (strings.TrimPrefix "/" $f) }}{{ $og = $f }}{{ $ogAlt = .Params.thumbnailAlt }}{{ end }}{{ end -}}
+{{- if and .IsPage (in (slice "games" "originals") .Section) }}{{ $f := printf "/images/og/%s.jpg" .File.ContentBaseName }}{{ if resources.Get (strings.TrimPrefix "/" $f) }}{{ $og = $f }}{{ $ogAlt = .Params.thumbnailAlt }}{{ end }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $full }}</title>
@@ -38,7 +38,7 @@
 {{ if eq .Layout "vuln-watch" }}<link rel="stylesheet" href="/css/vuln-watch.css">{{ end }}
 {{ $js := resources.Get "js/site.js" | js.Build (dict "minify" true "target" "es2020" "targetPath" "bundle/site.js") | fingerprint -}}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-{{ if and .IsPage (eq .Section "games") }}{{ $p := resources.Get "js/player.js" | js.Build (dict "minify" true "target" "es2020" "targetPath" "bundle/player.js") | fingerprint -}}
+{{ if and .IsPage (in (slice "games" "originals") .Section) }}{{ $p := resources.Get "js/player.js" | js.Build (dict "minify" true "target" "es2020" "targetPath" "bundle/player.js") | fingerprint -}}
 <script defer src="{{ $p.RelPermalink }}" integrity="{{ $p.Data.Integrity }}"></script>{{ end }}
 {{ with site.Params.ga4MeasurementId }}<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ . }}');</script>{{ end }}

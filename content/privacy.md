@@ -15,7 +15,7 @@ You can play every game without an account and without telling us who you are. Y
 
 The Site uses your browser's local storage to remember:
 
-- your best score in each original game;
+- your best score in each original game, and your progress, stars, unlocks and daily results in Nexivo Originals;
 - whether you turned the sound off;
 - which games you opened, how many times and when, to fill the "Continue playing" and "Your Most Played" lists;
 - the games you marked as favourites.

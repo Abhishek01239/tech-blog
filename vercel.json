@@ -71,7 +71,7 @@
       ]
     },
     {
-      "source": "/games/(.*)/play.html",
+      "source": "/(games|originals)/(.*)/play.html",
       "headers": [
         {
           "key": "Content-Security-Policy",

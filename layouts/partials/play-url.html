@@ -4,12 +4,14 @@
 {{- if not $pub }}{{ errorf "%s: publisher %q is not in data/publishers.yaml" $name $p.publisher }}{{ end -}}
 {{- if eq $p.source "original" -}}
   {{- if ne $p.licenseStatus "original" }}{{ errorf "%s: source is original, so licenseStatus must be original" $name }}{{ end -}}
-  {{- $src := resources.Get (printf "games/%s.js" $p.engine) -}}
-  {{- if not $src }}{{ errorf "%s: assets/games/%s.js does not exist" $name $p.engine }}{{ else -}}
+  {{- /* Portal games are one file sharing the kit; Originals have a folder with their own script and styles. */ -}}
+  {{- $orig := eq .Section "originals" -}}
+  {{- $file := cond $orig (printf "originals/%s/main.js" $p.engine) (printf "games/%s.js" $p.engine) -}}{{- $src := resources.Get $file -}}
+  {{- if not $src }}{{ errorf "%s: assets/%s does not exist" $name $file }}{{ else -}}
   {{- $js := $src | js.Build (dict "minify" true "target" "es2020" "targetPath" (printf "bundle/game-%s.js" $p.engine)) | fingerprint -}}
-  {{- $css := (resources.Get "games/kit.css" | minify).Content -}}
+  {{- $css := (resources.Get (cond $orig (printf "originals/%s/style.css" $p.engine) "games/kit.css") | minify).Content -}}
   {{- $html := printf `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>%s</title><style>%s</style></head><body><script src="%s"></script></body></html>` (htmlEscape .Title) $css $js.RelPermalink -}}
-  {{- $url = (resources.FromString (printf "games/%s/play.html" .File.ContentBaseName) $html).RelPermalink }}{{ end -}}
+  {{- $url = (resources.FromString (printf "%s/%s/play.html" .Section .File.ContentBaseName) $html).RelPermalink }}{{ end -}}
 {{- else if eq $p.source "embed" -}}
   {{- $url = $p.embedUrl | default "" -}}{{- $u := urls.Parse $url -}}
   {{- if ne $p.licenseStatus "licensed" }}{{ errorf "%s: an embedded game needs licenseStatus: licensed before it can be published" $name }}{{ end -}}

@@ -7,9 +7,10 @@
   "scripts": {
     "build": "hugo --minify",
     "dev": "hugo server",
-    "test": "node tests/site.mjs && node tests/games.mjs",
+    "test": "node tests/site.mjs && node tests/games.mjs && node tests/shadow-shift.mjs",
     "test:site": "node tests/site.mjs",
     "test:games": "node tests/games.mjs",
+    "test:originals": "node tests/shadow-shift.mjs",
     "check": "python3 scripts/maintenance.py check --public public --strict"
   },
   "allowScripts": {

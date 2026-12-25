@@ -14,7 +14,7 @@
 </dialog>
 <dialog class="sheet" id="menu" aria-label="Menu">
   <div class="sheet-head"><a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}{{ partial "wordmark.html" }}</a><button class="icon-btn" type="button" data-close>{{ partial "icon.html" "close" }}<span>Close menu</span></button></div>
-  <nav aria-label="Menu"><a href="/games/">All Games</a><a href="/new-games/">New Games</a><a href="/popular-games/">Popular Games</a><a href="/my-zone/">My Zone</a></nav>
+  <nav aria-label="Menu"><a href="/games/">All Games</a><a href="/originals/">Nexivo Originals</a><a href="/new-games/">New Games</a><a href="/popular-games/">Popular Games</a><a href="/my-zone/">My Zone</a></nav>
   <h2>Categories</h2><div class="mega-grid">{{ range $cats }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</div>
   <p class="sheet-end"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></p>
 </dialog>
