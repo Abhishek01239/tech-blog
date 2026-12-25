@@ -1,4 +1,0 @@
-{{- /* Section heading. Args: title, icon, url, more, note, rail (id: adds arrows). */ -}}
-<div class="sec-head"><span class="sec-ic">{{ partial "icon.html" .icon }}</span><div><h2>{{ .title }}</h2>{{ with .note }}<p>{{ . }}</p>{{ end }}</div>
-  {{ with .rail }}<span class="arrows" data-rail="{{ . }}" hidden><button type="button" aria-label="Scroll back">{{ partial "icon.html" "left" }}</button><button type="button" aria-label="Scroll forward">{{ partial "icon.html" "right" }}</button></span>{{ end }}
-  {{ with .url }}<a class="btn btn-sm btn-ghost" href="{{ . }}">{{ $.more | default "View All" }}</a>{{ end }}</div>

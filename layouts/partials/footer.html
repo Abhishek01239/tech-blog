@@ -1,9 +1,9 @@
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div><a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}{{ partial "wordmark.html" }}</a>
-      <p class="tag">{{ site.Params.tagline }}</p><p>Original browser games that start in seconds on phones, tablets and computers.</p>
+    <div><a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "wordmark.html" }}</a>
+      <p>Free games for phones, tablets and computers. Tap one and it starts.</p>
       <p><a href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a></p></div>
-    <nav aria-label="Game categories"><h2>Categories</h2><ul class="two">{{ range partialCached "categories.html" . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></nav>
+    <nav aria-label="Game categories"><h2>Categories</h2><ul class="two">{{ range partialCached "categories.html" . }}<li><a href="{{ .RelPermalink }}">{{ strings.TrimSuffix " Games" .Title }}</a></li>{{ end }}</ul></nav>
     <nav aria-label="Games"><h2>Play</h2><ul><li><a href="/games/">All games</a></li><li><a href="/originals/">Nexivo Originals</a></li><li><a href="/popular-games/">Popular games</a></li><li><a href="/new-games/">New games</a></li><li><a href="/my-zone/">My Zone</a></li><li><a href="/index.xml">New games feed (RSS)</a></li></ul></nav>
     <nav aria-label="About and policies"><h2>Nexivo</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms and Conditions</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/copyright-policy/">Copyright and DMCA</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li>{{ if site.Params.adsenseEnabled }}<li><a href="/privacy/#cookies-and-advertising" data-consent>Cookie choices</a></li>{{ end }}</ul></nav>
   </div>

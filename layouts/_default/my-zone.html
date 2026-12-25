@@ -1,12 +1,12 @@
 {{ define "main" }}{{/* Everything on this page comes from the visitor's own browser. */}}
 <div class="wrap page zone">
-  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <div class="page-head"><div><h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p></div></div>
   <noscript><p class="note">My Zone needs JavaScript, because your list is kept in your browser.</p></noscript>
-  <section class="sec" style="--c:#06d6f0;--c2:#8b5cf6">{{ partial "head-row.html" (dict "title" "Continue playing" "icon" "clock") }}<div class="grid" data-list="recent" data-empty="Nothing here yet. Games you play show up in this row, most recent first."></div></section>
-  <section class="sec" style="--c:#ff4d8d;--c2:#8b5cf6">{{ partial "head-row.html" (dict "title" "Favourites" "icon" "heart") }}<div class="grid" data-list="fav" data-empty="Tap the heart on any game to keep it here."></div></section>
-  <section class="sec" style="--c:#ffc23d;--c2:#ff4d8d">{{ partial "head-row.html" (dict "title" "Your Most Played" "icon" "trophy") }}<ol class="top5" data-list="most">{{ range seq 5 }}<li class="slot"><b>{{ . }}</b><span>{{ if eq . 1 }}Play a game to claim first place{{ else }}Open spot{{ end }}</span></li>{{ end }}</ol></section>
-  <div class="prose">{{ .Content }}</div>
-  <p><button class="btn btn-ghost" type="button" data-forget>Clear My Zone</button></p>
+  <section class="sec"><div class="sec-head"><h2>Continue playing</h2></div><div class="grid" data-list="recent" data-empty="The last games you opened will wait for you here."></div></section>
+  <section class="sec"><div class="sec-head"><h2>Favourites</h2></div><div class="grid" data-list="fav" data-empty="Press the heart on any game to keep it here."></div></section>
+  <section class="sec only-played"><div class="sec-head"><h2>Most played</h2></div><ol class="most" data-list="most"></ol></section>
+  <p class="row sec"><a class="btn" href="/games/">Browse all games</a><button class="btn btn-line" type="button" data-forget>Clear My Zone</button></p>
+  <div class="panel prose">{{ .Content }}</div>
 </div>
 {{ partial "card-tpl.html" . }}
 {{ end }}

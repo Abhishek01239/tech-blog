@@ -1,4 +1,4 @@
-import { game, C, irnd, dot, rr, sparks } from './kit.js';
+import { game, C, irnd, dot, oval, rr, face, sparks } from './kit.js';
 const N = 20, S = 24, W = N * S;
 const DIR = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 let snake, dir, queue, food, bonus, clock, eaten, fx, touch, prevTail;
@@ -10,7 +10,7 @@ function turn(name) {
   if (d && queue.length < 2 && d[0] !== -ref[0] && d[1] !== -ref[1] && (d[0] !== ref[0] || d[1] !== ref[1])) queue.push(d);
 }
 game({
-  slug: 'neon-snake', title: 'Neon Snake', w: W, h: W, help: 'Steer with the arrow keys, WASD or a swipe. Eat, grow, and stay off the walls and your own tail.',
+  slug: 'neon-snake', title: 'Neon Snake', bg: '#ffb300', ray: '#ffbe26', w: W, h: W, help: 'Steer with the arrow keys, WASD or a swipe. Eat, grow, and stay off the walls and your own tail.',
   peek: () => ({ snake, food, dir, bonus }),
   start() { snake = [[8, 10], [7, 10], [6, 10], [5, 10]]; prevTail = [4, 10]; dir = [1, 0]; queue = []; food = null; food = free(); bonus = null; clock = 0; eaten = 0; fx = sparks(); },
   key(g, k, down) { if (down) turn(k); },
@@ -36,27 +36,24 @@ game({
       eaten++; g.add(10); g.beep(520 + eaten * 8, .07); fx.burst((h[0] + .5) * S, (h[1] + .5) * S, C.coral); food = free();
       if (eaten % 5 === 0) bonus = { p: free(), left: 6 };
     } else prevTail = snake.pop();
-    if (bonus && h[0] === bonus.p[0] && h[1] === bonus.p[1]) { g.add(10 + Math.ceil(bonus.left) * 10); g.beep(700, .18, 'triangle', .07, 1300); fx.burst((h[0] + .5) * S, (h[1] + .5) * S, C.amber, 22); bonus = null; }
+    if (bonus && h[0] === bonus.p[0] && h[1] === bonus.p[1]) { g.add(10 + Math.ceil(bonus.left) * 10); g.beep(700, .18, 'triangle', .07, 1300); fx.burst((h[0] + .5) * S, (h[1] + .5) * S, C.pink, 22); bonus = null; }
     g.hud('Length', snake.length);
   },
   draw(g, c) {
-    rr(c, 0, 0, W, W, 0, '#0e121c');
-    for (let y = 0; y < N; y++) for (let x = y % 2; x < N; x += 2) { c.fillStyle = '#121724'; c.fillRect(x * S, y * S, S, S); }
-    c.strokeStyle = '#34405c'; c.lineWidth = 3; c.strokeRect(1.5, 1.5, W - 3, W - 3);
+    rr(c, 0, 0, W, W, 0, '#ffd94f'); c.fillStyle = '#ffd03a'; for (let y = 0; y < N; y++) for (let x = y % 2; x < N; x += 2) c.fillRect(x * S, y * S, S, S);
+    c.strokeStyle = '#fff'; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, W - 6);
     const mid = (p) => [(p[0] + .5) * S, (p[1] + .5) * S], beat = Math.sin(g.t * 6);
-    dot(c, ...mid(food), 13 + beat, 'rgba(255,93,115,.22)'); dot(c, ...mid(food), 8, C.coral);
-    if (bonus) { const [x, y] = mid(bonus.p); dot(c, x, y, 9, C.amber); c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 14, -1.57, -1.57 + 6.283 * bonus.left / 6); c.stroke(); }
+    const [ax, ay] = mid(food), r = 13 + beat; dot(c, ax - 4, ay + 1, r * .8, C.coral); dot(c, ax + 4, ay + 1, r * .8, C.coral); c.save(); c.translate(ax + 5, ay - 13); c.rotate(-.4); oval(c, 0, 0, 6, 3, '#0f9a43'); c.restore(); face(c, ax, ay - 1, 10, { mood: 'smile' });
+    if (bonus) { const [x, y] = mid(bonus.p); c.save(); c.translate(x, y); c.fillStyle = C.pink; c.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? 6 : 12, a = i * .628 - 1.571; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.fill(); c.restore(); c.strokeStyle = C.pink; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.arc(x, y, 17, -1.57, -1.57 + 6.283 * bonus.left / 6); c.stroke(); }
     // Smooth movement: the head slides out of the neck cell and the tail slides forward.
     const k = Math.min(1, clock / pace()), mix = (a, b) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
     const pts = [mix(snake[1], snake[0]), ...snake.slice(1)].map(mid), tail = mid(mix(prevTail, snake.at(-1)));
     pts.push(tail);
     c.lineCap = c.lineJoin = 'round';
     const path = () => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.stroke(); };
-    c.strokeStyle = 'rgba(200,255,62,.16)'; c.lineWidth = 28; path();
-    c.strokeStyle = C.lime; c.lineWidth = 17; path();
-    c.strokeStyle = '#8fc21a'; c.lineWidth = 5; c.setLineDash([2, 13]); path(); c.setLineDash([]);
-    const [hx, hy] = pts[0]; dot(c, hx, hy, 11, C.lime);
-    for (const s of [-1, 1]) dot(c, hx + dir[0] * 3 - dir[1] * 5 * s, hy + dir[1] * 3 + dir[0] * 5 * s, 2.6, '#10140a');
+    c.strokeStyle = '#0f9a43'; c.lineWidth = 23; path(); c.strokeStyle = C.green; c.lineWidth = 18; path();
+    c.strokeStyle = '#0f9a43'; c.lineWidth = 6; c.setLineDash([.1, 24]); path(); c.setLineDash([]);
+    const [hx, hy] = pts[0], bite = Math.hypot(ax - hx, ay - hy) < 75; dot(c, hx, hy, 19, '#0f9a43'); dot(c, hx, hy, 16.5, C.green); face(c, hx, hy - 3, 18, { lx: dir[0], ly: dir[1], mood: bite ? 'open' : 'smile' });
     fx.draw(c);
   },
 });

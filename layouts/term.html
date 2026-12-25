@@ -1,18 +1,12 @@
 {{ define "main" }}
-{{- $g := .Pages.ByDate.Reverse -}}{{- $me := .RelPermalink -}}{{- $n := len $g -}}{{- $lead := index $g 0 -}}{{- range $g }}{{ if eq (index .Params.categories 0) $.File.ContentBaseName }}{{ $lead = . }}{{ end }}{{ end -}}
-<div class="themed" style="{{ partial "tint.html" . }}">
-<section class="chero p-{{ .Params.pattern | default "rings" }}"><div class="chero-fx" aria-hidden="true"></div><div class="wrap chero-in"><div>
-  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" "Categories" "url" "/categories/") (dict "name" .Title "url" .RelPermalink))) }}
-  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
-  <div class="row"><a class="btn btn-lg" href="{{ $lead.RelPermalink }}#play">{{ partial "icon.html" "play" }}Play {{ $lead.Title }}</a></div></div>
-  <div class="chero-art" aria-hidden="true">{{ range $i, $x := first 3 (slice $lead | append (where $g "RelPermalink" "ne" $lead.RelPermalink)) }}{{ partial "thumb.html" (dict "page" $x "kind" "cut" "eager" (eq $i 0) "sizes" (cond (eq $i 0) "(max-width: 640px) 60vw, 380px" "200px")) }}{{ end }}</div></div></section>
+{{- $lead := partial "cat-lead.html" . -}}{{- $rest := where .Pages.ByDate.Reverse "RelPermalink" "ne" $lead.RelPermalink -}}{{- $me := .RelPermalink -}}
 <div class="wrap page">
-  <h2 class="count">{{ $n }} {{ cond (eq $n 1) "game" "games" }} to play</h2>
-  <div class="grid{{ if lt $n 3 }} grid-few{{ end }}">{{ range $g }}{{ partial "card.html" (dict "page" . "desc" true "sizes" (cond (lt $n 3) "(max-width: 640px) 92vw, 600px" "(max-width: 640px) 46vw, 390px")) }}{{ end }}</div>
+  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" "Categories" "url" "/categories/") (dict "name" .Title "url" .RelPermalink))) }}
+  {{ partial "feature.html" (dict "page" $lead "level" 1 "title" .Title "text" .Params.intro "link" (printf "Play %s" $lead.Title) "color" .Params.color "eager" true) }}
+  {{ with $rest }}<h2 class="count">{{ if eq (len .) 1 }}Also in {{ lower $.Title }}{{ else }}{{ len . }} more {{ lower $.Title }}{{ end }}</h2>
+  <div class="grid">{{ range . }}{{ partial "card.html" (dict "page" . "desc" true) }}{{ end }}</div>{{ end }}
   {{ partial "ad-slot.html" (dict "slot" "listing") }}
-  <div class="prose">{{ .Content }}</div>
-</div></div>
-{{- $other := slice }}{{ range partialCached "games.html" . }}{{ if not (in .Params.categories $.File.ContentBaseName) }}{{ $other = $other | append . }}{{ end }}{{ end }}
-{{ with $other }}<section class="wrap sec">{{ partial "head-row.html" (dict "title" "Something different" "icon" "spark" "url" "/games/" "rail" "r-oth") }}<div class="rail rail-tall" id="r-oth" tabindex="0" role="group" aria-label="Games from other categories">{{ range first 8 . }}{{ partial "card.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 62vw, 240px") }}{{ end }}</div></section>{{ end }}
-<section class="wrap sec"><h2>Other categories</h2><div class="mega-grid">{{ range partialCached "categories.html" . }}{{ if ne .RelPermalink $me }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}{{ end }}</div></section>
+  <div class="panel prose">{{ .Content }}</div>
+  <nav class="sec" aria-label="Other categories"><h2>Try another type</h2><div class="cats">{{ range partialCached "categories.html" . }}{{ if ne .RelPermalink $me }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}{{ end }}</div></nav>
+</div>
 {{ end }}

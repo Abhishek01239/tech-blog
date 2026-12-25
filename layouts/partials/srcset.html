@@ -1,0 +1,7 @@
+{{- /* Returns {src, set, svg} for a picture. Args: page, kind (square or wide). A missing wide picture is cropped from the square one. */ -}}
+{{- $r := partialCached "art.html" (dict "page" .page "kind" .kind) .page.RelPermalink .kind | default (partialCached "art.html" (dict "page" .page "kind" "square") .page.RelPermalink "square") -}}
+{{- $spec := index (dict "square" (slice "200x200" "400x400" "700x700" "1100x1100") "wide" (slice "640x360" "960x540" "1440x810" "1920x1080")) .kind -}}
+{{- $o := dict "src" .page.Params.thumbnail "set" "" -}}
+{{- if and $r (ne $r.MediaType.SubType "svg") }}{{ $set := slice }}{{ $mid := "" }}
+{{- range $i, $s := $spec }}{{ $w := int (index (split $s "x") 0) }}{{ if or (eq $i 0) (le $w $r.Width) }}{{ $x := $r.Fill (printf "%s center webp q80" $s) }}{{ $set = $set | append (printf "%s %dw" $x.RelPermalink $w) }}{{ if le $i 1 }}{{ $mid = $x.RelPermalink }}{{ end }}{{ end }}{{ end }}{{ $o = dict "src" $mid "set" (delimit $set ", ") }}{{ end -}}
+{{- return $o -}}

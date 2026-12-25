@@ -113,7 +113,7 @@ async function maze(s, mobile) {
 async function duel(s, mobile) {
   for (let i = 0; i < 400; i++) { const p = await s.peek(); if (p.done || p.state !== 'playing') break; if (p.turn !== 1 || p.fall) { await sleep(80); continue; } const col = [3, 2, 4, 1, 5, 0, 6].find((x) => !p.b[0][x]); await s.tap(16 + (col + .5) * 64, 250); await sleep(60); if (p.b.flat().filter(Boolean).length === 6) await s.shot(mobile ? 'phone' : 'play'); }
   const p = await s.peek(); check(p.b.flat().filter((v) => v === 2).length >= 2, `${s.slug}: computer answers`); await over(s, 'round ends with a result', 4); if (mobile) return; await s.shot('over');
-  await sleep(400); await s.f.getByRole('button', { name: 'Two players' }).click(); await s.f.locator('canvas').focus(); for (const k of [1, 2, 1, 2, 1, 2, 1]) { await s.key(`${k}`); await sleep(650); } await over(s, 'two-player round'); check((await s.f.locator('#over h1').textContent()) === 'Player 1 wins', `${s.slug}: detects a vertical line`);
+  await sleep(400); await s.f.getByRole('button', { name: 'Two players' }).click(); await s.f.locator('canvas').focus(); for (const k of [1, 2, 1, 2, 1, 2, 1]) { await s.key(`${k}`); await sleep(120); for (let i = 0; i < 60 && (await s.peek()).fall; i++) await sleep(80); } await over(s, 'two-player round'); check((await s.f.locator('#over h1').textContent()) === 'Player 1 wins', `${s.slug}: detects a vertical line`);
 }
 async function hoop(s, mobile) {
   let shots = 0; for (let i = 0; i < 300 && shots < (mobile ? 2 : 4); i++) {
@@ -130,7 +130,7 @@ async function maths(s, mobile) {
   const was = p.left; await sleep(300); p = await s.peek(); await s.key(`${p.q.opts.findIndex((o) => o !== p.q.a) + 1}`); await sleep(50); check((await s.peek()).left < was - 2.9, `${s.slug}: wrong answer costs time`); await over(s, 'ends when the clock runs out', 8);
 }
 async function mandala(s, mobile) {
-  await s.drag([[300, 260], [340, 200], [300, 120], [260, 60]]); await s.f.getByRole('button', { name: 'Cyan ink' }).click(); await s.drag([[330, 290], [420, 260], [470, 300]]); check((await s.peek()).strokes.length === 2, `${s.slug}: draws`); await s.shot(mobile ? 'phone' : 'play');
+  await s.drag([[300, 260], [340, 200], [300, 120], [260, 60]]); await s.f.getByRole('button', { name: 'Blue ink' }).click(); await s.drag([[330, 290], [420, 260], [470, 300]]); check((await s.peek()).strokes.length === 2, `${s.slug}: draws`); await s.shot(mobile ? 'phone' : 'play');
   await s.f.getByRole('button', { name: 'Undo' }).click(); check((await s.peek()).strokes.length === 1, `${s.slug}: undo`);
   const [d] = await Promise.all([s.page.waitForEvent('download'), s.f.getByRole('button', { name: 'Save picture' }).click()]); check(d.suggestedFilename() === 'nexivo-mandala.png', `${s.slug}: saves a picture`);
   if (!mobile) { await s.f.locator('canvas').focus(); await s.page.keyboard.down('ArrowUp'); await s.page.keyboard.down('Space'); await sleep(200); await s.page.keyboard.up('Space'); await s.page.keyboard.up('ArrowUp'); check((await s.peek()).strokes.length === 2, `${s.slug}: keyboard pen`); }

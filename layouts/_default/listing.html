@@ -1,10 +1,11 @@
-{{ define "main" }}{{/* Spotlight and New Games: set `list: popular` or `list: new` in the page. */}}
-{{- $g := partialCached "games.html" . -}}{{ $pop := eq .Params.list "popular" }}{{ if $pop }}{{ $g = where $g "Params.popular" true }}{{ end -}}
+{{ define "main" }}{{/* Popular and New Games: set `list: popular` or `list: new` in the page. */}}
+{{- $g := partialCached "games.html" . -}}{{ $new := eq .Params.list "new" }}{{ if not $new }}{{ $g = where $g "Params.popular" true }}{{ end }}{{ $lead := index $g 0 -}}
 <div class="wrap page">
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
-  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
-  <div class="{{ cond $pop "grid grid-few" "grid grid-first" }}">{{ range $i, $p := first 48 $g }}{{ partial "card.html" (dict "page" $p "level" 2 "desc" true "date" (not $pop) "sizes" (cond (or $pop (eq $i 0)) "(max-width: 640px) 92vw, 620px" "(max-width: 640px) 46vw, 390px")) }}{{ end }}</div>
+  <div class="page-head"><div><h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p></div></div>
+  {{ if $new }}{{ with $lead }}{{ partial "feature.html" (dict "page" . "from" (printf "Added %s" (.Date.Format "2 January 2006")) "eager" true "more" true) }}{{ end }}{{ end }}
+  <div class="grid">{{ range first 47 (cond $new (after 1 $g) $g) }}{{ partial "card.html" (dict "page" . "level" 2 "date" $new "desc" (not $new)) }}{{ end }}</div>
   {{ partial "ad-slot.html" (dict "slot" "listing") }}
-  <div class="prose">{{ .Content }}</div>
+  <div class="panel prose">{{ .Content }}</div>
 </div>
 {{ end }}

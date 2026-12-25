@@ -1,6 +1,6 @@
-import { game, C, shuffle, clamp, rr, text } from './kit.js';
+import { game, C, shuffle, clamp, rr, text, face } from './kit.js';
 const W = 480, H = 600, LEVELS = [[3, 4], [4, 4], [4, 5], [5, 6]];
-const COL = [C.lime, C.cyan, C.coral, C.amber, C.violet, C.green, '#ff8ad4', '#7aa7ff', '#f4f6fb', '#ff9d5c', '#69f0e0', '#d6ff9c', '#ffd98a', '#c9b8ff', '#ff7c5c'];
+const COL = ['#ffb300', '#19a8ff', '#ff3b46', '#ff8a1f', '#7a4bff', '#1c1240', '#ff4fa0', '#23c552', '#a0522d', '#0fb5ab', '#2b50f0', '#e0a800', '#b13be0', '#0f8f3f', '#d81e5b'];
 let cards, cols, rows, level, moves, open, wait, streak, cur, size, ox, oy, note;
 
 /** Fifteen simple original symbols, each drawn in a -1..1 box. */
@@ -35,7 +35,7 @@ function flip(g, i) {
   if (moves <= 0) { wait = 99; g.later(.65, () => g.over('Out of moves', `You reached level ${level + 1}.`)); }
 }
 game({
-  slug: 'memory-match', title: 'Memory Match', w: W, h: H, help: 'Turn over two cards at a time and find every pair before your moves run out. Click, tap, or use the arrows and Enter.',
+  slug: 'memory-match', title: 'Memory Match', bg: '#12b9b0', ray: '#2cc8bf', w: W, h: H, help: 'Turn over two cards at a time and find every pair before your moves run out. Click, tap, or use the arrows and Enter.',
   peek: () => ({ cards, open, wait, cols, rows, size, ox, oy, level, moves }),
   start(g) { level = 0; deal(g); },
   down(g, x, y) { cur = null; const cx = Math.floor((x - ox) / size), cy = Math.floor((y - oy) / size); if (cx >= 0 && cy >= 0 && cx < cols && cy < rows) flip(g, cy * cols + cx); },
@@ -49,16 +49,16 @@ game({
     for (const k of cards) k.f = clamp(k.f + (k.up ? 1 : -1) * dt * 6, 0, 1);
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#0e121c');
     cards.forEach((k, i) => {
       const x = ox + (i % cols + .5) * size, y = oy + (Math.floor(i / cols) + .5) * size, s = size - 10, turn = Math.abs(1 - k.f * 2);
-      c.save(); c.translate(x, y); c.scale(Math.max(.03, turn), 1);
-      if (k.f > .5) { c.globalAlpha = k.done ? .5 : 1; rr(c, -s / 2, -s / 2, s, s, 14, '#212a3f'); c.scale(s * .3, s * .3); c.beginPath(); SYMBOL[k.id](c); c.closePath(); c.fillStyle = COL[k.id]; c.fill('evenodd'); } else {
-        rr(c, -s / 2, -s / 2, s, s, 14, '#2c3a63'); rr(c, -s / 2 + 6, -s / 2 + 6, s - 12, s - 12, 9, '#24305380'); c.strokeStyle = '#6f86c9'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-s * .12, s * .15); c.lineTo(-s * .12, -s * .15); c.lineTo(s * .12, s * .15); c.lineTo(s * .12, -s * .15); c.stroke();
+      c.save(); c.translate(x, y); c.scale(Math.max(.03, turn), 1); rr(c, -s / 2, -s / 2 + 4, s, s, 18, '#0b857e'); rr(c, -s / 2, -s / 2, s, s, 18, '#fff');
+      if (k.f > .5) { c.save(); c.scale(s * .33, s * .33); c.beginPath(); SYMBOL[k.id](c); c.closePath(); c.fillStyle = COL[k.id]; c.fill('evenodd'); c.restore(); if (k.done) face(c, 0, -s * .02, s * .24, { mood: 'open' }); } else { // a found pair wakes up and smiles
+        rr(c, -s / 2 + 6, -s / 2 + 6, s - 12, s - 12, 13, (i + Math.floor(i / cols)) % 2 ? C.pink : C.violet); c.fillStyle = '#ffffff66'; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (a || b) { c.beginPath(); c.arc(a * s * .28, b * s * .28, s * .05, 0, 7); c.fill(); }
+        c.save(); c.scale(s * .2, s * .2); c.fillStyle = C.amber; c.beginPath(); SYMBOL[0](c); c.fill(); c.restore();
       }
       c.restore();
-      if (cur && cur[1] * cols + cur[0] === i) { c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.roundRect(x - s / 2 - 2, y - s / 2 - 2, s + 4, s + 4, 15); c.stroke(); }
+      if (cur && cur[1] * cols + cur[0] === i) { c.strokeStyle = C.ink; c.lineWidth = 5; c.beginPath(); c.roundRect(x - s / 2 - 1, y - s / 2 - 1, s + 2, s + 2, 19); c.stroke(); }
     });
-    if (note > 0 && level > 0) { c.globalAlpha = Math.min(1, note); rr(c, W / 2 - 100, H / 2 - 34, 200, 68, 18, '#0a0c12'); text(c, `Level ${level + 1}`, W / 2, H / 2, 32); c.globalAlpha = 1; }
+    if (note > 0 && level > 0) { c.globalAlpha = Math.min(1, note); text(c, `Level ${level + 1}`, W / 2, H / 2, 60, '#fff', C.ink); c.globalAlpha = 1; }
   },
 });

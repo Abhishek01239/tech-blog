@@ -16,7 +16,7 @@ keywords:
   - "waves"
   - "spaceship"
 thumbnail: /images/games/space-defender.webp
-thumbnailAlt: "A silver starfighter with cyan fins firing at spiky one-eyed invaders on a crimson sky"
+thumbnailAlt: "A determined toy rocket flying at two one-eyed aliens"
 source: original
 engine: space-defender
 embedUrl: ""
@@ -42,9 +42,9 @@ Invaders come down in waves and your ship is the only thing in the way. Shoot th
 
 ## Know your enemy
 
-- **Red drones** fly straight down and are worth 10 points.
-- **Amber weavers** arrive from wave two. They swing from side to side, shoot back, and are worth 20.
-- **Violet tanks** arrive from wave three. They take five hits and are worth 60, and about half of them drop something useful.
+- **Green aliens** fly straight down and are worth 10 points.
+- **Orange weavers** arrive from wave two. They swing from side to side, shoot back, and are worth 20.
+- **Big pink aliens** arrive from wave three. They take five hits and are worth 60, and about half of them drop something useful.
 
 Each wave is larger and faster than the last. Finishing one pays 50 points times the wave number.
 

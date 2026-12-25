@@ -1,4 +1,4 @@
-import { game, C, irnd, pick, shuffle, dot, rr, text, sparks } from './kit.js';
+import { game, C, irnd, pick, shuffle, dot, oval, rr, text, face, sparks } from './kit.js';
 const W = 480, H = 600, S = 52;
 const D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 let map, mw, mh, hero, gems, total, exit, wisps, left, level, dir, touch, fx, cam, banner;
@@ -18,7 +18,7 @@ function build(g) {
 const pos = (o) => [o.fx + (o.x - o.fx) * o.k, o.fy + (o.y - o.fy) * o.k];
 function go(o, d) { if (!d || wall(o.x + d[0], o.y + d[1])) return false; o.fx = o.x; o.fy = o.y; o.x += d[0]; o.y += d[1]; o.k = 0; return true; }
 game({
-  slug: 'lantern-maze', title: 'Lantern Maze', w: W, h: H, help: 'Explore the dark, collect every crystal, then find the open gate. Arrow keys or WASD to walk, or swipe to run until you hit a wall.',
+  slug: 'lantern-maze', title: 'Lantern Maze', bg: '#1c0a5e', w: W, h: H, help: 'Explore the dark, collect every crystal, then find the open gate. Arrow keys or WASD to walk, or swipe to run until you hit a wall.',
   peek: () => ({ map, hero, gems, exit, level }),
   start(g) { level = 1; fx = sparks(); touch = null; build(g); },
   key(g, k, down) { if (D[k] && down) dir = null; },
@@ -42,15 +42,15 @@ game({
     }
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#06080e'); const [hx, hy] = pos(hero), tx = hx * S, ty = hy * S; cam = cam ? [cam[0] + (tx - cam[0]) * .16, cam[1] + (ty - cam[1]) * .16] : [tx, ty];
+    rr(c, 0, 0, W, H, 0, '#1c0a5e'); const [hx, hy] = pos(hero), tx = hx * S, ty = hy * S; cam = cam ? [cam[0] + (tx - cam[0]) * .16, cam[1] + (ty - cam[1]) * .16] : [tx, ty];
     c.save(); c.translate(W / 2 - cam[0], H / 2 - cam[1]); const x0 = Math.floor((cam[0] - W / 2) / S) - 1, y0 = Math.floor((cam[1] - H / 2) / S) - 1;
-    for (let y = y0; y < y0 + 15; y++) for (let x = x0; x < x0 + 13; x++) { if (y < 0 || x < 0 || y >= mh || x >= mw) continue; const px = x * S - S / 2, py = y * S - S / 2; if (map[y][x]) { rr(c, px, py, S + .5, S + .5, 0, '#1c3f3b'); rr(c, px + 4, py + 4, S - 8, S - 14, 7, '#2f665c'); } else rr(c, px, py, S + .5, S + .5, 0, (x + y) % 2 ? '#12181d' : '#151c22'); }
-    const ex = exit[0] * S, ey = exit[1] * S, ok = !gems.length; rr(c, ex - 19, ey - 22, 38, 44, 10, ok ? C.lime : '#4a4f63'); rr(c, ex - 12, ey - 14, 24, 36, 7, ok ? '#f4ffd6' : '#23283a'); if (!ok) dot(c, ex, ey + 2, 4, '#8b94aa');
-    for (const [x, y] of gems) { const px = x * S, py = y * S + Math.sin(g.t * 3 + x) * 3; dot(c, px, py, 19, '#3fe0ff26'); c.fillStyle = C.cyan; c.beginPath(); c.moveTo(px, py - 14); c.lineTo(px + 10, py - 3); c.lineTo(px, py + 14); c.lineTo(px - 10, py - 3); c.fill(); c.fillStyle = '#d5f8ff'; c.beginPath(); c.moveTo(px, py - 14); c.lineTo(px + 3, py - 3); c.lineTo(px, py + 14); c.lineTo(px - 10, py - 3); c.fill(); }
-    for (const w of wisps) { const [x, y] = pos(w); dot(c, x * S, y * S, 20, '#ff5d7326'); c.fillStyle = C.coral; c.beginPath(); c.moveTo(x * S + 3, y * S - 19); c.bezierCurveTo(x * S + 16, y * S - 4, x * S + 12, y * S + 13, x * S, y * S + 13); c.bezierCurveTo(x * S - 13, y * S + 13, x * S - 14, y * S - 4, x * S + 3, y * S - 19); c.fill(); dot(c, x * S, y * S + 5, 5, C.amber); }
-    if (hero.safe <= 0 || Math.floor(g.t * 10) % 2) { c.strokeStyle = '#c9d2e6'; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty - 11, 8, 3.14, 0); c.stroke(); rr(c, tx - 13, ty - 12, 26, 5, 2, '#c9d2e6'); rr(c, tx - 11, ty - 7, 22, 20, 5, C.amber); rr(c, tx - 13, ty + 12, 26, 5, 2, '#c9d2e6'); dot(c, tx - 4, ty + 2, 2.2, '#20160a'); dot(c, tx + 4, ty + 2, 2.2, '#20160a'); } fx.draw(c); c.restore();
-    const sx = W / 2 + tx - cam[0], sy = H / 2 + ty - cam[1], r = left < 12 ? 150 + left * 6 : 225, f = c.createRadialGradient(sx, sy, r * .35, sx, sy, r); f.addColorStop(0, '#06080e00'); f.addColorStop(1, '#06080ef4'); c.fillStyle = f; c.fillRect(0, 0, W, H);
-    if (!gems.length) { const a = Math.atan2(ey - ty, ex - tx), d = Math.hypot(ex - tx, ey - ty); if (d > 170) { c.save(); c.translate(sx + Math.cos(a) * 80, sy + Math.sin(a) * 80); c.rotate(a); c.fillStyle = C.lime; c.beginPath(); c.moveTo(13, 0); c.lineTo(-8, -10); c.lineTo(-8, 10); c.fill(); c.restore(); } }
-    if (banner > 0) { c.globalAlpha = Math.min(1, banner); text(c, `Level ${level}`, W / 2, 130, 42); c.globalAlpha = 1; }
+    for (let y = y0; y < y0 + 15; y++) for (let x = x0; x < x0 + 13; x++) { if (y < 0 || x < 0 || y >= mh || x >= mw) continue; const px = x * S - S / 2, py = y * S - S / 2; rr(c, px, py, S + .5, S + .5, 0, (x + y) % 2 ? '#4a25b4' : '#5129c0'); if (map[y][x]) { rr(c, px + 1, py + 1, S - 2, S - 2, 12, '#6a3fe0'); rr(c, px + 1, py + 1, S - 2, S - 10, 12, '#9468ff'); rr(c, px + 10, py + 7, S - 20, 6, 3, '#b398ff'); } }
+    const ex = exit[0] * S, ey = exit[1] * S, ok = !gems.length; rr(c, ex - 21, ey - 24, 42, 48, 14, ok ? '#fff' : '#a68bff'); rr(c, ex - 15, ey - 17, 30, 41, 10, ok ? C.green : '#3a1a94'); ok ? face(c, ex, ey - 2, 14, { mood: 'open' }) : rr(c, ex - 5, ey - 2, 10, 12, 3, C.amber);
+    for (const [x, y] of gems) { const px = x * S, py = y * S + Math.sin(g.t * 3 + x) * 3; c.lineJoin = 'round'; c.lineWidth = 6; c.strokeStyle = '#fff'; c.fillStyle = '#35e6ff'; c.beginPath(); c.moveTo(px, py - 14); c.lineTo(px + 11, py); c.lineTo(px, py + 14); c.lineTo(px - 11, py); c.closePath(); c.stroke(); c.fill(); c.fillStyle = '#b9f7ff'; c.beginPath(); c.moveTo(px, py - 14); c.lineTo(px + 3, py); c.lineTo(px, py + 14); c.lineTo(px - 11, py); c.fill(); }
+    for (const w of wisps) { const [x, y] = pos(w), flame = (k) => { c.beginPath(); c.moveTo(x * S + 3, y * S - 22 * k); c.bezierCurveTo(x * S + 19 * k, y * S - 4, x * S + 15 * k, y * S + 16 * k, x * S, y * S + 16 * k); c.bezierCurveTo(x * S - 16 * k, y * S + 16 * k, x * S - 17 * k, y * S - 4, x * S + 3, y * S - 22 * k); c.fill(); }; c.fillStyle = C.coral; flame(1 + Math.sin(g.t * 9 + x) * .05); c.fillStyle = C.orange; flame(.72); face(c, x * S, y * S + 1, 14, { lx: w.d[0], ly: w.d[1], mood: 'grit', brow: true }); }
+    if (hero.safe <= 0 || Math.floor(g.t * 10) % 2) { dot(c, tx, ty, 30, '#ffe27a40'); const step = Math.sin(hero.k * 3.14) * 3; c.strokeStyle = C.orange; c.lineWidth = 4; c.beginPath(); c.arc(tx, ty - 21, 6, 0, 7); c.stroke(); oval(c, tx - 7, ty + 20 - step, 6, 4, C.coral); oval(c, tx + 7, ty + 17 + step, 6, 4, C.coral); dot(c, tx, ty, 16, '#ffe27a'); c.fillStyle = C.orange; c.beginPath(); c.moveTo(tx - 16, ty - 9); c.lineTo(tx - 7, ty - 18); c.lineTo(tx + 7, ty - 18); c.lineTo(tx + 16, ty - 9); c.fill(); rr(c, tx - 15, ty + 11, 30, 7, 3, C.orange); const d = dir || [hero.x - hero.fx, hero.y - hero.fy]; face(c, tx, ty - 1, 15, { lx: d[0], ly: d[1], mood: left < 12 ? 'grit' : 'smile' }); } fx.draw(c); c.restore();
+    const sx = W / 2 + tx - cam[0], sy = H / 2 + ty - cam[1], r = left < 12 ? 150 + left * 6 : 225, f = c.createRadialGradient(sx, sy, r * .45, sx, sy, r); f.addColorStop(0, '#1c0a5e00'); f.addColorStop(1, '#1c0a5ef2'); c.fillStyle = f; c.fillRect(0, 0, W, H);
+    if (!gems.length) { const a = Math.atan2(ey - ty, ex - tx), d = Math.hypot(ex - tx, ey - ty); if (d > 170) { c.save(); c.translate(sx + Math.cos(a) * 80, sy + Math.sin(a) * 80); c.rotate(a); c.fillStyle = C.amber; c.beginPath(); c.moveTo(16, 0); c.lineTo(-9, -12); c.lineTo(-9, 12); c.fill(); c.restore(); } }
+    if (banner > 0) { c.globalAlpha = Math.min(1, banner); text(c, `Level ${level}`, W / 2, 130, 54, '#fff', C.ink); c.globalAlpha = 1; }
   },
 });

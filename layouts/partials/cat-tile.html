@@ -1,2 +1,3 @@
+{{- /* A category button: its colour, its main game's picture, its name and how many games it has. */ -}}
 {{- $n := len .Pages -}}
-<a class="cat-tile" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{{ .Params.icon | safeHTML }}</svg><span><strong>{{ strings.TrimSuffix " Games" .Title }}</strong><small>{{ $n }} {{ cond (eq $n 1) "game" "games" }}</small></span></a>
+<a class="cat" href="{{ .RelPermalink }}" style="--c:{{ .Params.color }}">{{ partial "thumb.html" (dict "page" (partial "cat-lead.html" .) "sizes" "200px") }}<span>{{ strings.TrimSuffix " Games" .Title }}<small>{{ $n }} {{ cond (eq $n 1) "game" "games" }}</small></span></a>

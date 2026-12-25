@@ -1,0 +1,15 @@
+# What the homepage shows. Games are named by file name, without .md.
+# A game that is not published is skipped, and any published game missing from
+# these lists is added after them as a small tile.
+#
+# One xl, four m and six s tiles fill a computer screen without gaps.
+tiles:
+  xl: [shadow-shift]
+  m: [neon-racer, block-puzzle, hoop-shot, space-defender]
+  s: [neon-snake, lantern-maze, memory-match, four-line-duel, math-sprint, mandala-studio]
+moods:
+  title: What are you in the mood for?
+  categories: [puzzle-games, racing-games, action-games, sports-games, multiplayer-games, educational-games]
+about:
+  title: Tap a game. That’s it.
+  text: Every game here is made by Nexivo and free to play on your phone, tablet or computer. No downloads and no sign-up. Your favourites and best scores stay on your own device.

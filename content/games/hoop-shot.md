@@ -16,7 +16,7 @@ keywords:
   - "physics"
   - "throw"
 thumbnail: /images/games/hoop-shot.webp
-thumbnailAlt: "A basketball arcing into a neon-edged hoop above a glowing green court"
+thumbnailAlt: "A basketball with a face leaping towards the hoop"
 source: original
 engine: hoop-shot
 embedUrl: ""

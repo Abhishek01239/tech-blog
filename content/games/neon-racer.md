@@ -3,8 +3,8 @@ title: "Neon Racer"
 id: "nx-005"
 date: 2026-12-25T00:05:00Z
 lastmod: 2026-12-25
-description: "Weave through night traffic in Neon Racer, a free online arcade racing game. Collect energy cells, risk close passes and see how far you can drive."
-summary: "Thread through night traffic at rising speed."
+description: "Weave through busy traffic in Neon Racer, a free online arcade racing game. Collect energy cells, risk close passes and see how far you can drive."
+summary: "Dodge the traffic as you go faster and faster."
 categories:
   - racing-games
   - action-games
@@ -16,7 +16,7 @@ keywords:
   - "speed"
   - "road"
 thumbnail: /images/games/neon-racer.webp
-thumbnailAlt: "An orange sports car with glowing cyan wheels on a neon track in front of a setting sun"
+thumbnailAlt: "A blue toy car with big eyes and gritted teeth on an open road"
 source: original
 engine: neon-racer
 embedUrl: ""
@@ -37,12 +37,12 @@ draft: false
 
 ## How to play Neon Racer
 
-You are driving a four-lane highway at night and the accelerator is stuck down. Steer left and right to avoid the traffic you are catching up with. Your car carries three shields. A crash takes one away and knocks your speed back; the third crash ends the run.
+You are driving a four-lane road and the accelerator is stuck down. Steer left and right to avoid the traffic you are catching up with. Your car carries three shields. A crash takes one away and knocks your speed back; the third crash ends the run.
 
 ## Three ways to score
 
 - **Distance** adds points for as long as you keep moving, and faster driving adds them faster.
-- **Energy cells**, the glowing green bolts, are worth 25 points each.
+- **Energy cells**, the green badges with a bolt, are worth 25 points each.
 - **Close passes** reward nerve. Slip past a car in the lane right beside it for 5 points, then 10, then 15 as long as each car you pass is a close one. A wide pass or a crash resets the chain.
 
 ## How the road changes

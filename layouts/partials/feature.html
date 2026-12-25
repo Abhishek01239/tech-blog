@@ -1,0 +1,7 @@
+{{- /* Coloured panel for one game with its wide picture. Args: page, title, level, from (small line above), text, link (button text), color, eager, more (link to the game's page). */ -}}
+{{- $p := .page -}}
+<section class="feature" style="--c:{{ .color | default "#5a31e0" }}">
+  <a class="feature-art" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "kind" "wide" "eager" .eager "sizes" "(max-width: 940px) 100vw, 860px") }}</a>
+  <div class="feature-copy">{{ with .from }}<p class="from">{{ . }}</p>{{ end }}<h{{ .level | default 2 }}>{{ .title | default $p.Title }}</h{{ .level | default 2 }}><p>{{ .text | default $p.Params.pitch | default $p.Params.summary }}</p>
+    <div class="row"><a class="btn" href="{{ $p.RelPermalink }}#play">{{ partial "icon.html" "play" }}{{ .link | default "Play now" }}</a>{{ if .more }}<a class="btn btn-line" href="{{ $p.RelPermalink }}">About the game</a>{{ end }}</div></div>
+</section>

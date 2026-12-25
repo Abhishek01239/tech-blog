@@ -1,4 +1,4 @@
-import { game, C, dot, rr, text } from './kit.js';
+import { game, C, dot, text, face } from './kit.js';
 const COLS = 7, ROWS = 6, S = 64, X = 16, Y = 80, W = 480, H = 480;
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
 let b, turn, mode, hover, fall, think, line, wins, done;
@@ -40,7 +40,7 @@ function settle(g) {
 }
 wins = 0;
 game({
-  slug: 'four-line-duel', title: 'Four Line Duel', w: W, h: H, help: 'Take turns dropping discs. First to line up four wins. Choose a rival, or pass the screen to a friend.',
+  slug: 'four-line-duel', title: 'Four Line Duel', bg: '#5cc0ff', ray: '#78ccff', w: W, h: H, help: 'Take turns dropping discs. First to line up four wins. Choose a rival, or pass the screen to a friend.',
   peek: () => ({ b, turn, fall, done, line }),
   options: [{ id: 'easy', label: 'Easy computer' }, { id: 'hard', label: 'Hard computer' }, { id: 'two', label: 'Two players' }],
   start(g, option) { if (mode !== option) wins = 0; mode = option; b = Array.from({ length: ROWS }, () => Array(COLS).fill(0)); turn = 1; hover = 3; fall = null; line = null; done = false; think = 0; label(g); },
@@ -49,11 +49,12 @@ game({
   key(g, k, down) { if (!down) return; if (k === 'left') hover = Math.max(0, hover - 1); if (k === 'right') hover = Math.min(COLS - 1, hover + 1); if (/^[1-7]$/.test(k)) hover = k - 1; if ((k === 'space' || k === 'enter' || k === 'down' || /^[1-7]$/.test(k)) && human()) drop(g, hover); },
   step(g, dt) { if (fall) { fall.v += 2600 * dt; fall.py += fall.v * dt; if (fall.py >= Y + (fall.y + .5) * S) settle(g); } else if (!done && !human() && (think -= dt) <= 0) drop(g, choose()); },
   draw(g, c) {
-    const col = [null, C.lime, C.coral]; if (!done && !fall && human()) { dot(c, X + (hover + .5) * S, Y - 34, 24, col[turn]); }
-    if (fall) dot(c, X + (fall.x + .5) * S, fall.py, 26, col[fall.p]);
-    c.fillStyle = '#26345c'; c.beginPath(); c.roundRect(X - 10, Y - 6, COLS * S + 20, ROWS * S + 14, 18); for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; c.moveTo(cx + 26, cy); c.arc(cx, cy, 26, 0, 7); } c.fill('evenodd');
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (b[y][x]) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; dot(c, cx, cy, 26, col[b[y][x]]); if (b[y][x] === 2) dot(c, cx, cy, 11, '#0a0c1255'); else { c.strokeStyle = '#0a0c1255'; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 15, 0, 7); c.stroke(); } }
-    if (line) { c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); for (const i of [0, 3]) c.lineTo(X + (line[i][0] + .5) * S, Y + (line[i][1] + .5) * S); c.stroke(); }
-    if (!human() && !fall && !done) text(c, 'Computer is thinking…', W / 2, 36, 20, C.dim);
+    const col = [null, C.coral, C.amber], rim = [null, '#d4202b', '#e59a00'], disc = (x, y, p, o) => { dot(c, x, y, 27, rim[p]); dot(c, x, y, 22.5, col[p]); face(c, x, y - 3, 22, p === 1 ? { mood: 'open', ...o } : { mood: 'smile', brow: true, ...o }); };
+    if (!done && !fall && human()) disc(X + (hover + .5) * S, Y - 40, turn, { ly: 1 });
+    if (fall) disc(X + (fall.x + .5) * S, fall.py, fall.p, { ly: 1, mood: 'open' });
+    c.fillStyle = '#1c45e0'; c.beginPath(); c.roundRect(X - 12, Y - 8, COLS * S + 24, ROWS * S + 16, 24); for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; c.moveTo(cx + 26, cy); c.arc(cx, cy, 26, 0, 7); } c.fill('evenodd');
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (b[y][x]) { const won = line?.some(([a, d]) => a === x && d === y); disc(X + (x + .5) * S, Y + (y + .5) * S, b[y][x], line ? { mood: won ? 'open' : 'grit', brow: !won } : {}); }
+    if (line) { c.lineCap = 'round'; for (const [w, k] of [[14, C.ink], [7, '#fff']]) { c.strokeStyle = k; c.lineWidth = w; c.globalAlpha = .85; c.beginPath(); for (const i of [0, 3]) c.lineTo(X + (line[i][0] + .5) * S, Y + (line[i][1] + .5) * S); c.stroke(); } c.globalAlpha = 1; }
+    if (!human() && !fall && !done) text(c, 'Computer is thinking…', W / 2, 36, 26, C.ink);
   },
 });

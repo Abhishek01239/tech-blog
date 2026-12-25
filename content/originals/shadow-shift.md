@@ -22,7 +22,7 @@ categories:
   - action-games
 keywords: ["shadow", "platformer", "light", "puzzle", "boss", "original", "wick"]
 thumbnail: /images/games/shadow-shift.webp
-thumbnailAlt: "A hooded paper puppet with a red scarf stands before a lantern while its shadow, a dark figure with glowing teal eyes, walks away along the wall"
+thumbnailAlt: "A puppet in a purple hood and red scarf next to a tall shadow with glowing eyes"
 source: original
 engine: shadow-shift
 embedUrl: ""

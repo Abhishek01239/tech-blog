@@ -3,7 +3,7 @@ title: "Mandala Studio"
 id: "nx-010"
 date: 2026-12-25T00:10:00Z
 lastmod: 2026-12-25
-description: "Draw glowing symmetrical patterns in Mandala Studio, a free online art game. Choose colours, brushes and petals, then save your finished picture."
+description: "Draw colourful symmetrical patterns in Mandala Studio, a free online art game. Choose colours, brushes and petals, then save your finished picture."
 summary: "Draw one line and watch a whole pattern bloom."
 categories:
   - girls-games
@@ -18,7 +18,7 @@ keywords:
   - "pattern"
   - "design"
 thumbnail: /images/games/mandala-studio.webp
-thumbnailAlt: "A layered mandala flower in violet, pink, gold and cyan floating above paint pots and a brush"
+thumbnailAlt: "A cheerful pencil drawing a rainbow flower"
 source: original
 engine: mandala-studio
 embedUrl: ""
@@ -54,7 +54,7 @@ The buttons under the canvas do the rest:
 - **Start in the middle.** Draw a small shape near the centre with a bold brush, then work outward with finer lines.
 - **Cross the guide lines.** A stroke that crosses from one section to the next turns into a petal or a star.
 - **Limit your colours.** Two or three inks that sit well together look stronger than all eight.
-- **Leave gaps.** Dark space between the rings makes the bright lines glow.
+- **Leave gaps.** White space between the rings makes the colours stand out.
 - **Dots count.** A single tap makes a ring of dots, which is a neat way to finish an edge.
 
 ## A little maths in the art

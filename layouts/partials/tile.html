@@ -1,0 +1,3 @@
+{{- /* A picture you press to play, with the name on it. Args: page, size (xl, m or s), eager, level (heading level). */ -}}
+{{- $s := .size | default "s" -}}{{- $z := index (dict "xl" "(max-width: 640px) 94vw, 580px" "m" "(max-width: 640px) 46vw, 380px" "s" "(max-width: 640px) 46vw, 190px") $s -}}
+<a class="tile tile-{{ $s }}" href="{{ .page.RelPermalink }}">{{ partial "thumb.html" (dict "page" .page "sizes" $z "eager" .eager) }}{{ if and (eq $s "xl") (eq .page.Section "originals") }}<span class="flag">Nexivo Original</span>{{ end }}<strong role="heading" aria-level="{{ .level | default 2 }}">{{ .page.Title }}</strong></a>

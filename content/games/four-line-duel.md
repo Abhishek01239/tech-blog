@@ -17,7 +17,7 @@ keywords:
   - "board game"
   - "friends"
 thumbnail: /images/games/four-line-duel.webp
-thumbnailAlt: "A blue standing board filled with lime and coral discs, four lime discs glowing in a diagonal line"
+thumbnailAlt: "A cross red disc and a smirking yellow disc squaring up in front of a blue board"
 source: original
 engine: four-line-duel
 embedUrl: ""
@@ -46,7 +46,7 @@ Players take turns dropping a disc into one of seven columns, and each disc fall
 
 - **Easy computer** sees obvious wins and blocks some of the time. It is a good place to learn.
 - **Hard computer** looks four moves ahead and rarely misses a threat.
-- **Two players** share one screen. Lime goes first, then coral. Pass the phone across the table or sit side by side at a keyboard.
+- **Two players** share one screen. Ivory goes first, then red. Pass the phone across the table or sit side by side at a keyboard.
 
 Against the computer, your score is your running total for the session: each win in a row adds more than the one before.
 
