@@ -16,7 +16,7 @@ keywords:
   - "brain"
   - "kids"
 thumbnail: /images/games/memory-match.webp
-thumbnailAlt: "Red patterned cards laid out on green felt, two moons face up and a third card turning over"
+thumbnailAlt: "Two white cards showing gold stars, with heart, lightning and face-down cards floating around them"
 source: original
 engine: memory-match
 embedUrl: ""

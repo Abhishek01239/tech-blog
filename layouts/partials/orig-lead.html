@@ -1,0 +1,11 @@
+{{- /* Large banner for one Original. Args: page, level (heading level), eager. */ -}}
+{{- $p := .page -}}
+<div class="orig-lead" style="{{ partial "tint.html" (partial "cat.html" $p) }}">
+  <a class="orig-art" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $p "sizes" "(max-width: 940px) 100vw, 1500px" "eager" .eager) }}</a>
+  <div class="wrap orig-in"><div class="orig-copy">
+    <p class="chips">{{ range $p.Params.categories }}{{ with site.GetPage (printf "/categories/%s" .) }}<a class="chip" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}{{ end }}</p>
+    <strong class="orig-title" role="heading" aria-level="{{ .level | default 2 }}">{{ $p.Title }}</strong>
+    <p>{{ $p.Params.pitch | default $p.Params.summary }}</p>
+    <div class="row"><a class="btn btn-lg" href="{{ $p.RelPermalink }}#play">{{ partial "icon.html" "play" }}Play {{ $p.Title }}</a><a class="btn btn-lg btn-glass" href="{{ $p.RelPermalink }}">How it works</a></div>
+  </div></div>
+</div>

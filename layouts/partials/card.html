@@ -1,9 +1,11 @@
-{{- /* Game card: artwork, name, type. Args: page, kind (wide or tall), sizes, desc (show the summary), date, level (heading level). */ -}}
-{{- $p := .page -}}{{- $kind := .kind | default "wide" -}}
-<article class="card" data-slug="{{ $p.File.ContentBaseName }}">
+{{- /* Game card. Args: page, kind (wide or tall), sizes, class, desc (show the summary), level (heading level). */ -}}
+{{- $p := .page -}}{{- $c := partialCached "cat.html" $p $p.RelPermalink -}}{{- $new := gt $p.Date (now.AddDate 0 0 -30) -}}
+<article class="card {{ .class }}" data-slug="{{ $p.File.ContentBaseName }}" style="{{ partial "tint.html" $c }}">
   <a class="card-link" href="{{ $p.RelPermalink }}">
-    <span class="art{{ if eq $kind "tall" }} art-tall{{ end }}">{{ partial "thumb.html" (dict "page" $p "kind" $kind "sizes" .sizes) }}</span>
-    <span class="card-info"><strong role="heading" aria-level="{{ .level | default 3 }}">{{ $p.Title }}</strong><small>{{ if .date }}Added {{ $p.Date.Format "2 January 2006" }}{{ else }}{{ strings.TrimSuffix " Games" (partialCached "cat.html" $p $p.RelPermalink).Title }}{{ end }}</small>{{ if .desc }}<span class="card-desc">{{ $p.Params.summary }}</span>{{ end }}</span>
+    <span class="card-art">{{ partial "thumb.html" (dict "page" $p "kind" (.kind | default "wide") "sizes" .sizes) }}</span>
+    <span class="card-play">{{ partial "icon.html" "play" }}</span>
+    <span class="card-info"><small>{{ $c.Title }}</small><strong role="heading" aria-level="{{ .level | default 3 }}">{{ $p.Title }}</strong>{{ if .desc }}<span class="card-desc">{{ $p.Params.summary }}</span>{{ end }}</span>
   </a>
+  {{ if .date }}<span class="badge">Added {{ $p.Date.Format "2 Jan" }}</span>{{ else if $p.Params.featured }}<span class="badge badge-pick">{{ partial "icon.html" "star" }}Pick</span>{{ else if $new }}<span class="badge">New</span>{{ end }}
   {{ partial "fav.html" $p }}
 </article>

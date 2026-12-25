@@ -18,7 +18,7 @@ keywords:
   - "pattern"
   - "design"
 thumbnail: /images/games/mandala-studio.webp
-thumbnailAlt: "A layered flower pattern of cut paper in red, amber, green and cream"
+thumbnailAlt: "A layered mandala flower in violet, pink, gold and cyan floating above paint pots and a brush"
 source: original
 engine: mandala-studio
 embedUrl: ""

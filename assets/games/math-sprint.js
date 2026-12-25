@@ -25,8 +25,8 @@ game({
   key(g, k, down) { if (down && /^[1-4]$/.test(k)) answer(g, k - 1); },
   step(g, dt) { left -= dt; if (lock > 0 && (lock -= dt) <= 0) ask(); if (left <= 0) { left = 0; g.over('Time!', `${right} right out of ${asked}. ${right > 20 ? 'Superb speed.' : 'Every round makes the next one quicker.'}`); } },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#141516'); rr(c, 24, 24, W - 48, 14, 7, '#2b2d30'); rr(c, 24, 24, Math.max(14, (W - 48) * left / 60), 14, 7, left < 10 ? C.coral : C.lime); text(c, `${Math.ceil(left)}s`, W / 2, 68, 24, C.dim);
+    rr(c, 0, 0, W, H, 0, '#0f1424'); rr(c, 24, 24, W - 48, 14, 7, '#222b44'); rr(c, 24, 24, Math.max(14, (W - 48) * left / 60), 14, 7, left < 10 ? C.coral : C.lime); text(c, `${Math.ceil(left)}s`, W / 2, 68, 24, C.dim);
     text(c, q.s, W / 2, 190, q.s.length > 11 ? 50 : 68);
-    q.opts.forEach((o, i) => { const x = BX[i % 2], y = BY[Math.floor(i / 2)], good = lock > 0 && o === q.a, bad = lock > 0 && i === picked && !good; rr(c, x, y, 210, 114, 18, good ? C.lime : bad ? C.coral : '#26282b'); text(c, String(o), x + 105, y + 60, 42, good || bad ? '#10140a' : C.white); text(c, String(i + 1), x + 20, y + 22, 15, good || bad ? '#10140a' : C.dim); });
+    q.opts.forEach((o, i) => { const x = BX[i % 2], y = BY[Math.floor(i / 2)], good = lock > 0 && o === q.a, bad = lock > 0 && i === picked && !good; rr(c, x, y, 210, 114, 18, good ? C.lime : bad ? C.coral : '#26314f'); text(c, String(o), x + 105, y + 60, 42, good || bad ? '#10140a' : C.white); text(c, String(i + 1), x + 20, y + 22, 15, good || bad ? '#10140a' : C.dim); });
   },
 });

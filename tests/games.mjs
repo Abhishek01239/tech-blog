@@ -113,7 +113,7 @@ async function maze(s, mobile) {
 async function duel(s, mobile) {
   for (let i = 0; i < 400; i++) { const p = await s.peek(); if (p.done || p.state !== 'playing') break; if (p.turn !== 1 || p.fall) { await sleep(80); continue; } const col = [3, 2, 4, 1, 5, 0, 6].find((x) => !p.b[0][x]); await s.tap(16 + (col + .5) * 64, 250); await sleep(60); if (p.b.flat().filter(Boolean).length === 6) await s.shot(mobile ? 'phone' : 'play'); }
   const p = await s.peek(); check(p.b.flat().filter((v) => v === 2).length >= 2, `${s.slug}: computer answers`); await over(s, 'round ends with a result', 4); if (mobile) return; await s.shot('over');
-  await sleep(400); await s.f.getByRole('button', { name: 'Two players' }).click(); await s.f.locator('canvas').focus(); for (const k of [1, 2, 1, 2, 1, 2, 1]) { await s.key(`${k}`); await sleep(120); for (let i = 0; i < 60 && (await s.peek()).fall; i++) await sleep(80); } await over(s, 'two-player round'); check((await s.f.locator('#over h1').textContent()) === 'Player 1 wins', `${s.slug}: detects a vertical line`);
+  await sleep(400); await s.f.getByRole('button', { name: 'Two players' }).click(); await s.f.locator('canvas').focus(); for (const k of [1, 2, 1, 2, 1, 2, 1]) { await s.key(`${k}`); await sleep(650); } await over(s, 'two-player round'); check((await s.f.locator('#over h1').textContent()) === 'Player 1 wins', `${s.slug}: detects a vertical line`);
 }
 async function hoop(s, mobile) {
   let shots = 0; for (let i = 0; i < 300 && shots < (mobile ? 2 : 4); i++) {

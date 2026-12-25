@@ -49,9 +49,9 @@ game({
   key(g, k, down) { if (!down) return; if (k === 'left') hover = Math.max(0, hover - 1); if (k === 'right') hover = Math.min(COLS - 1, hover + 1); if (/^[1-7]$/.test(k)) hover = k - 1; if ((k === 'space' || k === 'enter' || k === 'down' || /^[1-7]$/.test(k)) && human()) drop(g, hover); },
   step(g, dt) { if (fall) { fall.v += 2600 * dt; fall.py += fall.v * dt; if (fall.py >= Y + (fall.y + .5) * S) settle(g); } else if (!done && !human() && (think -= dt) <= 0) drop(g, choose()); },
   draw(g, c) {
-    const col = [null, '#f1e8d4', C.coral]; if (!done && !fall && human()) { dot(c, X + (hover + .5) * S, Y - 34, 24, col[turn]); }
+    const col = [null, C.lime, C.coral]; if (!done && !fall && human()) { dot(c, X + (hover + .5) * S, Y - 34, 24, col[turn]); }
     if (fall) dot(c, X + (fall.x + .5) * S, fall.py, 26, col[fall.p]);
-    c.fillStyle = '#2b2e32'; c.beginPath(); c.roundRect(X - 10, Y - 6, COLS * S + 20, ROWS * S + 14, 18); for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; c.moveTo(cx + 26, cy); c.arc(cx, cy, 26, 0, 7); } c.fill('evenodd');
+    c.fillStyle = '#26345c'; c.beginPath(); c.roundRect(X - 10, Y - 6, COLS * S + 20, ROWS * S + 14, 18); for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; c.moveTo(cx + 26, cy); c.arc(cx, cy, 26, 0, 7); } c.fill('evenodd');
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (b[y][x]) { const cx = X + (x + .5) * S, cy = Y + (y + .5) * S; dot(c, cx, cy, 26, col[b[y][x]]); if (b[y][x] === 2) dot(c, cx, cy, 11, '#0a0c1255'); else { c.strokeStyle = '#0a0c1255'; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 15, 0, 7); c.stroke(); } }
     if (line) { c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); for (const i of [0, 3]) c.lineTo(X + (line[i][0] + .5) * S, Y + (line[i][1] + .5) * S); c.stroke(); }
     if (!human() && !fall && !done) text(c, 'Computer is thinking…', W / 2, 36, 20, C.dim);

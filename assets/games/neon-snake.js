@@ -40,9 +40,9 @@ game({
     g.hud('Length', snake.length);
   },
   draw(g, c) {
-    rr(c, 0, 0, W, W, 0, '#131516');
-    for (let y = 0; y < N; y++) for (let x = y % 2; x < N; x += 2) { c.fillStyle = '#181a1b'; c.fillRect(x * S, y * S, S, S); }
-    c.strokeStyle = '#3b3e41'; c.lineWidth = 3; c.strokeRect(1.5, 1.5, W - 3, W - 3);
+    rr(c, 0, 0, W, W, 0, '#0e121c');
+    for (let y = 0; y < N; y++) for (let x = y % 2; x < N; x += 2) { c.fillStyle = '#121724'; c.fillRect(x * S, y * S, S, S); }
+    c.strokeStyle = '#34405c'; c.lineWidth = 3; c.strokeRect(1.5, 1.5, W - 3, W - 3);
     const mid = (p) => [(p[0] + .5) * S, (p[1] + .5) * S], beat = Math.sin(g.t * 6);
     dot(c, ...mid(food), 13 + beat, 'rgba(255,93,115,.22)'); dot(c, ...mid(food), 8, C.coral);
     if (bonus) { const [x, y] = mid(bonus.p); dot(c, x, y, 9, C.amber); c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 14, -1.57, -1.57 + 6.283 * bonus.left / 6); c.stroke(); }
@@ -53,9 +53,9 @@ game({
     c.lineCap = c.lineJoin = 'round';
     const path = () => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.stroke(); };
     c.strokeStyle = 'rgba(200,255,62,.16)'; c.lineWidth = 28; path();
-    c.strokeStyle = '#5fe06a'; c.lineWidth = 17; path();
+    c.strokeStyle = C.lime; c.lineWidth = 17; path();
     c.strokeStyle = '#8fc21a'; c.lineWidth = 5; c.setLineDash([2, 13]); path(); c.setLineDash([]);
-    const [hx, hy] = pts[0]; dot(c, hx, hy, 11, '#5fe06a');
+    const [hx, hy] = pts[0]; dot(c, hx, hy, 11, C.lime);
     for (const s of [-1, 1]) dot(c, hx + dir[0] * 3 - dir[1] * 5 * s, hy + dir[1] * 3 + dir[0] * 5 * s, 2.6, '#10140a');
     fx.draw(c);
   },

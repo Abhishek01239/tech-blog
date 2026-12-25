@@ -1,2 +1,0 @@
-{{- /* Editor's feature: artwork with a line written for it. Args: page, line, class, sizes, level, eager. */ -}}
-<a class="pick {{ .class }}" href="{{ .page.RelPermalink }}"><span class="art">{{ partial "thumb.html" (dict "page" .page "sizes" .sizes "eager" .eager) }}</span><span class="title" role="heading" aria-level="{{ .level | default 3 }}">{{ .page.Title }}</span><p>{{ .line }}</p></a>

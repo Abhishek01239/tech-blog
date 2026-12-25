@@ -1,4 +1,0 @@
-{{- /* The game that represents a category: one that has it as its main category, or its newest. */ -}}
-{{- $l := .Pages.ByDate.Reverse -}}{{- $lead := index $l 0 -}}{{- $k := .File.ContentBaseName -}}
-{{- range $l }}{{ if eq (index .Params.categories 0) $k }}{{ $lead = . }}{{ end }}{{ end -}}
-{{- return $lead -}}

@@ -51,7 +51,7 @@ game({
   step(g, dt) { fx.step(dt); if (flash && (flash.t -= dt) <= 0) flash = null; },
   draw(g, c) {
     rr(c, X - 6, Y - 6, N * S + 12, N * S + 12, 14, C.panel);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) grid[y][x] ? block(c, X + x * S, Y + y * S, S, grid[y][x]) : rr(c, X + x * S + 1.5, Y + y * S + 1.5, S - 3, S - 3, 9, '#17181a');
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) grid[y][x] ? block(c, X + x * S, Y + y * S, S, grid[y][x]) : rr(c, X + x * S + 1.5, Y + y * S + 1.5, S - 3, S - 3, 9, '#0f1420');
     const ghost = (p, gx, gy, strong) => { const ok = fits(p, gx, gy); if (!ok && !strong) return; c.globalAlpha = ok ? .45 : .3; cells(p).forEach(([x, y]) => rr(c, X + (gx + x) * S + 2, Y + (gy + y) * S + 2, S - 4, S - 4, 9, ok ? p.c : '#ff5d73')); c.globalAlpha = 1; };
     tray.forEach((p, i) => {
       if (!p || drag?.i === i) return; const s = Math.min(28, 130 / Math.max(p.s.length, p.s[0].length)), ox = slotX(i) - p.s[0].length * s / 2, oy = TY + 76 - p.s.length * s / 2;
