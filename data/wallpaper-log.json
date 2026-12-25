@@ -344,6 +344,30 @@
           "description": "Painted anime-inspired coastal cliff with pink, coral and white wildflowers in the lower right, sparkling deep-teal sea with headlands, smooth rose-peach-lavender dusk sky upper left"
         }
       ]
+    },
+    {
+      "slug": "2026-12-25-above-the-clouds",
+      "title": "Above the Clouds — 2 Free 4K Desktop Wallpapers",
+      "date": "2026-12-25",
+      "categories": [
+        "Mountain",
+        "Nature"
+      ],
+      "theme": "Above the clouds: snow-dusted granite peak over a turquoise glacial river at dawn, and a dark pine ridge above a sea of clouds at twilight",
+      "resolution": "2048x1152 original; 3840x2160 AI-upscaled download",
+      "ai_generated": true,
+      "images": [
+        {
+          "file": "2026-12-25-glacier-valley-dawn.jpg",
+          "name": "Glacier Valley Dawn",
+          "description": "Jagged slate-blue granite peak with snow patches in the right third, dark pine slopes, milky turquoise glacial river braiding through grey gravel lower right, mist between layered ridges, calm pale blue-grey sky and mist on the left"
+        },
+        {
+          "file": "2026-12-25-sea-of-clouds-twilight.jpg",
+          "name": "Sea of Clouds at Twilight",
+          "description": "Dark rocky ridge with wind-shaped pine silhouettes in the lower right, smooth white-lavender sea of clouds below with two distant dark peaks rising through it, thin rose band at the horizon, deep indigo twilight sky with faint stars upper left"
+        }
+      ]
     }
   ]
 }
