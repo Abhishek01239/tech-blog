@@ -23,13 +23,12 @@ artwork, names or levels were copied from another game.
 | nx-010 | Mandala Studio | `assets/games/mandala-studio.js` | `static/images/games/mandala-studio.webp` |
 | nx-011 | Shadow Shift (Nexivo Original) | `assets/originals/shadow-shift/` | `static/images/games/shadow-shift.webp` |
 
-Each game has three pictures: the landscape one listed above, a portrait one
-(`-tall.webp`) and a cut-out with a transparent background (`-cut.webp`). They
-are renders of 3D scenes modelled in code in `tools/art.py`, with no outside
-models, textures or stock images. Shadow Shift's pictures
-are drawn by the game itself (`tools/originals-art.mjs`); its research record is
-in `docs/originals/originality.md`. The portal frame in `static/images/ui/` and
-the Nexivo logo were made the same way for this site.
+Each game has a landscape picture (listed above) and a portrait one
+(`-tall.webp`); Shadow Shift also has a wide banner (`-feature.webp`). All are
+renders of 3D scenes modelled in code in `tools/keyart.py`, with no outside
+models, textures or stock images. Shadow Shift's three room pictures are drawn
+by the game itself (`tools/originals-art.mjs`); its research record is in
+`docs/originals/originality.md`. The Nexivo logo was drawn for this site.
 
 ## Third-party games
 
@@ -43,7 +42,8 @@ terms of GameMonetize and GameDistribution have not been confirmed.
 
 | File | Source | Licence |
 |---|---|---|
-| `static/fonts/outfit-latin.woff2` | Outfit typeface | SIL Open Font License, `static/fonts/OFL.txt` |
+| `static/fonts/archivo-latin.woff2` | Archivo typeface (also the numerals in Math Sprint's picture) | SIL Open Font License, `static/fonts/OFL.txt` |
+| `static/fonts/inter-latin.woff2` | Inter typeface | SIL Open Font License, `static/fonts/OFL.txt` |
 | `static/admin/sveltia-cms.js`, `static/admin/chunks/` | Sveltia CMS 5.22.0 | MIT, `static/admin/LICENSE.txt` |
 
 ## Copyright complaints

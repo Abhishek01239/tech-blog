@@ -16,7 +16,7 @@ keywords:
   - "waves"
   - "spaceship"
 thumbnail: /images/games/space-defender.webp
-thumbnailAlt: "A silver starfighter with cyan fins firing at spiky one-eyed invaders on a crimson sky"
+thumbnailAlt: "A small grey ship flying towards a fleet of dark raiders in front of a huge striped planet"
 source: original
 engine: space-defender
 embedUrl: ""

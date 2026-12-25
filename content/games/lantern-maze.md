@@ -15,7 +15,7 @@ keywords:
   - "dungeon"
   - "crystals"
 thumbnail: /images/games/lantern-maze.webp
-thumbnailAlt: "A smiling brass lantern character standing among stone maze walls and glowing blue crystals"
+thumbnailAlt: "A single lantern lighting one corner of a dark stone maze at night"
 source: original
 engine: lantern-maze
 embedUrl: ""

@@ -1,27 +1,26 @@
-{{- $cats := partialCached "categories.html" . -}}
 <dialog class="search" id="search" aria-label="Search games">
   <form action="/games/" method="get" role="search">
-    <label class="search-box">{{ partial "icon.html" "search" }}<input type="search" name="q" placeholder="What do you want to play?" aria-label="Search games" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"></label>
-    <button class="btn btn-sm btn-ghost" type="button" data-clear aria-label="Clear search" hidden>Clear</button>
+    <label class="search-box">{{ partial "icon.html" "search" }}<input type="search" name="q" placeholder="Name or type of game" aria-label="Search games" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"></label>
+    <button type="button" data-clear aria-label="Clear search" hidden>Clear</button>
     <button class="icon-btn" type="button" data-close>{{ partial "icon.html" "close" }}<span>Close search</span></button>
   </form>
   <div class="search-body">
     <p class="search-status" role="status"></p>
     <div id="suggest" class="suggest" role="listbox" aria-label="Games"></div>
-    <div class="search-none" hidden><p>Nothing by that name yet. Try a type of game, or let us pick one.</p>{{ partial "surprise.html" (dict "class" "btn" "text" "Surprise me") }}</div>
-    <div class="search-cats"><h2>Browse by type</h2><div class="chips">{{ range $cats }}<a class="chip" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}</div></div>
+    <div class="search-none" hidden><p>Try a type of game below, or let us pick one.</p>{{ partial "surprise.html" (dict "class" "btn btn-line" "text" "Pick a game for me") }}</div>
+    <div class="search-cats"><h2>Browse by type</h2><div class="chips">{{ range partialCached "categories.html" . }}<a class="chip" href="{{ .RelPermalink }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}</div></div>
   </div>
 </dialog>
 <dialog class="sheet" id="menu" aria-label="Menu">
-  <div class="sheet-head"><a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}{{ partial "wordmark.html" }}</a><button class="icon-btn" type="button" data-close>{{ partial "icon.html" "close" }}<span>Close menu</span></button></div>
-  <nav aria-label="Menu"><a href="/games/">All Games</a><a href="/originals/">Nexivo Originals</a><a href="/new-games/">New Games</a><a href="/popular-games/">Popular Games</a><a href="/my-zone/">My Zone</a></nav>
-  <h2>Categories</h2><div class="mega-grid">{{ range $cats }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</div>
+  <div class="sheet-head"><a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "wordmark.html" }}</a><button class="icon-btn" type="button" data-close>{{ partial "icon.html" "close" }}<span>Close menu</span></button></div>
+  <nav aria-label="Menu"><a href="/games/">All Games</a><a href="/originals/">Nexivo Originals</a><a href="/new-games/">New Games</a><a href="/popular-games/">Popular Games</a>{{ partial "surprise.html" (dict "text" "Random Game") }}</nav>
+  <h2>Categories</h2><div class="mega-grid">{{ partialCached "cat-links.html" . }}</div>
   <p class="sheet-end"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></p>
 </dialog>
 <nav class="dock" aria-label="Quick navigation">
   <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ partial "icon.html" "home" }}<span>Home</span></a>
-  <a href="/games/"{{ if eq .Section "games" }} aria-current="page"{{ end }}>{{ partial "icon.html" "pad" }}<span>Games</span></a>
-  <a class="dock-main" href="/games/" data-search aria-haspopup="dialog">{{ partial "icon.html" "search" }}<span>Search</span></a>
-  {{ partial "surprise.html" (dict "class" "" "text" "Random") }}
+  <a href="/games/"{{ if or (eq .Section "games") (eq .Section "categories") }} aria-current="page"{{ end }}>{{ partial "icon.html" "grid" }}<span>Games</span></a>
+  <a href="/games/" data-search aria-haspopup="dialog">{{ partial "icon.html" "search" }}<span>Search</span></a>
+  <a href="/originals/"{{ if eq .Section "originals" }} aria-current="page"{{ end }}>{{ partial "icon.html" "mark" }}<span>Originals</span></a>
   <a href="/my-zone/"{{ if eq .RelPermalink "/my-zone/" }} aria-current="page"{{ end }}>{{ partial "icon.html" "heart" }}<span>My Zone</span></a>
 </nav>

@@ -3,10 +3,6 @@ title: "Casual Games"
 seoTitle: "Free Casual Games Online"
 linkTitle: "Casual Games"
 weight: 9
-color: "#ff7ac6"
-color2: "#ffc23d"
-pattern: "bubbles"
-icon: '<path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5M9 9.5v.1M15 9.5v.1"/><circle cx="12" cy="12" r="9"/>'
 intro: "Relaxed games for a coffee break or a quiet evening."
 description: "Free casual games for short breaks: snake, block puzzles, memory cards, hoops and a drawing studio. Play online on any device, no sign-up."
 ---

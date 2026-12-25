@@ -3,10 +3,6 @@ title: "Puzzle Games"
 seoTitle: "Free Puzzle Games Online"
 linkTitle: "Puzzle Games"
 weight: 4
-color: "#3b82f6"
-color2: "#06d6f0"
-pattern: "dots"
-icon: '<path d="M4 9h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v3H4z"/>'
 intro: "Slow down, plan ahead and enjoy the moment it clicks."
 description: "Free online puzzle games: block fitting, memory cards, mazes, number quizzes and four-in-a-line duels. Play in your browser with no download."
 ---

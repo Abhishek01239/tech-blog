@@ -8,7 +8,7 @@ function trace(c, s) {
     c.save(); c.translate(W / 2, W / 2); c.rotate(i * 6.28318 / s.petals); c.scale(1, m); c.beginPath(); s.pts.forEach(([x, y], n) => (n ? c.lineTo(x, y) : c.moveTo(x, y))); if (s.pts.length === 1) c.lineTo(s.pts[0][0] + .1, s.pts[0][1]); c.stroke(); c.restore();
   }
 }
-function bake() { layer ||= Object.assign(document.createElement('canvas'), { width: W * 2, height: W * 2 }); const c = layer.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = '#120f1f'; c.fillRect(0, 0, W, W); strokes.forEach((s) => trace(c, s)); }
+function bake() { layer ||= Object.assign(document.createElement('canvas'), { width: W * 2, height: W * 2 }); const c = layer.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = '#141414'; c.fillRect(0, 0, W, W); strokes.forEach((s) => trace(c, s)); }
 const add = (x, y) => live.pts.push([x - W / 2, y - W / 2]);
 const begin = (x, y) => { live = { color, size, petals, pts: [] }; add(x, y); };
 const end = () => { if (live) { strokes.push(live); live = null; bake(); api.hud('Strokes', strokes.length); } };

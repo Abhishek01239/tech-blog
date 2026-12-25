@@ -30,7 +30,7 @@ shortly afterwards.
 |---|---|
 | Add a game | **Games > New**. It starts as unpublished. |
 | Publish or hide | Turn **Unpublished** off or on. |
-| Feature a game | Turn on **Featured**. It joins Editor's Picks, and the first four can be chosen in the hero. |
+| Feature a game | Name it in `data/home.yaml` for the homepage. **Featured** adds it to the Editor's picks filter on All Games. |
 | Popular list | Turn on **Popular pick**. This is a manual pick, not play data. |
 | Change the hero | Edit `heroGame` in `hugo.toml`. |
 | Remove a game | Prefer **Unpublished**. Deleting makes the address return 404. |
@@ -41,13 +41,13 @@ shortly afterwards.
    `assets/games/math-sprint.js`; `assets/games/kit.js` supplies the score bar,
    pause, sound, restart, game over and best score.
 2. Run `hugo new games/<slug>.md` and fill in every field.
-3. Save a 16:10 thumbnail in `static/images/games/`, at least 1280 by 800
-   pixels. WebP, PNG and JPG all work. Two optional extras make a game look
-   its best and are found by name: `NAME-tall.webp` (3:4 portrait, for tall
-   cards) and `NAME-cut.webp` (square, transparent background, for the hero,
-   launch screen and reel). Without them the thumbnail is cropped instead.
-   Then run `node tests/og.mjs` to make the picture shown when the page is
-   shared.
+3. Save a 16:10 picture in `static/images/games/`, at least 1600 by 1000
+   pixels. WebP, PNG and JPG all work. Two optional extras are found by name:
+   `NAME-tall.webp` (3:4 portrait, for posters and phones) and
+   `NAME-feature.webp` (2:1, for the main banner). Without them the first
+   picture is cropped instead. [design-system.md](design-system.md) says what
+   the artwork should look like. Then run `node tests/og.mjs` to make the
+   picture shown when the page is shared.
 4. Add a line to [game-licenses.md](game-licenses.md).
 5. Add a player for it in `tests/games.mjs`, then run the checks below.
 
@@ -85,7 +85,7 @@ was. Third-party games run in a sandboxed frame.
 | `publisher`, `licenseStatus`, `licenseReference` | Who made it and the proof |
 | `controls` | A list written as `Input \| What it does` |
 | `restart` | `false` hides Restart if an embed cannot do it |
-| `featured`, `popular`, `draft` | Homepage and publication switches |
+| `featured`, `popular`, `draft` | Editor's pick, Popular Games page, and publication switches |
 
 ## Categories
 
@@ -107,12 +107,10 @@ sizes and plays every game with a keyboard and by touch.
 
 ## Design notes
 
-- Colours live at the top of `assets/css/site.css`. Each category sets its own
-  `color`, `color2` and background `pattern` in `content/categories/*/_index.md`.
-- The hero shows `heroGame` from `hugo.toml` first, then other games marked
-  `featured`. Spotlight on the homepage shows the first four games marked
-  `popular`, which is an editor's choice and not a play count.
+- The look of the site is described in [design-system.md](design-system.md).
+- The banner shows `heroGame` from `hugo.toml`. Everything else on the homepage
+  is chosen and worded in `data/home.yaml`.
 - Recent games, favourites and play counts are kept in the visitor's browser
   (`assets/js/store.js`) and never sent anywhere.
-- `tools/art.py` renders the artwork of the original games with Blender
-  (`pip install bpy pillow`), and `tools/art_export.py` saves the results.
+- `tools/keyart.py` renders the artwork of the original games with Blender
+  (`pip install bpy pillow`), and `tools/keyart_export.py` saves the results.

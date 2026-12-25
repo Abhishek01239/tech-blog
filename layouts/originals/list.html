@@ -4,10 +4,8 @@
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
   <div class="page-head"><div><h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p></div></div>
 </div>
-<div class="orig orig-page">
-{{ range $i, $p := $o }}{{ partial "orig-lead.html" (dict "page" $p "eager" (eq $i 0)) }}
-  {{ with $p.Params.shots }}<div class="wrap orig-shots">{{ range . }}{{ $r := resources.Get (strings.TrimPrefix "/" .src) }}<figure><img src="{{ ($r.Resize "800x webp q80").RelPermalink }}" srcset="{{ ($r.Resize "480x webp q80").RelPermalink }} 480w, {{ ($r.Resize "800x webp q80").RelPermalink }} 800w" sizes="(max-width: 640px) 92vw, 400px" width="800" height="433" loading="lazy" decoding="async" alt="{{ .alt }}"><figcaption>{{ .text }}</figcaption></figure>{{ end }}</div>{{ end }}
+{{ range $i, $p := $o }}{{ partial "hero.html" (dict "page" $p "class" "hero orig-lead" "eager" (eq $i 0)) }}
+  {{ with $p.Params.shots }}<div class="wrap orig-shots">{{ range . }}{{ $r := resources.Get (strings.TrimPrefix "/" .src) }}<figure><img src="{{ ($r.Resize "800x webp q80").RelPermalink }}" srcset="{{ ($r.Resize "480x webp q80").RelPermalink }} 480w, {{ ($r.Resize "800x webp q80").RelPermalink }} 800w" sizes="(max-width: 640px) 92vw, 440px" width="800" height="433" loading="lazy" decoding="async" alt="{{ .alt }}"><figcaption>{{ .text }}</figcaption></figure>{{ end }}</div>{{ end }}
 {{ end }}
-</div>
-<div class="wrap page"><div class="prose">{{ .Content }}</div></div>
+<div class="wrap sec"><div class="prose">{{ .Content }}</div></div>
 {{ end }}

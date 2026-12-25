@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{- $g := partialCached "games.html" . -}}{{- $l := site.GetPage "/games/lantern-maze" | default (index $g 0) -}}
-<section class="wrap nf"><div class="nf-art" aria-hidden="true">{{ with resources.Get "images/ui/portal.webp" }}<img class="nf-ring" src="{{ (.Resize "600x webp q82").RelPermalink }}" width="600" height="510" alt="">{{ end }}{{ partial "thumb.html" (dict "page" $l "kind" "cut" "class" "nf-hero" "sizes" "260px" "eager" true) }}</div>
-<div><h1>This level doesn't exist</h1>
+<section class="wrap nf"><div><h1>Nothing down this corridor</h1>
 <p class="lead">The page you asked for has moved or been removed. Nexivo used to publish wallpapers, and those pages were retired when it became a games site in December 2026.</p>
-<div class="row"><a class="btn btn-lg" href="/games/">Explore Games</a>{{ partial "surprise.html" (dict "class" "btn btn-lg btn-ghost" "text" "Surprise me") }}</div></div></section>
-<section class="wrap sec">{{ partial "head-row.html" (dict "title" "Play one of these instead" "icon" "pad" "url" "/games/") }}<div class="rail rail-wide" tabindex="0" role="group" aria-label="Suggested games">{{ range first 4 (where $g "Params.popular" true) }}{{ partial "card.html" (dict "page" . "sizes" "(max-width: 640px) 74vw, 330px") }}{{ end }}</div></section>
+<div class="row"><a class="btn" href="/games/">All games</a><a class="btn btn-line" href="{{ $l.RelPermalink }}#play">Play {{ $l.Title }}</a></div></div>
+<a class="art" href="{{ $l.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" $l "sizes" "(max-width: 640px) 100vw, 720px" "eager" true) }}</a></section>
+<section class="wrap sec"><div class="sec-head"><h2>Popular games</h2><a class="more-link" href="/popular-games/">See them all</a></div><div class="grid four">{{ range first 4 (where $g "Params.popular" true) }}{{ partial "card.html" (dict "page" . "sizes" "(max-width: 640px) 46vw, 330px") }}{{ end }}</div></section>
 {{ end }}

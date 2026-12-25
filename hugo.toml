@@ -10,7 +10,7 @@ ignoreFiles = ['content/wallpapers/']
   category = "categories"
 
 [params]
-  tagline = "Enter the Play Zone."
+  tagline = "Original games for your browser."
   description = "Play free online games instantly on Nexivo. Original HTML5 action, puzzle, racing, strategy and sports games for phone and desktop. No downloads, no sign-up."
   author = "Jaiswar Abhishek"
   authorName = "Jaiswar Abhishek"
@@ -19,8 +19,9 @@ ignoreFiles = ['content/wallpapers/']
   github_repo = "https://github.com/Abhishek01239/tech-blog"
   contactEmail = "jaiswarabhishek12@gmail.com"
 
-  # File name (without .md) of the game shown in the homepage hero.
-  heroGame = "space-defender"
+  # File name (without .md) of the game that leads the homepage. The rest of the
+  # homepage is edited in data/home.yaml.
+  heroGame = "shadow-shift"
   # Category pages with fewer games than this stay usable but are noindex and
   # out of the sitemap, so search engines never see thin category pages.
   minGamesToIndex = 2

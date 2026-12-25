@@ -36,7 +36,7 @@ game({
     }
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#10172b'); c.fillStyle = '#1b2544'; for (let i = 0; i < 9; i++) c.fillRect(i * 60 - 10, 0, 2, H); rr(c, 0, H - 58, W, 58, 0, '#3a2a35'); c.fillStyle = '#5a3f49'; c.fillRect(0, H - 58, W, 4);
+    rr(c, 0, 0, W, H, 0, '#16324a'); c.fillStyle = '#1c3d59'; for (let i = 0; i < 9; i++) c.fillRect(i * 60 - 10, 0, 2, H); rr(c, 0, H - 58, W, 58, 0, '#6b4a33'); c.fillStyle = '#8a6244'; c.fillRect(0, H - 58, W, 4);
     c.strokeStyle = '#e8edff'; c.lineWidth = 5; c.beginPath(); c.roundRect(hoop.x - 82, hoop.y - 118, 164, 108, 10); c.fillStyle = '#ffffff12'; c.fill(); c.stroke(); c.strokeRect(hoop.x - 30, hoop.y - 66, 60, 44);
     if (!ball.fly) { let [vx, vy] = velocity(), x = ball.x, y = ball.y; for (let i = 0; i < 15; i++) { for (let j = 0; j < 3; j++) { vy += G * .014; x += vx * .014; y += vy * .014; } if (x < 0 || x > W) break; c.globalAlpha = 1 - i / 16; dot(c, x, y, 4.5, C.lime); } c.globalAlpha = 1; }
     trail.forEach(([x, y], i) => { c.globalAlpha = i / 40; dot(c, x, y, R * i / 13, C.amber); }); c.globalAlpha = 1;

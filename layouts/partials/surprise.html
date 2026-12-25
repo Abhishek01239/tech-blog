@@ -1,2 +1,2 @@
-{{- /* Random game button; without JavaScript it opens the full list. */ -}}
-<a class="{{ .class }}" href="/games/" data-random>{{ partial "icon.html" "dice" }}<span>{{ .text }}</span></a>
+{{- /* Opens a random game; without JavaScript it opens the full list. Args: class, text. */ -}}
+<a{{ with .class }} class="{{ . }}"{{ end }} href="/games/" data-random>{{ .text }}</a>
