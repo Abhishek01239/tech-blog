@@ -2,7 +2,7 @@
   "name": "tech-blog",
   "private": true,
   "devDependencies": {
-    "hugo-bin": "^0.130.1"
+    "hugo-bin": "^0.170.4"
   },
   "scripts": {
     "build": "hugo --minify",
