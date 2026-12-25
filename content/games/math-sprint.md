@@ -18,7 +18,7 @@ keywords:
   - "kids"
   - "learning"
 thumbnail: /images/games/math-sprint.webp
-thumbnailAlt: "The sum seven times eight standing in large numerals on a red running track"
+thumbnailAlt: "Chunky plus, multiply, divide and equals signs floating over a neon grid with a stopwatch behind"
 source: original
 engine: math-sprint
 embedUrl: ""

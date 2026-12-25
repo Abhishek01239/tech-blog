@@ -3,17 +3,18 @@
 {{- $main := index $cats 0 -}}{{- $src := partial "play-url.html" . -}}{{- $pub := index hugo.Data.publishers .Params.publisher -}}{{- $own := eq .Params.source "original" -}}
 {{- /* Related: games sharing the most categories first. */ -}}
 {{- $scored := slice }}{{ range $i, $g := $all }}{{ if ne $g.RelPermalink $me.RelPermalink }}{{ $n := len (intersect $g.Params.categories $me.Params.categories) }}{{ if $n }}{{ $scored = $scored | append (dict "g" $g "s" (sub (mul $n 1000) $i)) }}{{ end }}{{ end }}{{ end -}}
-{{- $related := slice }}{{ range first 4 (sort $scored "s" "desc") }}{{ $related = $related | append .g }}{{ end -}}
-<div class="wrap game">
+{{- $related := slice }}{{ range first 6 (sort $scored "s" "desc") }}{{ $related = $related | append .g }}{{ end -}}
+{{- $more := slice }}{{ range $all }}{{ if and (ne .RelPermalink $me.RelPermalink) (not (in $related .)) (lt (len $more) 5) }}{{ $more = $more | append . }}{{ end }}{{ end -}}
+<div class="themed" style="{{ partial "tint.html" $main }}"><div class="game-glow" aria-hidden="true"></div><div class="wrap game">
   {{ $trail := cond (eq .Section "originals") (slice (dict "name" "Home" "url" "/") (dict "name" "Nexivo Originals" "url" "/originals/")) (slice (dict "name" "Home" "url" "/") (dict "name" "Games" "url" "/games/") (dict "name" $main.Title "url" $main.RelPermalink)) }}{{ partial "crumbs.html" (dict "items" ($trail | append (dict "name" .Title "url" .RelPermalink))) }}
-  <div class="game-head"><h1>{{ .Title }}</h1><div class="chips">{{ range $cats }}<a class="chip" href="{{ .RelPermalink }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}</div></div>
+  <div class="game-head"><h1>{{ .Title }}</h1><div class="chips">{{ range $cats }}<a class="chip" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}</div></div>
   <div class="player-wrap" id="play" data-player data-slug="{{ .File.ContentBaseName }}" data-src="{{ $src }}" data-kind="{{ .Params.source }}" data-title="{{ .Title }}">
     <div class="player">
-      <div class="poster">{{ partial "thumb.html" (dict "page" . "kind" (cond (eq (partial "art.html" (dict "page" . "kind" "feature")) false) "wide" "feature") "phone" true "eager" true "alt" .Params.thumbnailAlt "sizes" "(max-width: 1360px) 100vw, 1360px" "class" "poster-bg") }}
-        <div class="launch"><p>{{ .Params.summary }}</p>
-          <div class="launch-row"><button class="btn" type="button" data-start>{{ partial "icon.html" "play" }}Play {{ .Title }}</button>
+      <div class="poster">{{ partial "thumb.html" (dict "page" . "eager" true "alt" .Params.thumbnailAlt "sizes" "(max-width: 1100px) 100vw, 1240px" "class" "poster-bg") }}
+        <div class="launch">{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "(max-width: 640px) 60vw, 330px" "class" "launch-cut" "eager" true) }}
+          <div class="launch-txt"><p>{{ .Params.summary }}</p><button class="btn btn-lg" type="button" data-start>{{ partial "icon.html" "play" }}Play {{ .Title }}</button>
           <ul class="keys">{{ range first 3 .Params.controls }}{{ $x := split . "|" }}{{ if ge (len $x) 2 }}<li><kbd>{{ trim (index $x 0) " " }}</kbd> {{ trim (index $x 1) " " }}</li>{{ end }}{{ end }}</ul></div></div></div>
-      <div class="loading" hidden role="status"><p>Loading {{ .Title }}</p><i></i></div>
+      <div class="loading" hidden role="status"><svg class="gate" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="100" d="M32 6.500c21 0 25.500 4.500 25.500 25.500S53 57.500 32 57.500 6.500 53 6.500 32 11 6.500 32 6.500z"/><path pathLength="100" d="M32 6.500c21 0 25.500 4.500 25.500 25.500S53 57.500 32 57.500 6.500 53 6.500 32 11 6.500 32 6.500z"/></svg>{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "180px" "class" "gate-cut") }}<p>Loading {{ .Title }}…</p></div>
       <div class="failed" hidden role="alert"><strong>The game did not load</strong><p>Check your connection and try again. If it keeps happening, <a href="/contact/">tell us</a> and we will fix it.</p><button class="btn" type="button" data-retry>Try again</button></div>
     </div>
     <div class="player-bar"><strong>{{ .Title }}</strong>
@@ -40,9 +41,9 @@
     </aside>
   </div>
   {{ partial "ad-slot.html" (dict "slot" "game") }}
-  {{ with $related }}<section class="sec"><div class="sec-head"><h2>More like this</h2><a class="more-link" href="{{ $main.RelPermalink }}">All {{ lower $main.Title }}</a></div>
-    <div class="grid four">{{ range . }}{{ partial "card.html" (dict "page" . "sizes" "(max-width: 640px) 46vw, 330px") }}{{ end }}</div></section>{{ end }}
-</div>
+  {{ with $related }}<section class="sec">{{ partial "head-row.html" (dict "title" "Related games" "icon" "pad" "url" $main.RelPermalink "rail" "r-rel") }}<div class="rail rail-wide" id="r-rel" tabindex="0" role="group" aria-label="Related games">{{ range . }}{{ partial "card.html" (dict "page" . "sizes" "(max-width: 640px) 74vw, 330px") }}{{ end }}</div></section>{{ end }}
+  {{ with $more }}<section class="sec" style="--c:#8b5cf6;--c2:#06d6f0">{{ partial "head-row.html" (dict "title" "More games to explore" "icon" "spark" "url" "/games/" "rail" "r-more") }}<div class="rail rail-tall" id="r-more" tabindex="0" role="group" aria-label="More games">{{ range . }}{{ partial "card.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 62vw, 240px") }}{{ end }}</div></section>{{ end }}
+</div></div>
 {{- $genres := slice }}{{ range $cats }}{{ $genres = $genres | append (strings.TrimSuffix " Games" .Title) }}{{ end }}
 {{- $ld := dict "@context" "https://schema.org" "@type" "VideoGame" "name" .Title "description" .Description "url" .Permalink "image" (absURL .Params.thumbnail) "genre" $genres "gamePlatform" "Web browser" "operatingSystem" "Any" "applicationCategory" "Game" "playMode" (cond (in .Params.categories "multiplayer-games") (slice "SinglePlayer" "MultiPlayer") "SinglePlayer") "datePublished" (.Date.Format "2006-01-02") "isAccessibleForFree" true "inLanguage" "en" "publisher" (dict "@type" "Organization" "name" $pub.name "url" (absURL $pub.url)) }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

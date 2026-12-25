@@ -14,7 +14,7 @@ keywords:
   - "classic"
   - "high score"
 thumbnail: /images/games/neon-snake.webp
-thumbnailAlt: "A green neon sign of a snake on a brick wall, reaching for a red neon apple"
+thumbnailAlt: "A glossy green snake with big eyes coiled on a dark tiled board beside two red berries"
 source: original
 engine: neon-snake
 embedUrl: ""
