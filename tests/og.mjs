@@ -1,6 +1,6 @@
 // Rebuilds the 1200x630 social images and the touch icon from the game artwork.
 // Run after adding a game: node tests/og.mjs
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { playwright } from './lib.mjs';
 const root = path.resolve(import.meta.dirname, '..'), games = `${root}/static/images/games`, og = `${root}/static/images/og`;
@@ -12,7 +12,7 @@ const browser = await playwright().chromium.launch(), page = await browser.newPa
 const shot = async (html, out, opt = {}) => { await page.setContent(`<style>${font}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#090b14;color:#fff;font:800 60px/1.1 U}</style>${html}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: out, type: 'jpeg', quality: 82, ...opt }); };
 const files = readdirSync(games).filter((f) => f.endsWith('.webp') && !/-(tall|cut)\.webp$/.test(f));
 for (const f of files) {
-  const slug = f.slice(0, -5), title = /^title: "(.+)"$/m.exec(readFileSync(`${root}/content/games/${slug}.md`, 'utf8'))[1];
+  const slug = f.slice(0, -5), title = /^title: "(.+)"$/m.exec(readFileSync(['games', 'originals'].map((d) => `${root}/content/${d}/${slug}.md`).find(existsSync), 'utf8'))[1];
   await shot(`<img src="${uri(`${games}/${f}`)}" style="position:absolute;width:1200px;height:750px;top:-70px"><div style="position:absolute;inset:auto 0 0;padding:120px 56px 40px;background:linear-gradient(transparent,#090b14f2 62%);display:flex;align-items:center;gap:26px;font-size:76px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em"><img src="${logo}" width=92>${title}</div>`, `${og}/${slug}.jpg`);
 }
 const cut = (s, css) => `<img src="${uri(`${games}/${s}-cut.webp`)}" style="position:absolute;filter:drop-shadow(0 20px 24px #000a);${css}">`;

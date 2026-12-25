@@ -21,11 +21,14 @@ artwork, names or levels were copied from another game.
 | nx-008 | Hoop Shot | `assets/games/hoop-shot.js` | `static/images/games/hoop-shot.webp` |
 | nx-009 | Math Sprint | `assets/games/math-sprint.js` | `static/images/games/math-sprint.webp` |
 | nx-010 | Mandala Studio | `assets/games/mandala-studio.js` | `static/images/games/mandala-studio.webp` |
+| nx-011 | Shadow Shift (Nexivo Original) | `assets/originals/shadow-shift/` | `static/images/games/shadow-shift.webp` |
 
 Each game has three pictures: the landscape one listed above, a portrait one
 (`-tall.webp`) and a cut-out with a transparent background (`-cut.webp`). They
 are renders of 3D scenes modelled in code in `tools/art.py`, with no outside
-models, textures or stock images. The portal frame in `static/images/ui/` and
+models, textures or stock images. Shadow Shift's pictures
+are drawn by the game itself (`tools/originals-art.mjs`); its research record is
+in `docs/originals/originality.md`. The portal frame in `static/images/ui/` and
 the Nexivo logo were made the same way for this site.
 
 ## Third-party games

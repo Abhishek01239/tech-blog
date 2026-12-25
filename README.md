@@ -49,6 +49,7 @@ The site published wallpapers until 25 December 2026. That version is in
 | `content/games/` | Game records and page text |
 | `content/categories/` | The 12 game categories |
 | `assets/games/` | Original game code and the shared game kit |
+| `content/originals/`, `assets/originals/` | Nexivo Originals: pages and code. Design document in `docs/originals/` |
 | `assets/css/`, `assets/js/` | Site styles, search, menu and player |
 | `layouts/` | Hugo templates |
 | `data/publishers.yaml` | Which publishers and hosts may be embedded |

@@ -74,3 +74,71 @@ collections:
       - { name: devices, label: Plays on, widget: string, required: false, hint: "Leave empty for: Phone, tablet and computer" }
       - { name: restart, label: Restart button works, widget: boolean, default: true, required: false }
       - { name: body, label: Page text, widget: markdown, hint: "How to play, rules and tips. Write your own; do not copy the publisher's text." }
+  - name: originals
+    label: Nexivo Originals
+    label_singular: Original
+    folder: content/originals
+    create: false
+    delete: false
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [title, date]
+    filter: { field: id, pattern: "." }
+    view_filters:
+      - { label: Featured, field: featured, pattern: true }
+      - { label: Popular, field: popular, pattern: true }
+      - { label: Unpublished, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string, hint: "The page address is made from the title when the game is first saved." }
+      - { name: id, label: Unique ID, widget: string, pattern: ["^nx-[0-9]{3,}$", "Use nx- and a number, for example nx-011"] }
+      - { name: draft, label: Unpublished, widget: boolean, default: true, hint: "On keeps the game off the site. Turn off to publish." }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: popular, label: Popular pick, widget: boolean, default: false, required: false }
+      - { name: date, label: Date added, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss[Z]", picker_utc: true }
+      - { name: lastmod, label: Last updated, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: description, label: Search description, widget: text, hint: "One or two sentences, 50 to 160 characters. Must be unique." }
+      - { name: summary, label: Card text, widget: string, hint: "One short sentence, up to 95 characters." }
+      - name: categories
+        label: Categories
+        widget: select
+        multiple: true
+        min: 1
+        max: 3
+        hint: "The first one is the main category."
+        options:
+          - { label: Action Games, value: action-games }
+          - { label: Adventure Games, value: adventure-games }
+          - { label: Arcade Games, value: arcade-games }
+          - { label: Puzzle Games, value: puzzle-games }
+          - { label: Racing Games, value: racing-games }
+          - { label: Sports Games, value: sports-games }
+          - { label: Strategy Games, value: strategy-games }
+          - { label: Shooting Games, value: shooting-games }
+          - { label: Casual Games, value: casual-games }
+          - { label: Multiplayer Games, value: multiplayer-games }
+          - { label: Girls Games, value: girls-games }
+          - { label: Educational Games, value: educational-games }
+      - { name: keywords, label: Search words, widget: list, required: false, hint: "Extra words people might search for, separated by commas." }
+      - { name: thumbnail, label: Thumbnail, widget: image, hint: "Landscape 16:10, at least 1280 by 800 pixels. Optional extras: NAME-tall.webp (3:4) and NAME-cut.webp (transparent square) next to it. Only artwork you have the right to use." }
+      - { name: thumbnailAlt, label: Thumbnail description, widget: string, hint: "What the picture shows, for people who cannot see it." }
+      - { name: source, label: Source, widget: select, default: embed, options: [{ label: Embedded from a publisher, value: embed }, { label: Original Nexivo game, value: original }] }
+      - { name: engine, label: Original game file, widget: string, required: false, hint: "Original games only: the file name in assets/games without .js" }
+      - { name: embedUrl, label: Publisher embed URL, widget: string, required: false, hint: "Embedded games only. Must start with https:// and use a host approved in data/publishers.yaml." }
+      - { name: publisher, label: Publisher, widget: select, options: [{ label: Nexivo, value: nexivo }, { label: GameMonetize, value: gamemonetize }, { label: GameDistribution, value: gamedistribution }] }
+      - { name: licenseStatus, label: License status, widget: select, default: pending, options: [{ label: Original, value: original }, { label: Licensed (agreement on file), value: licensed }, { label: Pending, value: pending }], hint: "A pending game cannot be published: the site build stops." }
+      - { name: licenseReference, label: License record, widget: string, hint: "Where the permission is recorded, for example an agreement date or a line in docs/game-licenses.md." }
+      - { name: pitch, label: Banner text, widget: text, required: false, hint: "Two or three sentences for the Originals page and the homepage." }
+      - name: shots
+        label: Pictures on the Originals page
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Picture, widget: string }
+          - { name: alt, label: Description, widget: string }
+          - { name: text, label: Caption, widget: string }
+      - { name: controls, label: Controls, widget: list, field: { name: control, label: Control, widget: string }, hint: "One per line: Input | What it does" }
+      - { name: devices, label: Plays on, widget: string, required: false, hint: "Leave empty for: Phone, tablet and computer" }
+      - { name: restart, label: Restart button works, widget: boolean, default: true, required: false }
+      - { name: body, label: Page text, widget: markdown, hint: "How to play, rules and tips. Write your own; do not copy the publisher's text." }

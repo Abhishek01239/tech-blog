@@ -1,2 +1,2 @@
 {{- /* Every published game, newest first. The one place that defines "a published game". */ -}}
-{{- return (where site.RegularPages "Section" "games").ByDate.Reverse -}}
+{{- return (where site.RegularPages "Section" "in" (slice "games" "originals")).ByDate.Reverse -}}

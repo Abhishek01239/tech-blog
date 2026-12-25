@@ -6,7 +6,7 @@
 {{- $related := slice }}{{ range first 6 (sort $scored "s" "desc") }}{{ $related = $related | append .g }}{{ end -}}
 {{- $more := slice }}{{ range $all }}{{ if and (ne .RelPermalink $me.RelPermalink) (not (in $related .)) (lt (len $more) 5) }}{{ $more = $more | append . }}{{ end }}{{ end -}}
 <div class="themed" style="{{ partial "tint.html" $main }}"><div class="game-glow" aria-hidden="true"></div><div class="wrap game">
-  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" "Games" "url" "/games/") (dict "name" $main.Title "url" $main.RelPermalink) (dict "name" .Title "url" .RelPermalink))) }}
+  {{ $trail := cond (eq .Section "originals") (slice (dict "name" "Home" "url" "/") (dict "name" "Nexivo Originals" "url" "/originals/")) (slice (dict "name" "Home" "url" "/") (dict "name" "Games" "url" "/games/") (dict "name" $main.Title "url" $main.RelPermalink)) }}{{ partial "crumbs.html" (dict "items" ($trail | append (dict "name" .Title "url" .RelPermalink))) }}
   <div class="game-head"><h1>{{ .Title }}</h1><div class="chips">{{ range $cats }}<a class="chip" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}">{{ strings.TrimSuffix " Games" .Title }}</a>{{ end }}</div></div>
   <div class="player-wrap" id="play" data-player data-slug="{{ .File.ContentBaseName }}" data-src="{{ $src }}" data-kind="{{ .Params.source }}" data-title="{{ .Title }}">
     <div class="player">
