@@ -18,7 +18,7 @@ keywords:
   - "kids"
   - "learning"
 thumbnail: /images/games/math-sprint.webp
-thumbnailAlt: "Chunky plus, multiply, divide and equals signs floating over a neon grid with a stopwatch behind"
+thumbnailAlt: "The numbers three and seven racing each other on a running track"
 source: original
 engine: math-sprint
 embedUrl: ""

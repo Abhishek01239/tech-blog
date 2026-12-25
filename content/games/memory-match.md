@@ -16,7 +16,7 @@ keywords:
   - "brain"
   - "kids"
 thumbnail: /images/games/memory-match.webp
-thumbnailAlt: "Two white cards showing gold stars, with heart, lightning and face-down cards floating around them"
+thumbnailAlt: "Two matching cards with waving yellow stars on them"
 source: original
 engine: memory-match
 embedUrl: ""

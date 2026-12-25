@@ -1,6 +1,6 @@
 // Nexivo game kit: canvas sizing, loop, input, HUD, overlays, sound and best scores.
 // Every original Nexivo game is one file that calls game({...}) from here.
-export const C = { bg: '#0a0c12', panel: '#161b29', line: '#262d40', lime: '#c8ff3e', cyan: '#3fe0ff', coral: '#ff5d73', amber: '#ffb938', violet: '#a487ff', green: '#3ee08f', white: '#eef1f7', dim: '#8b94aa' };
+export const C = { ink: '#1c1240', white: '#ffffff', dim: '#6b6386', pink: '#ff5fa2', coral: '#ff3b46', orange: '#ff8a1f', amber: '#ffc21f', green: '#23c552', cyan: '#19b8ff', violet: '#7a4bff' };
 export const rnd = (a, b) => a + Math.random() * (b - a);
 export const irnd = (a, b) => Math.floor(rnd(a, b + 1));
 export const pick = (l) => l[Math.floor(Math.random() * l.length)];
@@ -20,9 +20,20 @@ const el = (tag, props = {}, parent) => { const e = Object.assign(document.creat
 
 export function rr(c, x, y, w, h, r, fill) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } }
 export function dot(c, x, y, r, fill) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill; c.fill(); }
-export function text(c, s, x, y, size, fill = C.white, align = 'center', weight = 800) {
-  c.font = `${weight} ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
-  c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(s, x, y);
+export function text(c, s, x, y, size, fill = C.white, edge) {
+  c.font = `${size}px Lilita,Fredoka,system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (edge) { c.strokeStyle = edge; c.lineWidth = size * .24; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+  c.fillStyle = fill; c.fillText(s, x, y);
+}
+export function oval(c, x, y, a, b, fill) { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fillStyle = fill; c.fill(); }
+/** The face every Nexivo character wears, about 2r wide. lx and ly (-1 to 1) are where it looks. */
+export function face(c, x, y, r, { lx = 0, ly = 0, mood = 'smile', brow, gap = .36 } = {}) {
+  c.save(); c.translate(x, y); c.scale(r, r); c.lineCap = 'round';
+  for (const k of [-1, 1]) { const px = k * gap + lx * .11, py = ly * .13; oval(c, k * gap, 0, .31, .37, '#fff'); oval(c, px, py, .17, .2, C.ink); dot(c, px - .06, py - .08, .06, '#fff'); if (brow) { c.strokeStyle = C.ink; c.lineWidth = .1; c.beginPath(); c.moveTo(k * (gap - .26), -.32); c.lineTo(k * (gap + .26), -.52); c.stroke(); } }
+  if (mood === 'smile') { c.strokeStyle = C.ink; c.lineWidth = .09; c.beginPath(); c.arc(0, .38, .24, .35, 2.79); c.stroke(); }
+  if (mood === 'open') { c.fillStyle = '#5b1030'; c.beginPath(); c.arc(0, .44, .3, 0, 3.1416); c.closePath(); c.fill(); oval(c, 0, .63, .16, .08, '#ff6f8b'); }
+  if (mood === 'grit') { rr(c, -.26, .45, .52, .2, .05, '#fff'); c.fillStyle = C.ink; for (const t of [-.13, 0, .13]) c.fillRect(t - .012, .45, .024, .2); }
+  c.restore();
 }
 
 /** Small particle system shared by the arcade games. */
@@ -31,16 +42,16 @@ export function sparks() {
   return {
     burst(x, y, color, n = 12, speed = 160) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.283), s = rnd(speed * .3, speed); list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, color }); } },
     step(dt) { for (const p of list) { p.x += p.vx * dt; p.y += p.vy * dt; p.l -= dt * 1.9; } list = list.filter((p) => p.l > 0); },
-    draw(c) { for (const p of list) { c.globalAlpha = p.l; c.fillStyle = p.color; c.fillRect(p.x - 2, p.y - 2, 4, 4); } c.globalAlpha = 1; },
+    draw(c) { for (const p of list) { c.globalAlpha = p.l; dot(c, p.x, p.y, 2 + 3 * p.l, p.color); } c.globalAlpha = 1; },
   };
 }
 
 /**
- * def: { slug, title, w, h, help, options?, noScore?, start(g, option), step?(g, dt), draw(g, c),
+ * def: { slug, title, bg (page colour), ray (sunburst colour, optional), w, h, help, options?, noScore?, start(g, option), step?(g, dt), draw(g, c),
  *        key?(g, key, down), down?/move?/up?(g, x, y), bar?(g, barElement) }
  */
 export function game(def) {
-  const body = document.body;
+  const body = document.body; body.style.setProperty('--game', def.bg); if (def.ray) body.style.setProperty('--ray', def.ray);
   const hud = el('div', { id: 'hud' }, body);
   const stage = el('div', { id: 'stage' }, body);
   const bar = el('div', { id: 'bar' }, body);
@@ -160,7 +171,7 @@ export function game(def) {
   g.score = 0; if (!def.noScore) g.hud('Score', 0);
   fit();
   show(def.title, def.help, 'Start', begin);
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); document.fonts?.load('20px Lilita').then(paint, () => {});
   tell('ready');
   return g;
 }

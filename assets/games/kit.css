@@ -1,35 +1,35 @@
+/* Shared shell of the portal games: score bar, start and end screens. Colours follow docs/design-system.md; --game is set by each game. */
+@font-face{font-family:Lilita;src:url(/fonts/lilita-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;src:url(/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#090b14;color:#eef1f7;font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-body{display:flex;flex-direction:column}
+html,body{height:100%;overflow:hidden;color:#1c1240;font:500 16px/1.45 Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;background:var(--game,#ffcd2b)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#hud{display:flex;align-items:center;gap:16px;padding:6px 10px 6px 14px;min-height:52px;background:#101525;flex:none}
-#hud .v{display:flex;flex-direction:column;line-height:1.15;font-variant-numeric:tabular-nums;font-size:18px;font-weight:800;white-space:nowrap}
-#hud .v small{font-size:11px;font-weight:600;color:#9aa3b8}
+button:focus-visible{outline:3px solid #1c1240;outline-offset:2px}
+#hud{display:flex;align-items:center;gap:20px;padding:6px 8px 6px 18px;min-height:56px;background:#fff;flex:none}
+#hud .v{display:flex;flex-direction:column;line-height:1.1;font:400 21px/1.1 Lilita,Fredoka,system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud .v small{font:600 12.5px/1.2 Fredoka,system-ui;color:#6b6386}
 #hud .sp{flex:1}
-#hud button{width:44px;height:40px;border-radius:10px;background:#212a45;display:grid;place-items:center}
-#hud button:hover{background:#2f3b60}
-#hud svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#hud button{width:44px;height:44px;border-radius:14px;background:#efeaff;display:grid;place-items:center}
+#hud button:hover{background:#dfd6ff}
+#hud button+button{margin-left:-12px}
+#hud svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#stage{background:repeating-conic-gradient(from 0deg at 50% 35%,var(--game) 0 12.8571deg,var(--ray,var(--game)) 12.8571deg 25.7143deg);position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
 canvas{display:block;touch-action:none;outline:0}
-#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;background:#101525;flex:none}
+#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#fff;flex:none;font-weight:600}
 #bar:empty{display:none}
-#bar button{min-width:40px;height:40px;padding:0 12px;border-radius:10px;background:#212a45}
-#bar button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+#bar button{min-width:44px;height:44px;padding:0 15px;border-radius:14px;background:#efeaff}#bar button:hover{background:#dfd6ff}
+#bar button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #1c1240}
 #bar button.sw{padding:0;border-radius:50%}
-#over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(8,10,16,.8);text-align:center;overflow:auto}
+#over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#1c124059;text-align:center;overflow:auto}
 #over[hidden]{display:none}
-#over .box{max-width:420px;display:grid;gap:12px;justify-items:center}
-#over h1{font-size:clamp(22px,6vmin,34px);line-height:1.1;font-weight:900;text-wrap:balance}
-#over p{color:#c3cad9;font-weight:500;text-wrap:balance}
-#over .score{font-size:clamp(34px,11vmin,58px);line-height:1;font-weight:900;color:#7fe9f7;font-variant-numeric:tabular-nums}
-#over .go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-#over .go button{min-height:48px;padding:0 24px;border-radius:12px;background:linear-gradient(100deg,#6d3df0,#b32fd6);color:#fff;font-weight:800}
-#over .go button+button{background:#283046;color:#fff}
-#over .go button:hover{filter:brightness(1.1)}
-@media(max-width:430px){#hud{gap:11px;padding-inline:12px 8px}#hud button+button{margin-left:-4px}}
-@media(max-height:420px){#hud{min-height:44px;padding-block:2px}#over p{font-size:13px}}
-#over h1,#over h2{text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(26px,7vmin,44px)}
-#over{background:radial-gradient(closest-side,#2a1666e6,#090b14e0)}
-#over .go button{min-height:58px;padding:0 34px;font-size:18px;border-radius:18px}
-#over .go button:first-child{box-shadow:0 0 0 7px #8b5cf633,0 0 46px #8b5cf699}
+#over .box{max-width:440px;display:grid;gap:10px;justify-items:center;padding:28px 26px 30px;background:#fff;border-radius:28px;box-shadow:0 8px 0 #1c124059}
+#over h1{font:400 clamp(32px,8vmin,48px)/1 Lilita,Fredoka,system-ui;text-wrap:balance}
+#over p{color:#4d4470;text-wrap:balance}
+#over .score{font:400 clamp(52px,14vmin,80px)/1 Lilita,Fredoka,system-ui;color:#e01e55;font-variant-numeric:tabular-nums}
+#over .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+#over .go button{min-height:54px;padding:0 28px;border-radius:18px;background:#e01e55;box-shadow:0 5px 0 #a10f39;color:#fff;font:400 21px/1 Lilita,Fredoka,system-ui}
+#over .go button+button{background:#5a31e0;box-shadow:0 5px 0 #3b1aa8}
+#over .go button:hover{filter:brightness(1.08)}#over .go button:active{translate:0 4px;box-shadow:0 1px 0 #a10f39}
+@media(max-width:430px){#hud{gap:13px;padding-left:12px}#hud button+button{margin-left:-7px}#over .box{padding:22px 18px 24px}}
+@media(max-height:420px){#hud{min-height:46px;padding-block:1px}#over{padding:8px}#over .box{padding:12px 20px 18px;gap:6px;max-width:560px}#over p{font-size:14px;line-height:1.3}#over .go{margin-top:4px}#over .go button{min-height:46px}}

@@ -1,13 +1,7 @@
-{{- /* Responsive game picture. Args: page, kind (wide, tall, cut), sizes, eager, alt, class. */ -}}
-{{- $kind := .kind | default "wide" -}}{{- $r := partialCached "art.html" (dict "page" .page "kind" $kind) .page.RelPermalink $kind -}}
-{{- $dims := index (dict "wide" (slice 640 400) "tall" (slice 420 560) "cut" (slice 400 400)) $kind -}}
-{{- $spec := index (dict "wide" (slice "400x250" "640x400" "960x600" "1280x800") "tall" (slice "300x400" "450x600" "690x920") "cut" (slice "180x180" "360x360" "640x640")) $kind -}}
-{{- $src := $r }}{{ if and (not $r) (ne $kind "wide") }}{{ $src = partialCached "art.html" (dict "page" .page "kind" "wide") .page.RelPermalink "wide" }}{{ end -}}
+{{- /* Responsive game picture. Args: page, kind (square or wide), sizes, eager, alt, class, phone (use the square picture on phones). */ -}}
+{{- $kind := .kind | default "square" -}}{{- $s := partialCached "srcset.html" (dict "page" .page "kind" $kind) .page.RelPermalink $kind -}}
+{{- $dims := index (dict "square" (slice 400 400) "wide" (slice 960 540)) $kind -}}
 {{- $load := cond (.eager | default false) `loading="eager" fetchpriority="high"` `loading="lazy"` -}}
-{{- $cls := .class | default "" }}{{ if and (eq $kind "cut") (not $r) }}{{ $cls = printf "%s no-cut" $cls }}{{ end -}}
-{{- if $src }}{{ if eq $src.MediaType.SubType "svg" -}}
-<img{{ with $cls }} class="{{ . }}"{{ end }} src="{{ .page.Params.thumbnail }}" alt="{{ .alt | default "" }}" width="{{ index $dims 0 }}" height="{{ index $dims 1 }}" decoding="async" {{ $load | safeHTMLAttr }}>
-{{- else -}}
-{{- $set := slice }}{{ $mid := "" }}{{ range $i, $s := $spec }}{{ $w := int (index (split $s "x") 0) }}{{ if or (eq $i 0) (le $w $src.Width) }}{{ $x := cond (and (eq $kind "cut") (ne $r false)) ($src.Fit (printf "%s webp q84" $s)) ($src.Fill (printf "%s webp q80" $s)) }}{{ $set = $set | append (printf "%s %dw" $x.RelPermalink $w) }}{{ if le $i 1 }}{{ $mid = $x.RelPermalink }}{{ end }}{{ end }}{{ end -}}
-<img{{ with $cls }} class="{{ . }}"{{ end }} src="{{ $mid }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "(max-width: 640px) 46vw, 300px" }}" alt="{{ .alt | default "" }}" width="{{ index $dims 0 }}" height="{{ index $dims 1 }}" decoding="async" {{ $load | safeHTMLAttr }}>
-{{- end }}{{ end -}}
+{{- if .phone }}{{ $t := partialCached "srcset.html" (dict "page" .page "kind" "square") .page.RelPermalink "square" }}<picture{{ with .class }} class="{{ . }}"{{ end }}>{{ with $t.set }}<source media="(max-width: 640px)" srcset="{{ . }}" sizes="100vw">{{ end }}{{ end -}}
+<img{{ if not .phone }}{{ with .class }} class="{{ . }}"{{ end }}{{ end }} src="{{ $s.src }}"{{ with $s.set }} srcset="{{ . }}" sizes="{{ $.sizes | default "(max-width: 640px) 46vw, 260px" }}"{{ end }} alt="{{ .alt | default "" }}" width="{{ index $dims 0 }}" height="{{ index $dims 1 }}" decoding="async" {{ $load | safeHTMLAttr }}>
+{{- if .phone }}</picture>{{ end -}}

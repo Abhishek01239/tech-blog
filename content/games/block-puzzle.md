@@ -16,7 +16,7 @@ keywords:
   - "drag and drop"
   - "relaxing"
 thumbnail: /images/games/block-puzzle.webp
-thumbnailAlt: "Glossy 3D blocks in blue, violet, pink and lime on a dark board, with a golden piece dropping in from above"
+thumbnailAlt: "Colourful toy blocks with faces, one grinning as it drops into a gap"
 source: original
 engine: block-puzzle
 embedUrl: ""

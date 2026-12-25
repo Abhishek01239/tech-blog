@@ -1,8 +1,8 @@
-// Search, menus, rails, favourites, recent games, random picks and the All Games filters.
+// Search, menus, favourites, recent games, random picks and the All Games filters.
+
 import { store, slugOf } from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 let index;
@@ -26,16 +26,15 @@ function search(games, query) {
 }
 
 /* Cards built in the browser */
-const tint = (node, g) => { node.style.setProperty('--c', g.a[0]); node.style.setProperty('--c2', g.a[1] || g.a[0]); return node; };
+const type = (g) => g.n[0].replace(/ Games$/, '');
 function card(g) {
   const n = $('#card-tpl').content.firstElementChild.cloneNode(true), slug = slugOf(g.u);
-  tint(n, g).dataset.slug = slug; $('.card-link', n).href = g.u; $('img', n).src = g.i;
-  $('small', n).textContent = g.n[0]; $('strong', n).textContent = g.t; $('.card-desc', n).textContent = g.s;
+  n.dataset.slug = slug; $('.card-link', n).href = g.u; $('img', n).src = g.i;
+  $('small', n).textContent = type(g); $('strong', n).textContent = g.t; $('.card-desc', n).textContent = g.s;
   const fav = $('.fav', n); fav.dataset.fav = slug; fav.setAttribute('aria-label', `Save ${g.t} to favourites`); paintFav(fav);
   return n;
 }
-const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nx-mark"/></svg>'; // constant markup, never user text
-const empty = (title, text) => { const d = el('div', { className: 'none', innerHTML: MARK }); d.append(el('div', {}, el('strong', { textContent: title }), el('p', { textContent: text }))); return d; };
+const empty = (title, text) => el('div', { className: 'none' }, el('strong', { textContent: title }), el('p', { textContent: text }));
 
 /* Favourites */
 function paintFav(b) { const on = store.favs().includes(b.dataset.fav); b.hidden = false; b.setAttribute('aria-pressed', on); const s = $('span', b); if (s) s.textContent = on ? 'Saved' : 'Favourite'; }
@@ -55,29 +54,20 @@ async function lists(only) {
   const order = (f) => Object.keys(plays).filter((s) => by[s]).sort((a, b) => f(plays[b]) - f(plays[a]));
   for (const box of boxes) {
     if (box.dataset.list === 'most') {
-      order((p) => p.n).slice(0, 5).forEach((s, i) => {
-        const g = by[s], n = plays[s].n, a = tint(el('a', { href: g.u }), g);
-        if (g.x) a.append(el('img', { src: g.x, alt: '', width: 180, height: 180, loading: 'lazy' }));
-        a.append(el('strong', { textContent: g.t }), el('small', { textContent: `Played ${n} ${n === 1 ? 'time' : 'times'}` }));
-        const li = box.children[i]; li.className = ''; $('span', li)?.remove(); $('a', li)?.remove(); li.append(a);
-      });
+      const top = order((p) => p.n).slice(0, 5); if (!top.length) { box.closest('.only-played').remove(); continue; }
+      box.replaceChildren(...top.map((s) => {
+        const g = by[s], n = plays[s].n, art = el('span', { className: 'art' }, el('img', { src: g.i, alt: '', width: 400, height: 400, loading: 'lazy' }));
+        return el('li', {}, el('a', { href: g.u }, art, el('strong', { textContent: g.t }), el('small', { textContent: `Played ${n} ${n === 1 ? 'time' : 'times'}` })));
+      }));
       continue;
     }
     const slugs = (box.dataset.list === 'fav' ? [...store.favs()].reverse().filter((s) => by[s]) : order((p) => p.t)).slice(0, 12);
     box.replaceChildren(...slugs.map((s) => card(by[s])));
-    if (!slugs.length) { if (box.dataset.empty) box.append(empty(box.dataset.list === 'fav' ? 'No favourites yet' : 'Ready when you are', box.dataset.empty)); else box.closest('.only-played')?.remove(); }
+    if (!slugs.length) { if (box.dataset.empty) box.append(empty(box.dataset.list === 'fav' ? 'No favourites yet' : 'Nothing played yet', box.dataset.empty)); else box.closest('.only-played')?.remove(); }
   }
 }
-lists().then(() => $$('[data-rail]').forEach(rail));
+lists();
 $('[data-forget]')?.addEventListener('click', () => { if (confirm('Clear your recent games, favourites and most played list on this device? Best scores are kept.')) { store.forget(); location.reload(); } });
-
-/* Rail arrows appear only when a row really scrolls */
-function rail(a) {
-  const r = document.getElementById(a.dataset.rail); if (!r || a.dataset.on) return; a.dataset.on = 1;
-  const [back, next] = $$('button', a), go = (d) => r.scrollBy({ left: d * r.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
-  const paint = () => { const max = r.scrollWidth - r.clientWidth; a.hidden = max < 8; back.disabled = r.scrollLeft < 8; next.disabled = r.scrollLeft > max - 8; };
-  back.onclick = () => go(-1); next.onclick = () => go(1); r.addEventListener('scroll', paint, { passive: true }); new ResizeObserver(paint).observe(r); paint();
-}
 
 /* Random game, avoiding what was played last */
 document.addEventListener('click', async (e) => {
@@ -104,16 +94,16 @@ document.addEventListener('keydown', (e) => {
 let active = -1, seq = 0;
 async function suggest() {
   const q = input.value.trim(), mine = ++seq; clear.hidden = !q; none.hidden = true; active = -1; input.removeAttribute('aria-activedescendant');
-  const wait = setTimeout(() => { if (mine === seq) box.replaceChildren(...[1, 2, 3].map(() => el('span', { className: 'skel card-art', style: 'position:static' }))); }, 120);
+  const wait = setTimeout(() => { if (mine === seq) box.replaceChildren(...[1, 2, 3].map(() => el('span', { className: 'skel' }))); }, 120);
   let games;
   try { games = await load(); } catch { clearTimeout(wait); if (mine === seq) { box.replaceChildren(); status.textContent = 'Suggestions are unavailable right now. Press Enter to open all games.'; } return; }
   clearTimeout(wait); if (mine !== seq) return;
   const plays = store.plays(), recent = games.filter((g) => plays[slugOf(g.u)]).sort((a, b) => plays[slugOf(b.u)].t - plays[slugOf(a.u)].t);
   const found = q ? search(games, q).slice(0, 6) : (recent.length ? recent : games.filter((g) => g.p)).slice(0, 3);
-  status.textContent = q ? (found.length ? `${found.length} ${found.length === 1 ? 'game' : 'games'} found` : `No games match "${q}"`) : recent.length ? 'Jump back in' : 'Good places to start';
+  status.textContent = q ? (found.length ? `${found.length} ${found.length === 1 ? 'game' : 'games'} found` : `No games match "${q}"`) : recent.length ? 'Played recently' : 'Popular games';
   box.replaceChildren(...found.map((g, i) => {
-    const a = tint(el('a', { href: g.u, id: `s${i}` }), g); a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
-    a.append(el('img', { src: g.i, alt: '', width: 112, height: 70 }), el('span', {}, el('strong', { textContent: g.t }), el('small', { textContent: g.n.join(', ') }))); return a;
+    const a = el('a', { href: g.u, id: `s${i}` }); a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
+    a.append(el('img', { src: g.i, alt: '', width: 72, height: 72 }), el('span', {}, el('strong', { textContent: g.t }), el('small', { textContent: g.n.map((n) => n.replace(/ Games$/, '')).join(', ') }))); return a;
   }));
   none.hidden = found.length > 0; input.setAttribute('aria-expanded', found.length > 0);
 }
@@ -128,39 +118,8 @@ input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && items[active]) { e.preventDefault(); location.href = items[active].href; }
 });
 
-/* Hero: choose what the portal shows, and a little depth on pointer move */
-const hero = $('[data-hero]');
-if (hero) {
-  const cards = $$('.show-card', hero), picks = $$('.picker button', hero), sets = ['.portal-art img', '.portal-pop img'].map((s) => $$(s, hero));
-  picks.forEach((b, i) => b.addEventListener('click', () => {
-    picks.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); cards.forEach((x, k) => { x.hidden = k !== i; });
-    sets.forEach((l) => l.forEach((x, k) => { x.loading = k === i ? 'eager' : x.loading; x.classList.toggle('on', k === i); }));
-    hero.classList.add('live'); hero.style.cssText = cards[i].style.cssText; $('[data-hero-play]', hero).setAttribute('href', $('.show-play', cards[i]).getAttribute('href'));
-  }));
-  if (!calm && matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', (e) => { hero.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2); hero.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2); }, { passive: true });
-}
-
-/* Reel: spins the strip and lands on a random game */
-const reel = $('[data-reel]');
-if (reel) {
-  const strip = $('.reel-strip', reel), base = [...strip.children], spin = $('[data-spin]', reel), play = $('[data-reel-play]', reel), STEP = 216;
-  let at = 0;
-  const copies = (n) => { while (strip.children.length < n) base.forEach((x) => strip.append(x.cloneNode(true))); };
-  copies(base.length + 1); strip.prepend(...base.slice(-2).map((x) => x.cloneNode(true))); const shift = Math.min(2, base.length);
-  const place = (i) => `translateX(${-100 - (i + shift) * STEP}px)`; strip.style.transform = place(0);
-  spin.addEventListener('click', (e) => {
-    e.preventDefault(); if (spin.dataset.busy) return; spin.dataset.busy = 1;
-    let pick; do pick = Math.floor(Math.random() * base.length); while (pick === at % base.length && base.length > 1);
-    const from = at % base.length, to = from + base.length * 2 + ((pick - from + base.length) % base.length); copies(to + 6);
-    $$('img', strip).forEach((x) => { x.loading = 'eager'; });
-    const land = () => { at = pick; strip.style.transform = place(pick); const d = base[pick].dataset; $('[data-reel-text]', reel).replaceChildren(el('strong', { textContent: `${d.t}. ` }), d.s); play.href = `${d.u}#play`; $('span', play).textContent = `Play ${d.t}`; play.hidden = false; $('span', spin).textContent = 'Spin again'; delete spin.dataset.busy; };
-    if (calm) land(); else strip.animate([{ transform: place(from) }, { transform: place(to) }], { duration: 2400, easing: 'cubic-bezier(.12,.75,.16,1)' }).finished.then(land);
-  });
-  $('[data-reel-text]', reel).setAttribute('aria-live', 'polite');
-}
-
 /* The clicked card's picture grows into the game page */
-document.addEventListener('click', (e) => { const art = e.target.closest('.card-link')?.querySelector('img'); if (art) { $$('[style*=view-transition-name]').forEach((x) => { x.style.viewTransitionName = ''; }); if (!$('.poster-bg')) art.style.viewTransitionName = 'game-art'; } });
+document.addEventListener('click', (e) => { const art = e.target.closest('.card-link,.tile,.feature-art')?.querySelector('img'); if (art) { $$('[style*=view-transition-name]').forEach((x) => { x.style.viewTransitionName = ''; }); if (!$('.poster-bg')) art.style.viewTransitionName = 'game-art'; } });
 
 /* All Games: filters and load more */
 const filters = $('#filters');

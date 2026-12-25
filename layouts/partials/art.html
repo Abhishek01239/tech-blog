@@ -1,7 +1,6 @@
 {{- /* Returns one of a game's pictures as a resource, or false.
-       kind: wide (the thumbnail), tall (NAME-tall.webp) or cut (NAME-cut.webp, transparent).
-       Without a tall picture the thumbnail is cropped; without a cut-out callers show the thumbnail. */ -}}
+       kind: square (the thumbnail) or wide (NAME-wide.webp). */ -}}
 {{- $src := strings.TrimPrefix "/" .page.Params.thumbnail -}}{{- $r := false -}}
-{{- if eq .kind "wide" }}{{ $r = resources.Get $src }}{{ if not $r }}{{ errorf "%s: thumbnail %q was not found in static/images/" .page.File.Path $src }}{{ end }}
+{{- if eq .kind "square" }}{{ $r = resources.Get $src }}{{ if not $r }}{{ errorf "%s: thumbnail %q was not found in static/images/" .page.File.Path $src }}{{ end }}
 {{- else }}{{ with resources.Get (printf "%s-%s.webp" (strings.TrimSuffix (path.Ext $src) $src) .kind) }}{{ $r = . }}{{ end }}{{ end -}}
 {{- return $r -}}

@@ -1,4 +1,4 @@
-import { game, C, rnd, clamp, dot, rr, text, sparks } from './kit.js';
+import { game, C, rnd, clamp, dot, rr, text, face, sparks } from './kit.js';
 const W = 480, H = 640, G = 1150, R = 23, RIM = 46;
 let ball, hoop, aim, misses, streak, fx, trail, flash, made;
 
@@ -10,7 +10,7 @@ function bounce(px, py, r, g) {
   ball.x = px + nx * (R + r); ball.y = py + ny * (R + r); if (dotp < 0) { ball.vx -= 1.62 * dotp * nx; ball.vy -= 1.62 * dotp * ny; ball.touched = true; g.beep(170, .05, 'square', .04); }
 }
 game({
-  slug: 'hoop-shot', title: 'Hoop Shot', w: W, h: H, help: 'Pull back from the ball and let go to shoot, like a slingshot. Keyboard: left and right aim, up and down set power, Space shoots. Three misses end the run.',
+  slug: 'hoop-shot', title: 'Hoop Shot', bg: '#25cdee', ray: '#4fdcf6', w: W, h: H, help: 'Pull back from the ball and let go to shoot, like a slingshot. Keyboard: left and right aim, up and down set power, Space shoots. Three misses end the run.',
   peek: () => ({ ball, hoop, aim, misses, made }),
   start(g) { hoop = { x: W / 2, y: 210, dir: 1 }; misses = 0; streak = 0; made = 0; fx = sparks(); flash = null; reset(); g.hud('Misses', '0 / 3'); },
   down(g, x, y) { if (!ball.fly) aim = { ...aim, on: true, sx: x, sy: y, moved: false }; },
@@ -27,7 +27,7 @@ game({
       if (ball.x < R || ball.x > W - R) { ball.x = clamp(ball.x, R, W - R); ball.vx *= -.75; }
       if (ball.vy > -200) { bounce(hoop.x - RIM, hoop.y, 5, g); bounce(hoop.x + RIM, hoop.y, 5, g); }
       if (!ball.scored && py < hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < RIM - 8) {
-        ball.scored = true; made++; streak++; const clean = !ball.touched, pts = (clean ? 3 : 2) * Math.min(5, streak); g.add(pts); flash = { t: 1.1, s: clean ? `Clean! +${pts}` : `+${pts}` }; fx.burst(hoop.x, hoop.y + 20, clean ? C.lime : C.amber, 24); g.beep(520, .25, 'triangle', .09, 1040); g.hud('Streak', streak);
+        ball.scored = true; made++; streak++; const clean = !ball.touched, pts = (clean ? 3 : 2) * Math.min(5, streak); g.add(pts); flash = { t: 1.1, s: clean ? `Clean! +${pts}` : `+${pts}` }; fx.burst(hoop.x, hoop.y + 20, clean ? C.pink : C.amber, 24); g.beep(520, .25, 'triangle', .09, 1040); g.hud('Streak', streak);
       }
     }
     trail.push([ball.x, ball.y]); if (trail.length > 12) trail.shift();
@@ -36,16 +36,17 @@ game({
     }
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#10172b'); c.fillStyle = '#1b2544'; for (let i = 0; i < 9; i++) c.fillRect(i * 60 - 10, 0, 2, H); rr(c, 0, H - 58, W, 58, 0, '#3a2a35'); c.fillStyle = '#5a3f49'; c.fillRect(0, H - 58, W, 4);
-    c.strokeStyle = '#e8edff'; c.lineWidth = 5; c.beginPath(); c.roundRect(hoop.x - 82, hoop.y - 118, 164, 108, 10); c.fillStyle = '#ffffff12'; c.fill(); c.stroke(); c.strokeRect(hoop.x - 30, hoop.y - 66, 60, 44);
-    if (!ball.fly) { let [vx, vy] = velocity(), x = ball.x, y = ball.y; for (let i = 0; i < 15; i++) { for (let j = 0; j < 3; j++) { vy += G * .014; x += vx * .014; y += vy * .014; } if (x < 0 || x > W) break; c.globalAlpha = 1 - i / 16; dot(c, x, y, 4.5, C.lime); } c.globalAlpha = 1; }
-    trail.forEach(([x, y], i) => { c.globalAlpha = i / 40; dot(c, x, y, R * i / 13, C.amber); }); c.globalAlpha = 1;
+    rr(c, 8, H - 58, W - 16, 52, 20, '#d8650a'); rr(c, 8, H - 58, W - 16, 45, 20, C.orange);
+    rr(c, hoop.x - 86, hoop.y - 122, 172, 116, 16, C.ink); rr(c, hoop.x - 81, hoop.y - 117, 162, 106, 12, '#fff'); c.strokeStyle = C.coral; c.lineWidth = 6; c.lineJoin = 'round'; c.strokeRect(hoop.x - 30, hoop.y - 68, 60, 46);
+    if (!ball.fly) { let [vx, vy] = velocity(), x = ball.x, y = ball.y; for (let i = 0; i < 15; i++) { for (let j = 0; j < 3; j++) { vy += G * .014; x += vx * .014; y += vy * .014; } if (x < 0 || x > W) break; c.globalAlpha = 1 - i / 16; dot(c, x, y, 7, '#fff'); dot(c, x, y, 4.5, C.pink); } c.globalAlpha = 1; }
+    trail.forEach(([x, y], i) => { c.globalAlpha = i / 30; dot(c, x, y, R * i / 13, '#fff'); }); c.globalAlpha = 1;
     const front = ball.fly && ball.vy > 0 && ball.y > hoop.y - 30;
-    const net = () => { c.strokeStyle = '#ffffffb0'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 5; i++) { const a = -RIM + i * RIM * .4; c.moveTo(hoop.x + a, hoop.y); c.lineTo(hoop.x + a * .55, hoop.y + 54); } for (const q of [.35, .7]) { c.moveTo(hoop.x - RIM * (1 - q * .45), hoop.y + 54 * q); c.lineTo(hoop.x + RIM * (1 - q * .45), hoop.y + 54 * q); } c.stroke(); c.strokeStyle = C.coral; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(hoop.x - RIM, hoop.y); c.lineTo(hoop.x + RIM, hoop.y); c.stroke(); };
+    const net = () => { c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= 5; i++) { const a = -RIM + i * RIM * .4; c.moveTo(hoop.x + a, hoop.y); c.lineTo(hoop.x + a * .55, hoop.y + 54); } for (const q of [.35, .7]) { c.moveTo(hoop.x - RIM * (1 - q * .45), hoop.y + 54 * q); c.lineTo(hoop.x + RIM * (1 - q * .45), hoop.y + 54 * q); } c.stroke(); c.strokeStyle = C.coral; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(hoop.x - RIM, hoop.y); c.lineTo(hoop.x + RIM, hoop.y); c.stroke(); };
     if (!front) net();
-    c.save(); c.translate(ball.x, ball.y); c.rotate(ball.spin); dot(c, 0, 0, R, '#ff9142'); c.strokeStyle = '#4b2410'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, R - 1, 0, 7); c.moveTo(-R, 0); c.lineTo(R, 0); c.moveTo(0, -R); c.lineTo(0, R); c.stroke(); c.beginPath(); c.arc(-R * 1.1, 0, R * .95, -.75, .75); c.stroke(); c.beginPath(); c.arc(R * 1.1, 0, R * .95, 2.39, 3.89); c.stroke(); c.restore();
+    c.save(); c.translate(ball.x, ball.y); c.save(); c.rotate(ball.spin); dot(c, 0, 0, R + 1, '#ff8a1f'); c.strokeStyle = '#5a2a10'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-R, 0); c.lineTo(R, 0); c.moveTo(0, -R); c.lineTo(0, R); c.stroke(); c.beginPath(); c.arc(-R * 1.1, 0, R * .95, -.75, .75); c.stroke(); c.beginPath(); c.arc(R * 1.1, 0, R * .95, 2.39, 3.89); c.stroke(); c.restore();
+    const lx = clamp((hoop.x - ball.x) / 120, -1, 1); face(c, 0, -3, R * 1.05, { lx, ly: ball.y > hoop.y ? -1 : 1, mood: ball.fly ? 'open' : 'smile' }); c.restore();
     if (front) net();
-    if (!ball.fly) { rr(c, W / 2 - 80, H - 32, 160, 10, 5, '#0a0c12'); rr(c, W / 2 - 80, H - 32, 160 * aim.p, 10, 5, C.lime); }
-    fx.draw(c); if (flash) { c.globalAlpha = Math.min(1, flash.t * 2); text(c, flash.s, W / 2, 330, 40); c.globalAlpha = 1; }
+    if (!ball.fly) { rr(c, W / 2 - 84, H - 47, 168, 20, 10, '#fff'); rr(c, W / 2 - 80, H - 43, Math.max(12, 160 * aim.p), 12, 6, C.pink); }
+    fx.draw(c); if (flash) { c.globalAlpha = Math.min(1, flash.t * 2); text(c, flash.s, W / 2, 330, 52, '#fff', C.ink); c.globalAlpha = 1; }
   },
 });
