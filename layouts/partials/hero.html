@@ -1,0 +1,13 @@
+{{- /* Cinematic banner for one game. Args: page, line (small heading above, optional), from, level, eager, class, more (second link text). */ -}}
+{{- $p := .page -}}
+<section class="{{ .class | default "hero" }}">
+  {{ partial "thumb.html" (dict "page" $p "kind" "feature" "phone" true "class" "hero-art" "sizes" "100vw" "eager" .eager "alt" $p.Params.thumbnailAlt) }}
+  <div class="wrap hero-in">
+    {{ with .line }}<h1>{{ . }}</h1>{{ end }}
+    <div class="hero-copy">{{ with .from }}<p class="from">{{ . }}</p>{{ end }}
+      <span class="title" role="heading" aria-level="{{ .level | default 2 }}">{{ $p.Title }}</span>
+      <p>{{ $p.Params.pitch | default $p.Params.summary }}</p>
+      <div class="row"><a class="btn" href="{{ $p.RelPermalink }}#play">{{ partial "icon.html" "play" }}Play now</a><a class="btn btn-line" href="{{ $p.RelPermalink }}">About the game</a></div>
+    </div>
+  </div>
+</section>

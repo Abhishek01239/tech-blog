@@ -62,7 +62,7 @@ collections:
           - { label: Girls Games, value: girls-games }
           - { label: Educational Games, value: educational-games }
       - { name: keywords, label: Search words, widget: list, required: false, hint: "Extra words people might search for, separated by commas." }
-      - { name: thumbnail, label: Thumbnail, widget: image, hint: "Landscape 16:10, at least 1280 by 800 pixels. Optional extras: NAME-tall.webp (3:4) and NAME-cut.webp (transparent square) next to it. Only artwork you have the right to use." }
+      - { name: thumbnail, label: Thumbnail, widget: image, hint: "Landscape 16:10, at least 1600 by 1000 pixels. Optional extras next to it: NAME-tall.webp (3:4) and NAME-feature.webp (2:1, for the main banner). Only artwork you have the right to use." }
       - { name: thumbnailAlt, label: Thumbnail description, widget: string, hint: "What the picture shows, for people who cannot see it." }
       - { name: source, label: Source, widget: select, default: embed, options: [{ label: Embedded from a publisher, value: embed }, { label: Original Nexivo game, value: original }] }
       - { name: engine, label: Original game file, widget: string, required: false, hint: "Original games only: the file name in assets/games without .js" }
@@ -121,7 +121,7 @@ collections:
           - { label: Girls Games, value: girls-games }
           - { label: Educational Games, value: educational-games }
       - { name: keywords, label: Search words, widget: list, required: false, hint: "Extra words people might search for, separated by commas." }
-      - { name: thumbnail, label: Thumbnail, widget: image, hint: "Landscape 16:10, at least 1280 by 800 pixels. Optional extras: NAME-tall.webp (3:4) and NAME-cut.webp (transparent square) next to it. Only artwork you have the right to use." }
+      - { name: thumbnail, label: Thumbnail, widget: image, hint: "Landscape 16:10, at least 1600 by 1000 pixels. Optional extras next to it: NAME-tall.webp (3:4) and NAME-feature.webp (2:1, for the main banner). Only artwork you have the right to use." }
       - { name: thumbnailAlt, label: Thumbnail description, widget: string, hint: "What the picture shows, for people who cannot see it." }
       - { name: source, label: Source, widget: select, default: embed, options: [{ label: Embedded from a publisher, value: embed }, { label: Original Nexivo game, value: original }] }
       - { name: engine, label: Original game file, widget: string, required: false, hint: "Original games only: the file name in assets/games without .js" }

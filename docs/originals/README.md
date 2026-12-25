@@ -227,7 +227,7 @@ in [originality.md](originality.md).
 2. Page in `content/originals/<slug>.md`; copy `shadow-shift.md`. The page
    address is `/originals/<slug>/`, and the homepage, landing page, search and
    categories pick it up.
-3. Pictures: `static/images/games/<slug>.webp` with `-tall` and `-cut`, and room
+3. Pictures: `static/images/games/<slug>.webp` with `-tall` and `-feature`, and room
    pictures in `static/images/originals/`. Run `node tests/og.mjs`.
 4. A scripted player and a test file in `tests/`, added to `npm test`.
 5. A line in `docs/game-licenses.md` and a report in `originality.md`.

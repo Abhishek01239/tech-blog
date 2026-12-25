@@ -16,7 +16,7 @@ keywords:
   - "speed"
   - "road"
 thumbnail: /images/games/neon-racer.webp
-thumbnailAlt: "An orange sports car with glowing cyan wheels on a neon track in front of a setting sun"
+thumbnailAlt: "A dark red coupe on a wet motorway at dusk, its tail lights reflected in the road"
 source: original
 engine: neon-racer
 embedUrl: ""

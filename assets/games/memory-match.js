@@ -1,6 +1,6 @@
 import { game, C, shuffle, clamp, rr, text } from './kit.js';
 const W = 480, H = 600, LEVELS = [[3, 4], [4, 4], [4, 5], [5, 6]];
-const COL = [C.lime, C.cyan, C.coral, C.amber, C.violet, C.green, '#ff8ad4', '#7aa7ff', '#f4f6fb', '#ff9d5c', '#69f0e0', '#d6ff9c', '#ffd98a', '#c9b8ff', '#ff7c5c'];
+const COL = ['#c2341f', '#1f6f5c', '#23507a', '#c47a12', '#6b3f7d', '#2b2d30', '#b0336b', '#3b7a2e', '#8a4b22', '#0f7f8c', '#a3231f', '#4a5a1f', '#94600d', '#4b4f9c', '#7a2f2a'];
 let cards, cols, rows, level, moves, open, wait, streak, cur, size, ox, oy, note;
 
 /** Fifteen simple original symbols, each drawn in a -1..1 box. */
@@ -49,12 +49,12 @@ game({
     for (const k of cards) k.f = clamp(k.f + (k.up ? 1 : -1) * dt * 6, 0, 1);
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#0e121c');
+    rr(c, 0, 0, W, H, 0, '#10231d');
     cards.forEach((k, i) => {
       const x = ox + (i % cols + .5) * size, y = oy + (Math.floor(i / cols) + .5) * size, s = size - 10, turn = Math.abs(1 - k.f * 2);
       c.save(); c.translate(x, y); c.scale(Math.max(.03, turn), 1);
-      if (k.f > .5) { c.globalAlpha = k.done ? .5 : 1; rr(c, -s / 2, -s / 2, s, s, 14, '#212a3f'); c.scale(s * .3, s * .3); c.beginPath(); SYMBOL[k.id](c); c.closePath(); c.fillStyle = COL[k.id]; c.fill('evenodd'); } else {
-        rr(c, -s / 2, -s / 2, s, s, 14, '#2c3a63'); rr(c, -s / 2 + 6, -s / 2 + 6, s - 12, s - 12, 9, '#24305380'); c.strokeStyle = '#6f86c9'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-s * .12, s * .15); c.lineTo(-s * .12, -s * .15); c.lineTo(s * .12, s * .15); c.lineTo(s * .12, -s * .15); c.stroke();
+      if (k.f > .5) { c.globalAlpha = k.done ? .5 : 1; rr(c, -s / 2, -s / 2, s, s, 14, '#f2efe9'); c.scale(s * .3, s * .3); c.beginPath(); SYMBOL[k.id](c); c.closePath(); c.fillStyle = COL[k.id]; c.fill('evenodd'); } else {
+        rr(c, -s / 2, -s / 2, s, s, 14, '#a8372a'); rr(c, -s / 2 + 6, -s / 2 + 6, s - 12, s - 12, 9, '#00000026'); c.strokeStyle = '#f0c9a8'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-s * .12, s * .15); c.lineTo(-s * .12, -s * .15); c.lineTo(s * .12, s * .15); c.lineTo(s * .12, -s * .15); c.stroke();
       }
       c.restore();
       if (cur && cur[1] * cols + cur[0] === i) { c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.roundRect(x - s / 2 - 2, y - s / 2 - 2, s + 4, s + 4, 15); c.stroke(); }

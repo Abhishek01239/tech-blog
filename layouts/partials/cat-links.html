@@ -1,0 +1,2 @@
+{{- /* Category names with the number of games in each. */ -}}
+{{- range partialCached "categories.html" . }}<a class="cat-tile" href="{{ .RelPermalink }}">{{ strings.TrimSuffix " Games" .Title }}<small aria-label="{{ len .Pages }} {{ cond (eq (len .Pages) 1) "game" "games" }}">{{ len .Pages }}</small></a>{{ end -}}

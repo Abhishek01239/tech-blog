@@ -1,8 +1,12 @@
 {{ define "main" }}
 <div class="wrap page">
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
-  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
-  <div class="worlds">{{ range partialCached "categories.html" . }}{{ $l := .Pages.ByDate.Reverse }}{{ $lead := index $l 0 }}{{ $k := .File.ContentBaseName }}{{ range $l }}{{ if eq (index .Params.categories 0) $k }}{{ $lead = . }}{{ end }}{{ end }}
-    <a class="world p-{{ .Params.pattern | default "rings" }}" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}"><span class="chero-fx"></span><span class="world-txt"><strong role="heading" aria-level="2">{{ .Title }}</strong><span>{{ .Params.intro }}</span><small>{{ len $l }} {{ cond (eq (len $l) 1) "game" "games" }}</small></span>{{ partial "thumb.html" (dict "page" $lead "kind" "cut" "sizes" "190px") }}</a>{{ end }}</div>
+  <div class="page-head"><div><h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p></div></div>
+  <div class="worlds">
+    {{- /* Each row shows a game no earlier row has shown, while there are enough games. */ -}}
+    {{- $used := newScratch }}{{ $used.Set "l" slice }}
+    {{- range partialCached "categories.html" . }}{{ $lead := partial "cat-lead.html" . }}{{ if in ($used.Get "l") $lead.RelPermalink }}{{ range .Pages.ByDate.Reverse }}{{ if not (in ($used.Get "l") .RelPermalink) }}{{ $lead = . }}{{ break }}{{ end }}{{ end }}{{ end }}{{ $used.Set "l" ($used.Get "l" | append $lead.RelPermalink) }}
+    <a class="world" href="{{ .RelPermalink }}"><span class="art">{{ partial "thumb.html" (dict "page" $lead "sizes" "232px") }}</span><strong role="heading" aria-level="2">{{ strings.TrimSuffix " Games" .Title }}</strong><span>{{ .Params.intro }}</span><small>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "game" "games" }}</small></a>{{ end }}
+  </div>
 </div>
 {{ end }}

@@ -43,7 +43,7 @@ game({
     shots = shots.filter(live); foes = foes.filter((f) => !f.dead); bolts = bolts.filter(live); drops = drops.filter(live);
   },
   draw(g, c) {
-    rr(c, 0, 0, W, H, 0, '#0a0d18'); if (shake > 0) c.translate(irnd(-5, 5), irnd(-5, 5));
+    rr(c, 0, 0, W, H, 0, '#0b0b0d'); if (shake > 0) c.translate(irnd(-5, 5), irnd(-5, 5));
     for (const s of stars) { c.globalAlpha = s.z * .8; c.fillStyle = '#b9c8ff'; c.fillRect(s.x, s.y, 2 * s.z, 5 * s.z); } c.globalAlpha = 1;
     for (const s of shots) rr(c, s.x - 2.5, s.y - 9, 5, 18, 3, C.lime);
     for (const b of bolts) { dot(c, b.x, b.y, 9, 'rgba(255,185,56,.25)'); dot(c, b.x, b.y, 5, C.amber); }
@@ -53,11 +53,11 @@ game({
       if (f.type === 'drone') { c.moveTo(0, 18); c.lineTo(17, -8); c.lineTo(7, -13); c.lineTo(0, -5); c.lineTo(-7, -13); c.lineTo(-17, -8); }
       else if (f.type === 'weaver') { c.rotate(f.a); for (let i = 0; i < 8; i++) { const r = i % 2 ? 7 : 17, a = i * .785; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } }
       else for (let i = 0; i < 6; i++) c.lineTo(Math.cos(i * 1.047) * 27, Math.sin(i * 1.047) * 27);
-      c.closePath(); c.fill(); dot(c, 0, 0, f.type === 'tank' ? 10 : 4.5, '#0a0d18'); if (f.type === 'tank') dot(c, 0, 0, 5, C.coral); c.restore();
+      c.closePath(); c.fill(); dot(c, 0, 0, f.type === 'tank' ? 10 : 4.5, '#0b0b0d'); if (f.type === 'tank') dot(c, 0, 0, 5, C.coral); c.restore();
     }
     if (ship.lives > 0 && (ship.safe <= 0 || Math.floor(g.t * 12) % 2)) {
       const { x, y } = ship; c.fillStyle = C.amber; c.beginPath(); c.moveTo(x - 6, y + 14); c.lineTo(x, y + 26 + Math.sin(g.t * 40) * 5); c.lineTo(x + 6, y + 14); c.fill();
-      c.fillStyle = C.cyan; c.beginPath(); c.moveTo(x, y - 24); c.lineTo(x + 9, y + 2); c.lineTo(x + 23, y + 15); c.lineTo(x, y + 11); c.lineTo(x - 23, y + 15); c.lineTo(x - 9, y + 2); c.closePath(); c.fill(); dot(c, x, y - 3, 4, '#0a0d18');
+      c.fillStyle = C.cyan; c.beginPath(); c.moveTo(x, y - 24); c.lineTo(x + 9, y + 2); c.lineTo(x + 23, y + 15); c.lineTo(x, y + 11); c.lineTo(x - 23, y + 15); c.lineTo(x - 9, y + 2); c.closePath(); c.fill(); dot(c, x, y - 3, 4, '#0b0b0d');
     }
     fx.draw(c); if (banner > 0) { c.globalAlpha = Math.min(1, banner); text(c, `Wave ${wave}`, W / 2, H * .38, 44); c.globalAlpha = 1; }
     if (power > 0) rr(c, 16, H - 14, (W - 32) * power / 8, 5, 3, C.cyan);

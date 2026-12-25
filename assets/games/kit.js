@@ -1,6 +1,6 @@
 // Nexivo game kit: canvas sizing, loop, input, HUD, overlays, sound and best scores.
 // Every original Nexivo game is one file that calls game({...}) from here.
-export const C = { bg: '#0a0c12', panel: '#161b29', line: '#262d40', lime: '#c8ff3e', cyan: '#3fe0ff', coral: '#ff5d73', amber: '#ffb938', violet: '#a487ff', green: '#3ee08f', white: '#eef1f7', dim: '#8b94aa' };
+export const C = { bg: '#0f1011', panel: '#1b1c1f', line: '#2f3135', lime: '#c9dd63', cyan: '#74c8d8', coral: '#f0593a', amber: '#f0b24a', violet: '#ab93d6', green: '#62c48a', white: '#f2efe9', dim: '#9b988f' };
 export const rnd = (a, b) => a + Math.random() * (b - a);
 export const irnd = (a, b) => Math.floor(rnd(a, b + 1));
 export const pick = (l) => l[Math.floor(Math.random() * l.length)];
