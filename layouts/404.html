@@ -1,11 +1,6 @@
 {{ define "main" }}
-<section class="container nx-404">
-    <span class="eyebrow">404</span>
-    <h1>Page not found</h1>
-    <p>
-        The page you were looking for has moved or no longer exists. The tech blog that used to live here was retired on 10 December 2026, when Nexivo became a wallpaper site. Try the homepage, or browse the wallpaper collections.
-    </p>
-    <a class="btn btn-outline" href="/">Back to home</a>
-    <a class="btn btn-outline" href="/wallpapers/">All collections</a>
-</section>
+<section class="wrap page nf"><h1>This level doesn't exist</h1>
+<p>The page you asked for has moved or been removed. Nexivo used to publish wallpapers, and those pages were retired when the site became a games portal in December 2026.</p>
+<div class="row"><a class="btn" href="/games/">Browse all games</a><a class="btn btn-ghost" href="/">Go to the homepage</a></div></section>
+<section class="wrap sec"><h2>Play one of these instead</h2><div class="grid">{{ range first 4 (where (partial "games.html" .) "Params.popular" true) }}{{ partial "card.html" . }}{{ end }}</div></section>
 {{ end }}

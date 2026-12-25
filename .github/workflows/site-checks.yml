@@ -1,6 +1,6 @@
 # Builds the site exactly like Vercel does, then checks it.
 # Fails only on real errors (broken internal links, missing images, bad front
-# matter, a wallpaper post without its AI disclosure, mismatched Hugo versions).
+# matter, a game without its files or licence record, mismatched Hugo versions).
 # Warnings are shown on the run's summary page but never block a push.
 name: Site checks
 

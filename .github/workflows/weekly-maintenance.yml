@@ -1,5 +1,5 @@
 # Weekly repository maintenance. Reads the repo and writes reports only;
-# it never creates, edits or publishes wallpapers or posts.
+# it never creates, edits or publishes games or posts.
 name: Weekly maintenance
 
 on:

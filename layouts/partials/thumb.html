@@ -1,0 +1,12 @@
+{{- /* Game thumbnail. SVG is served as is; JPG/PNG uploads become responsive WebP.
+       Args: page, sizes, eager, alt (set to "" when the title sits next to it) */ -}}
+{{- $src := .page.Params.thumbnail -}}{{- $alt := .alt | default "" -}}
+{{- $r := resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- if not $r }}{{ errorf "%s: thumbnail %q was not found in static/images/" .page.File.Path $src }}{{ end -}}
+{{- $load := cond (.eager | default false) `loading="eager" fetchpriority="high"` `loading="lazy"` -}}
+{{- if or (not $r) (eq $r.MediaType.SubType "svg") -}}
+<img src="{{ $src }}" alt="{{ $alt }}" width="640" height="400" decoding="async" {{ $load | safeHTMLAttr }}>
+{{- else -}}
+{{- $a := $r.Fill "320x200 webp q80" }}{{ $b := $r.Fill "640x400 webp q80" }}{{ $c := $r.Fill "960x600 webp q80" -}}
+<img src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 320w, {{ $b.RelPermalink }} 640w, {{ $c.RelPermalink }} 960w" sizes="{{ .sizes | default "(max-width: 600px) 46vw, 300px" }}" alt="{{ $alt }}" width="640" height="400" decoding="async" {{ $load | safeHTMLAttr }}>
+{{- end -}}

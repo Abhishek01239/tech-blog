@@ -1,0 +1,153 @@
+{{ define "main" }}
+{{ $collections := where .Site.RegularPages "Section" "wallpapers" }}
+{{ $walls := partial "wp-collect.html" (dict "pages" $collections) }}
+{{ $mosaic := first 6 $walls }}
+{{ $desk := partial "wp-gather.html" (dict "device" "desktop") }}{{ $phones := partial "wp-gather.html" (dict "device" "phone") }}
+
+{{/* ============ HERO: text + drifting mosaic of real wallpapers (CSS only) ============ */}}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">2 new wallpapers daily · no sign-up</span>
+            <h1>Wallpapers worth<br><span class="outline">staring at.</span></h1>
+            <p class="hero-desc">Two original AI-generated desktop wallpapers every day, checked before publishing, with honest 4K notes and practical setup guides. Tap download, set it, done.</p>
+            <div class="hero-cta">
+                <a href="/phone/" class="btn" data-door-cta="phone">📱 Phone wallpapers</a>
+                <a href="/desktop/" class="btn btn-ghost" data-door-cta="desktop">💻 Laptop wallpapers</a>
+            </div>
+            <ul class="hero-stats" aria-label="About Nexivo">
+                <li><strong>{{ add (len $desk) (len $phones) }}</strong><span>wallpapers</span></li>
+                <li><strong>{{ len $collections }}</strong><span>collection{{ if ne (len $collections) 1 }}s{{ end }}</span></li>
+                <li><strong>18</strong><span>styles</span></li>
+            </ul>
+        </div>
+        {{ with $mosaic }}
+        <div class="hero-mosaic" aria-hidden="true">
+            <div class="mosaic-track">
+                {{ range $i, $w := . }}
+                <img src="{{ partial "img.html" (dict "src" $w.src "w" 480) }}" alt="" width="480" height="270" decoding="async" {{ if lt $i 2 }}loading="eager"{{ else }}loading="lazy"{{ end }}>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</section>
+
+{{/* ============ CHOOSE YOUR DEVICE ============ */}}
+<section class="section section-doors" id="devices">
+    <div class="container">
+        <div class="doors">
+            <a class="door door-phone" href="/phone/" data-door="phone">
+                <span class="door-tag">Recommended for you</span>
+                <div class="door-art">
+                    {{ range first 3 $phones }}<img src="{{ partial "img.html" (dict "src" .src "w" 360) }}" alt="" width="360" height="640" loading="lazy" decoding="async">{{ else }}<span class="phone-frame"></span><span class="phone-frame"></span><span class="phone-frame"></span>{{ end }}
+                </div>
+                <div class="door-text">
+                    <span class="eyebrow">📱 Android &amp; iPhone</span>
+                    <h2>Phone wallpapers</h2>
+                    <p>Made in portrait for phones, every style. Fills your screen, no zooming.</p>
+                    <span class="btn">Browse phone wallpapers →</span>
+                </div>
+            </a>
+            <a class="door door-desktop" href="/desktop/" data-door="desktop">
+                <span class="door-tag">Recommended for you</span>
+                <div class="door-art">
+                    {{ range first 2 $desk }}<img src="{{ partial "img.html" (dict "src" .src "w" 480) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
+                </div>
+                <div class="door-text">
+                    <span class="eyebrow">💻 Laptop &amp; desktop</span>
+                    <h2>Laptop wallpapers</h2>
+                    <p>Two new 16:9 wallpapers daily, in 4K (3840×2160, AI-upscaled) and HD.</p>
+                    <span class="btn">Browse laptop wallpapers →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+{{/* ============ LATEST WALLPAPERS: every image, each with a download button ============ */}}
+<section class="section" id="latest">
+    <div class="container">
+        <div class="section-head row">
+            <div>
+                <span class="eyebrow">Fresh drops</span>
+                <h2>Latest wallpapers</h2>
+            </div>
+            <a class="link-more" href="/wallpapers/">All collections →</a>
+        </div>
+        <div class="wp-grid">
+            {{ range $i, $w := first 12 $walls }}
+            {{ partial "wp-tile.html" (dict "src" $w.src "alt" $w.alt "title" $w.name "href" $w.page.RelPermalink "eager" (lt $i 2)) }}
+            {{ end }}
+        </div>
+        <p class="ai-note">Every image on Nexivo is AI-generated and checked by a person before it is published. Free for personal use.</p>
+    </div>
+</section>
+
+{{/* ============ STYLES ============ */}}
+<section class="section" id="styles">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Find your vibe</span>
+            <h2>Browse by style</h2>
+        </div>
+        {{ partial "style-tiles.html" . }}
+    </div>
+</section>
+
+{{/* ============ COLLECTIONS ============ */}}
+<section class="section">
+    <div class="container">
+        <div class="section-head row">
+            <div>
+                <span class="eyebrow">Curated sets</span>
+                <h2>Collections</h2>
+            </div>
+            <a class="link-more" href="/wallpapers/">See all →</a>
+        </div>
+        <div class="featured-grid">
+            {{ range first 6 $collections }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+        </div>
+    </div>
+</section>
+
+{{/* ============ EDITORIAL / GUIDES ============ */}}
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Checked, disclosed, useful</span>
+            <h2>More than a download button</h2>
+            <p>Every Nexivo wallpaper is AI-generated and checked before it goes live. Daily posts explain what each image shows, where the quiet space for icons is, which screens it suits, and whether the 4K file is upscaled. That context helps you choose a wallpaper that still works behind shortcuts, widgets, and a dock.</p>
+        </div>
+        <div class="featured-grid">
+            {{ range first 3 (where .Site.RegularPages "Section" "guides") }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+        </div>
+        <p class="ai-note">Read the <a href="/editorial-policy/">editorial policy</a> for how themes are chosen and checked, or browse all <a href="/guides/">wallpaper guides</a>.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container article-body">
+        <h2>Wallpaper questions, answered</h2>
+        <h3>Are the wallpapers really 4K?</h3>
+        <p>The 4K download is 3840 × 2160 pixels. Daily desktop originals are generated at 2048 × 1152 and upscaled, so Nexivo labels them AI-upscaled rather than native 4K photographs.</p>
+        <h3>Can I use a wallpaper for free?</h3>
+        <p>Yes, for personal use on your own laptop, desktop, tablet, or phone. Selling the images, putting them in a paid pack or product, or using them in advertising needs written permission.</p>
+        <h3>How often are new wallpapers published?</h3>
+        <p>Two new desktop wallpapers are published every day on one theme, with notes on composition, icon readability, screen sizes, and setup. Phone wallpapers are portrait and organised by style.</p>
+        <h3>Are the images photographs?</h3>
+        <p>No. Every image is AI-generated, checked before publishing, and does not depict a real person, place, logo, brand, or existing character.</p>
+    </div>
+</section>
+
+{{/* ============ HOW IT WORKS ============ */}}
+<section class="section">
+    <div class="container">
+        <ol class="steps">
+            <li><strong>Pick</strong><span>Browse by style or the latest drops.</span></li>
+            <li><strong>Download</strong><span>One tap saves the full-size JPG.</span></li>
+            <li><strong>Set it</strong><span>Each daily post and guide explains how on Windows, Mac, Android and iPhone.</span></li>
+        </ol>
+    </div>
+</section>
+{{ end }}

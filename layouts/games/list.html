@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $pg := .Paginator -}}
+<div class="wrap page">
+  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
+  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <form class="filters" id="filters" hidden>
+    <label>Name<input type="search" name="q" placeholder="Type a game or genre" maxlength="60" autocomplete="off"></label>
+    <label>Category<select name="category"><option value="">All categories</option>{{ range partialCached "categories.html" . }}<option value="{{ .File.ContentBaseName }}">{{ .Title }}</option>{{ end }}</select></label>
+    <label>Show<select name="show"><option value="">All games</option><option value="featured">Featured</option><option value="popular">Popular</option></select></label>
+    <label>Sort by<select name="sort"><option value="">Newest first</option><option value="az">Name, A to Z</option></select></label>
+  </form>
+  <p id="count" class="muted" role="status">{{ $pg.TotalNumberOfElements }} games</p>
+  <div class="grid" id="list" data-size="{{ $pg.PagerSize }}">{{ range $pg.Pages }}{{ partial "card.html" . }}{{ end }}</div>
+  <div class="more" id="more">{{ if gt $pg.TotalPages 1 }}{{ with $pg.Prev }}<a class="btn btn-ghost" href="{{ .URL }}">Previous page</a>{{ end }}<span>Page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}</span>{{ with $pg.Next }}<a class="btn btn-ghost" href="{{ .URL }}">Next page</a>{{ end }}{{ end }}</div>
+  {{ partial "ad-slot.html" (dict "slot" "listing") }}
+  <div class="prose">{{ .Content }}</div>
+</div>
+<template id="card-tpl"><article class="card"><a class="card-art" tabindex="-1" aria-hidden="true"><img alt="" width="640" height="400" loading="lazy" decoding="async"></a><div class="card-body"><h3><a></a></h3><a class="card-cat"></a><p></p><a class="btn btn-play">{{ partial "icon.html" "play" }}Play</a></div></article></template>
+{{ end }}

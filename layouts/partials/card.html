@@ -1,23 +1,10 @@
-{{/* ===== Collection card: image-led, title over a gradient =====
-   Usage: {{ partial "card.html" (dict "page" . "priority" false) }} */}}
-{{ $page := .page }}
-{{ $priority := .priority | default false }}
-{{ $img := $page.Params.image | default "" }}
-{{ $i480 := partial "img.html" (dict "src" $img "w" 480) }}
-{{ $i800 := partial "img.html" (dict "src" $img "w" 800) }}
-{{ $cat := index ($page.Params.categories | default slice) 0 | default "Wallpaper" }}
-{{ $count := len (findRE `!\[[^\]]*\]\(/images/wallpapers/` $page.RawContent) }}
-{{ $name := index (split $page.Title " — ") 0 }}
-<a class="card" href="{{ $page.RelPermalink }}">
-    <div class="card-media">
-        {{ if $img }}
-        <img src="{{ $i800 }}"{{ if ne $i480 $i800 }} srcset="{{ $i480 }} 480w, {{ $i800 }} 800w" sizes="(max-width: 700px) 100vw, 33vw"{{ end }} alt="{{ $name }}" width="800" height="450" decoding="async" {{ if $priority }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
-        {{ end }}
-        <span class="card-count">{{ if eq $page.Section "guides" }}Guide{{ else }}{{ $count }} wallpaper{{ if ne $count 1 }}s{{ end }}{{ end }}</span>
-    </div>
-    <div class="card-body">
-        <span class="card-cat">{{ $cat }}</span>
-        <h3>{{ $name }}</h3>
-        <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
-    </div>
-</a>
+{{- $cat := index .Params.categories 0 -}}{{- $c := site.GetPage (printf "/categories/%s" $cat) -}}
+<article class="card">
+  <a class="card-art" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" .) }}</a>
+  <div class="card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <a class="card-cat" href="{{ $c.RelPermalink }}">{{ $c.Title }}</a>
+    <p>{{ .Params.summary }}</p>
+    <a class="btn btn-play" href="{{ .RelPermalink }}#play" aria-label="Play {{ .Title }}">{{ partial "icon.html" "play" }}Play</a>
+  </div>
+</article>

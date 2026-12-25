@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap page">
+  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" "Categories" "url" "/categories/") (dict "name" .Title "url" .RelPermalink))) }}
+  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <div class="grid">{{ range .Pages.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
+  {{ partial "ad-slot.html" (dict "slot" "listing") }}
+  <div class="prose">{{ .Content }}</div>
+  <section class="sec"><h2>Other categories</h2><div class="cat-grid">{{ $me := .RelPermalink }}{{ range partialCached "categories.html" . }}{{ if ne .RelPermalink $me }}{{ partial "cat-tile.html" . }}{{ end }}{{ end }}</div></section>
+</div>
+{{ end }}

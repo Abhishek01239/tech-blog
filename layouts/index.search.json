@@ -1,0 +1,6 @@
+{{- $o := slice -}}
+{{- range partial "games.html" . -}}
+{{- $cats := slice }}{{ range .Params.categories }}{{ $cats = $cats | append (site.GetPage (printf "/categories/%s" .)).Title }}{{ end -}}
+{{- $o = $o | append (dict "t" .Title "u" .RelPermalink "i" (partial "thumb-url.html" .) "s" .Params.summary "c" .Params.categories "n" $cats "k" (.Params.keywords | default slice) "d" (.Date.Format "2006-01-02T15:04") "f" (.Params.featured | default false) "p" (.Params.popular | default false)) -}}
+{{- end -}}
+{{- $o | jsonify -}}

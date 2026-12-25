@@ -1,57 +1,37 @@
 ---
-title: "Contact"
+title: "Contact Us"
+seoTitle: "Contact Nexivo"
 date: 2026-10-01
-lastmod: 2026-12-13
-draft: false
-description: "Contact Nexivo — corrections, wallpaper suggestions, and advertising inquiries."
+lastmod: 2026-12-25
+description: "Contact Nexivo to report a game problem, suggest a game, ask about publishing or advertising, or send a copyright or privacy request."
 ---
 
-## Contact Nexivo
+Email is the best way to reach us: **[jaiswarabhishek12@gmail.com](mailto:jaiswarabhishek12@gmail.com)**. One person reads every message, and we aim to reply within three working days.
 
-I read everything that comes in. For the fastest response, use the address that matches your reason for writing.
+## Something is not working
 
-### Corrections and feedback
+Please tell us:
 
-Spotted a broken download, a wrong resolution note, or an image that should not be on the site? Tell us which collection and what should change.
+- which game or page it happened on;
+- your device and browser, for example "Android phone, Chrome";
+- what you did and what happened instead.
 
-**Email:** jaiswarabhishek12@gmail.com
+[Email a bug report](mailto:jaiswarabhishek12@gmail.com?subject=Game%20problem)
 
-### Wallpaper suggestions
+## Game ideas and feedback
 
-Want a theme, a colour, or a mood in a future collection? Send the idea over — one theme per suggestion works best.
+If a game is too hard, too easy or missing something, we would like to know. Suggestions for new games are welcome too. Please send ideas you are happy for us to use, since we cannot pay for or credit every suggestion.
 
-**Email:** jaiswarabhishek12@gmail.com
+## Game publishers and developers
 
-### Advertising and partnerships
+If you own an HTML5 game and would like it on Nexivo, send a link to a playable version, proof that you hold the rights, and your terms for embedding it on a site that may carry advertising. We do not publish a game until those terms are agreed in writing.
 
-For advertising, sponsorship, or partnership questions:
+## Copyright
 
-**Email:** jaiswarabhishek12@gmail.com
+To report material you believe infringes your rights, follow the steps in our [Copyright and DMCA Policy](/copyright-policy/). Messages that include the details listed there can be handled faster.
 
-### Technical issues
+## Privacy
 
-Broken page, bad link, or something not rendering correctly on your device? Include the URL and your browser.
+For questions about your information, or to ask us to delete an email conversation, see the [Privacy Policy](/privacy/) or write to the address above.
 
-**Email:** jaiswarabhishek12@gmail.com
-
-### Elsewhere
-
-- **GitHub:** https://github.com/Abhishek01239
-- **RSS:** /index.xml
-
-### Response time
-
-We aim to reply within 2–3 business days. Corrections are prioritised and usually handled faster.
-
-For how we handle your information, see our [Privacy Policy](/privacy/); for the terms of use, see [Terms of Service](/terms/).
-
-### Copyright, privacy, and advertising questions
-
-If you believe an image on Nexivo infringes your rights, email the
-collection URL, identify the image, and explain the basis of the
-claim so it can be reviewed and removed if necessary. Privacy
-questions are answered under the [Privacy Policy](/privacy/), and
-advertising questions under the advertising notes in the
-[Terms of Service](/terms/) and [Disclaimer](/disclaimer/). Nexivo
-does not sell wallpapers, does not ask for payment to download them,
-and will never ask for your password or payment details by email.
+We will never ask for your password or payment details. If you receive a message that claims to be from Nexivo and does, please ignore it and let us know.

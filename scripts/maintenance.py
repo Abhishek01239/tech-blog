@@ -2,7 +2,7 @@
 """Nexivo repository maintenance toolkit.
 
 One script, many small tools. Every tool only reads the repository and writes
-reports; none of them creates or publishes wallpapers or articles.
+reports; none of them creates or publishes games or articles.
 
   python scripts/maintenance.py report [--public public] [--network] [--github] [--strict]
       Run every check and write reports/maintenance.md (the dashboard).
@@ -178,12 +178,7 @@ def content_pages() -> list[tuple[str, dict, str, int]]:
 def check_frontmatter() -> Result:
     """Configuration validator, part 1: every page's front matter."""
     r = Result("frontmatter", "Page front matter")
-    cats = {"Guides"}
-    for f in site_files(("content/categories/",)):
-        if f.endswith("_index.md"):
-            t = parse_front_matter(read(f))[0].get("title")
-            if t:
-                cats.add(t)
+    cats = {f.split("/")[2] for f in site_files(("content/categories/",)) if f.count("/") == 3}
     for f, meta, body, _ in content_pages():
         leaf = not f.endswith("_index.md")
         if not meta:
@@ -196,13 +191,13 @@ def check_frontmatter() -> Result:
         if meta.get("review_status") == "needs-review" and meta.get("draft") is False:
             r.errors.append(f"`{f}`: review_status is needs-review but draft is false (the build will fail)")
         section = f.split("/")[1] if f.count("/") > 1 else ""
-        if not leaf or section not in ("wallpapers", "guides", "posts"):
+        if not leaf or section != "games":
             continue
         date = parse_date(meta.get("date"))
         if not date:
             r.errors.append(f"`{f}`: missing or invalid date")
         lastmod = parse_date(meta.get("lastmod"))
-        if date and lastmod and lastmod < date:
+        if date and lastmod and lastmod.date() < date.date():
             r.warnings.append(f"`{f}`: lastmod is earlier than date")
         if date and date.date() > TODAY + dt.timedelta(days=1) and not meta.get("draft"):
             r.warnings.append(f"`{f}`: date is in the future, so Hugo will not publish it yet")
@@ -216,13 +211,6 @@ def check_frontmatter() -> Result:
         for c in meta.get("categories") or []:
             if c not in cats:
                 r.warnings.append(f"`{f}`: category \"{c}\" has no page in content/categories/")
-        img = meta.get("image")
-        if not img:
-            r.warnings.append(f"`{f}`: no hero image")
-        elif img.startswith("/") and not (ROOT / "static" / img.lstrip("/")).exists():
-            r.errors.append(f"`{f}`: hero image `{img}` does not exist in static/")
-        if not meta.get("author"):
-            r.warnings.append(f"`{f}`: no author")
     return r
 
 
@@ -230,69 +218,57 @@ IMG_MD = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 LINK_MD = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
-def check_wallpapers() -> Result:
-    """Site-specific health check for daily wallpaper posts and the uniqueness log."""
-    r = Result("wallpapers", "Wallpaper posts and library")
-    rows = []
+def check_games() -> Result:
+    """Game records: required fields, unique ids, files, controls and licences."""
+    r = Result("games", "Games")
+    rows, ids, descs = [], {}, {}
+    try:  # publishers.yaml is small and flat, so no YAML package is needed
+        approved = {k: v == "true" for k, v in
+                    re.findall(r"^(\w[\w-]*):\n(?:  .*\n)*?  approved: (true|false)", read("data/publishers.yaml"), re.M)}
+    except FileNotFoundError:
+        approved = {}
+        r.errors.append("`data/publishers.yaml` is missing")
     for f, meta, body, _ in content_pages():
-        if not f.startswith("content/wallpapers/") or f.endswith("_index.md"):
+        if not f.startswith("content/games/") or f.endswith("_index.md"):
             continue
+        for k in ("id", "summary", "thumbnail", "thumbnailAlt", "source", "publisher", "licenseStatus",
+                  "licenseReference", "controls", "categories"):
+            if not meta.get(k):
+                r.errors.append(f"`{f}`: `{k}` is empty")
+        for seen, key in ((ids, "id"), (descs, "description")):
+            v = meta.get(key)
+            if v and v in seen:
+                r.errors.append(f"`{f}`: {key} is the same as in `{seen[v]}`")
+            seen[v] = f
+        if not re.fullmatch(r"nx-\d{3,}", str(meta.get("id") or "")) or meta.get("id") == "nx-000":
+            r.errors.append(f"`{f}`: id should look like nx-011")
+        thumb = str(meta.get("thumbnail") or "")
+        if thumb and not (ROOT / "static" / thumb.lstrip("/")).is_file():
+            r.errors.append(f"`{f}`: thumbnail `{thumb}` does not exist in static/")
+        for c in meta.get("controls") or []:
+            if " | " not in str(c):
+                r.errors.append(f"`{f}`: control \"{c}\" should be written as: Input | What it does")
+        src, lic, live = meta.get("source"), meta.get("licenseStatus"), not meta.get("draft")
+        if src == "original":
+            if not (ROOT / "assets/games" / f"{meta.get('engine')}.js").is_file():
+                r.errors.append(f"`{f}`: assets/games/{meta.get('engine')}.js does not exist")
+            if lic != "original" or meta.get("publisher") != "nexivo":
+                r.errors.append(f"`{f}`: an original game needs publisher nexivo and licenseStatus original")
+        elif src == "embed":
+            if live and (lic != "licensed" or not approved.get(str(meta.get("publisher")))):
+                r.errors.append(f"`{f}`: published without a recorded licence from an approved publisher")
+            if not str(meta.get("embedUrl") or "").startswith("https://"):
+                r.errors.append(f"`{f}`: embedUrl must start with https://")
+        else:
+            r.errors.append(f"`{f}`: source must be original or embed")
         words = len(re.findall(r"[A-Za-z']+", body))
-        imgs = IMG_MD.findall(body)
-        low = body.lower()
-        missing_4k = 0
-        for alt, src in imgs:
-            if len(alt.strip()) < 15:
-                r.errors.append(f"`{f}`: image `{src}` needs descriptive alt text")
-            p = ROOT / "static" / src.lstrip("/")
-            if src.startswith("/") and not p.exists():
-                r.errors.append(f"`{f}`: image `{src}` does not exist")
-            elif src.startswith("/images/wallpapers/") and "/phone/" not in src:
-                if not p.with_name(p.stem + "-4k.jpg").exists() and not p.stem.endswith("-4k"):
-                    missing_4k += 1
-        if missing_4k:
-            r.warnings.append(f"`{f}`: {missing_4k} image(s) have no -4k.jpg copy yet "
-                              "(the Make 4K workflow creates them)")
-        if "ai-generated" not in low:
-            r.errors.append(f"`{f}`: no AI-generated disclosure")
-        if "personal use" not in low:
-            r.warnings.append(f"`{f}`: no personal-use licence wording")
-        missing = [d for d in ("windows", "macos", "android", "iphone") if d not in low]
-        if missing:
-            r.warnings.append(f"`{f}`: setup notes do not mention {', '.join(missing)}")
-        if words < 500:
-            r.warnings.append(f"`{f}`: only {words} words; thin pages hurt AdSense review (aim for 500+)")
-        rows.append([f"`{Path(f).stem}`", meta.get("date", "")[:10], len(imgs), words])
-    # Uniqueness log
-    log_path = ROOT / "data" / "wallpaper-log.json"
-    if log_path.exists():
-        try:
-            log = json.loads(log_path.read_text())
-        except json.JSONDecodeError as e:
-            r.errors.append(f"`data/wallpaper-log.json` is not valid JSON: {e}")
-            log = {}
-        seen_files, seen_slugs, seen_themes = set(), set(), set()
-        posts = {Path(f).stem for f, *_ in content_pages() if f.startswith("content/wallpapers/")}
-        for c in log.get("collections", []):
-            slug, theme = c.get("slug"), (c.get("theme") or "").strip().lower()
-            if slug in seen_slugs:
-                r.errors.append(f"wallpaper log: slug `{slug}` is listed twice")
-            seen_slugs.add(slug)
-            if theme and theme in seen_themes:
-                r.errors.append(f"wallpaper log: theme \"{c.get('theme')}\" was already used")
-            seen_themes.add(theme)
-            if slug and slug not in posts:
-                r.warnings.append(f"wallpaper log: `{slug}` has no post in content/wallpapers/")
-            for im in c.get("images", []):
-                name = im.get("file")
-                if name in seen_files:
-                    r.errors.append(f"wallpaper log: file `{name}` is used twice")
-                seen_files.add(name)
-                if name and not list((ROOT / "static/images/wallpapers").rglob(name)):
-                    r.errors.append(f"wallpaper log: `{name}` is not in static/images/wallpapers/")
-        for p in sorted(posts - seen_slugs - {"_index"}):
-            r.warnings.append(f"`content/wallpapers/{p}.md` is not recorded in data/wallpaper-log.json")
-    r.body += table(["Post", "Date", "Images", "Words"], rows)
+        if words < 120 and live:
+            r.warnings.append(f"`{f}`: only {words} words of help text; thin pages hurt search and AdSense review")
+        rows.append([f"`{Path(f).stem}`", src, lic, "live" if live else "draft", words])
+    if any(f.startswith("content/wallpapers/") for f in tracked_files()):
+        r.errors.append("`content/wallpapers/` is back. The wallpaper section was retired in December 2026 and Hugo ignores "
+                        "it; stop the process that added these files and delete them")
+    r.body += table(["Game", "Source", "Licence", "Status", "Words"], rows)
     return r
 
 
@@ -455,7 +431,7 @@ def check_config() -> Result:
                 data = tomllib.loads(p.read_text())
                 if f == "hugo.toml":
                     cfg = data
-            elif f.endswith(".json") and not f.endswith("package-lock.json"):
+            elif f.endswith(".json") and not f.endswith("package-lock.json") and not f.startswith("layouts/"):
                 json.loads(p.read_text())
             elif f.endswith((".yml", ".yaml")):
                 if yaml:
@@ -547,6 +523,8 @@ def check_naming() -> Result:
     """Repository naming validator: URL-safe file names for everything that becomes a URL."""
     r = Result("naming", "File and folder names")
     for f in site_files(("content/", "static/", "data/", "layouts/")):
+        if f.startswith("static/admin/") or f.endswith(("/OFL.txt", "/LICENSE.txt")):
+            continue  # third-party files keep their upstream names
         if f.startswith("layouts/"):
             bad = " " in f
         else:
@@ -698,11 +676,6 @@ def check_docs() -> Result:
             if not (ROOT / ref).exists() and not (ROOT / ref.rstrip("/")).exists():
                 if not list(ROOT.glob(f"**/{Path(ref).name}"))[:1]:
                     r.warnings.append(f"`{f}` mentions `{ref}`, which does not exist")
-    for f, meta, _, _ in content_pages():
-        if f.startswith("content/guides/") and not f.endswith("_index.md"):
-            d = parse_date(meta.get("lastmod") or meta.get("date"))
-            if d and (TODAY - d.date()).days > 365:
-                r.warnings.append(f"`{f}` was last updated {d.date()}; review the steps still work")
     r.body += table(["Document", "Last changed", "Days ago"], rows)
     return r
 
@@ -804,7 +777,7 @@ def check_dependencies(network: bool = False) -> Result:
                 r.warnings.append(f"pip `{d['name']}` is installed in {d['where']} but no script imports `{mod}`")
     if not any((ROOT / n).exists() for n in ("LICENSE", "LICENSE.md", "LICENCE", "COPYING")):
         r.warnings.append("no LICENSE file: the code is public on GitHub but nobody may legally reuse it. "
-                          "Add one only if you want to allow that; wallpapers stay under the site's personal-use licence.")
+                          "Add one only if you want to allow that; the games and artwork are Nexivo's own.")
     if not network:
         r.body.append("\nLatest versions and licences are looked up with `--network` (the weekly run does this).")
     r.body.append("Dependabot (`.github/dependabot.yml`) opens update pull requests for npm and GitHub Actions.")
@@ -919,7 +892,7 @@ def _gh(path: str, token: str, repo: str):
     return http_json(f"https://api.github.com/repos/{repo}" + (f"/{path}" if path else ""), token)
 
 
-LABEL_HINTS = {"bug": r"\b(bug|broken|error|fail|crash|404)\b", "wallpaper": r"wallpaper|image|4k|phone",
+LABEL_HINTS = {"bug": r"\b(bug|broken|error|fail|crash|404)\b", "game": r"\bgames?\b|score|controls?|fullscreen|embed",
                "adsense": r"adsense|ads\.txt|consent", "seo": r"\bseo\b|sitemap|search console|google",
                "design": r"\b(css|theme|layout|design|ui)\b", "automation": r"workflow|action|ci\b|automation",
                "documentation": r"readme|docs?\b|guide"}
@@ -1049,19 +1022,11 @@ def _replace_block(text: str, name: str, content: str) -> str:
 
 
 def site_stats() -> dict[str, int]:
-    walls = [f for f in tracked_files() if f.startswith("static/images/wallpapers/")
-             and f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
-    desktop = [f for f in walls if "/phone/" not in f and not Path(f).stem.endswith("-4k")]
-    styles = 0
-    if (ROOT / "data/styles.toml").exists():
-        data = tomllib.loads(read("data/styles.toml"))
-        styles = len(next((v for v in data.values() if isinstance(v, list)), []))
     pages = content_pages()
-    leaf = lambda sec: [p for p in pages if p[0].startswith(f"content/{sec}/") and not p[0].endswith("_index.md")  # noqa: E731
-                        and not p[1].get("draft")]
-    return {"collections": len(leaf("wallpapers")), "desktop": len(desktop),
-            "4k": sum(1 for f in walls if Path(f).stem.endswith("-4k")),
-            "phone": sum(1 for f in walls if "/phone/" in f), "guides": len(leaf("guides")), "styles": styles,
+    games = [m for f, m, *_ in pages if f.startswith("content/games/") and not f.endswith("_index.md") and not m.get("draft")]
+    return {"games": len(games), "original": sum(1 for m in games if m.get("source") == "original"),
+            "licensed": sum(1 for m in games if m.get("source") == "embed"),
+            "categories": sum(1 for f, *_ in pages if f.startswith("content/categories/") and f.count("/") == 3),
             "words": sum(len(re.findall(r"[A-Za-z']+", p[2])) for p in pages)}
 
 
@@ -1089,18 +1054,14 @@ def update_readme() -> Result:
     repo = os.environ.get("GITHUB_REPOSITORY", "Abhishek01239/tech-blog")
     badges = " ".join(
         f"[![{n}](https://github.com/{repo}/actions/workflows/{w}/badge.svg)](https://github.com/{repo}/actions/workflows/{w})"
-        for n, w in (("Site checks", "site-checks.yml"), ("Weekly maintenance", "weekly-maintenance.yml"),
-                     ("Make 4K", "make-4k.yml")))
-    badges += (f" ![Wallpapers](https://img.shields.io/badge/wallpapers-{s['desktop'] + s['phone']}-FF2D95)"
-               f" ![Guides](https://img.shields.io/badge/guides-{s['guides']}-007BA7)")
+        for n, w in (("Site checks", "site-checks.yml"), ("Weekly maintenance", "weekly-maintenance.yml")))
+    badges += f" ![Games](https://img.shields.io/badge/games-{s['games']}-C8FF3E)"
     stats = "\n".join([
         "| Library | Count |", "|---|---|",
-        f"| Daily wallpaper collections | {s['collections']} |",
-        f"| Laptop & desktop wallpapers | {s['desktop']} |",
-        f"| 4K (AI-upscaled) copies | {s['4k']} |",
-        f"| Phone wallpapers | {s['phone']} |",
-        f"| Styles | {s['styles']} |",
-        f"| Guides | {s['guides']} |",
+        f"| Published games | {s['games']} |",
+        f"| Original games | {s['original']} |",
+        f"| Licensed embeds | {s['licensed']} |",
+        f"| Categories | {s['categories']} |",
         f"| Words of written content | {s['words']:,} |",
         "", f"_Updated automatically on {TODAY} by the weekly maintenance workflow._"])
     new = _replace_block(text, "badges", badges)
@@ -1120,7 +1081,7 @@ def update_readme() -> Result:
     return r
 
 
-SECTIONS = [("Fixes", r"^(fix|repair|correct)|\bfix(es|ed)?\b"), ("Wallpapers", r"wallpaper|\b4k\b|phone"),
+SECTIONS = [("Fixes", r"^(fix|repair|correct)|\bfix(es|ed)?\b"), ("Games", r"\bgames?\b"), ("Wallpapers (retired)", r"wallpaper|\b4k\b"),
             ("Content", r"^(add|publish|write|new)\b.*(guide|post|page|article)|^content:"),
             ("Design", r"theme|css|design|layout|redesign|style"), ("Data", r"^data:|snapshot"),
             ("Automation", r"workflow|action|automation|script|ci\b"),
@@ -1251,7 +1212,7 @@ def main(argv: list[str] | None = None) -> int:
     add("check", "fast site checks for pushes and pull requests", "public", "strict")
     add("links", "broken link scanner", "public", "network", "strict")
     add("markdown", "Markdown formatter/linter", "strict").add_argument("--fix", action="store_true")
-    for name, help_ in (("frontmatter", "page front matter validator"), ("wallpapers", "wallpaper post and log check"),
+    for name, help_ in (("frontmatter", "page front matter validator"), ("games", "game records, files and licences"),
                         ("config", "configuration validator"), ("versions", "version sync, semver and tag checks"),
                         ("naming", "file naming validator"), ("files", "large/binary/LFS/submodule inventory"),
                         ("duplicates", "duplicate file finder"), ("empty", "empty folder detector"),
@@ -1272,7 +1233,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     public = getattr(a, "public", None)
     network = getattr(a, "network", False)
-    single = {"frontmatter": check_frontmatter, "wallpapers": check_wallpapers, "config": check_config,
+    single = {"frontmatter": check_frontmatter, "games": check_games, "config": check_config,
               "versions": check_versions, "naming": check_naming, "files": check_files,
               "duplicates": check_duplicates, "empty": check_empty_dirs, "gitignore": check_gitignore,
               "todos": collect_todos, "docs": check_docs, "history": git_stats, "github": github_reports,
@@ -1294,10 +1255,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "check":
-        results = [check_frontmatter(), check_wallpapers(), check_links(public), check_markdown(),
+        results = [check_frontmatter(), check_games(), check_links(public), check_markdown(),
                    check_config(), check_versions(), check_naming(), check_files(), check_gitignore()]
     elif a.cmd == "report":
-        results = [check_frontmatter(), check_wallpapers(), check_links(public, network), check_markdown(),
+        results = [check_frontmatter(), check_games(), check_links(public, network), check_markdown(),
                    check_config(), check_versions(), check_naming(), check_files(), check_duplicates(),
                    check_empty_dirs(), check_gitignore(), collect_todos(), check_docs(),
                    check_dependencies(network), git_stats(), size_history(record=True)]

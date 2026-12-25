@@ -1,0 +1,17 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}<span>{{ upper site.Title }}</span></a>
+    <nav id="nav" class="nav" aria-label="Main">
+      {{- $here := .RelPermalink }}{{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or (eq .URL $here) (and (ne .URL "/") (hasPrefix $here .URL)) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    </nav>
+    <form class="search" id="search" action="/games/" method="get" role="search">
+      {{ partial "icon.html" "search" }}
+      <input type="search" name="q" placeholder="Search games" aria-label="Search games" autocomplete="off" maxlength="60" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <div id="suggest" class="suggest" role="listbox" aria-label="Game suggestions" hidden></div>
+    </form>
+    <button class="icon-btn only-small" type="button" data-toggle="search" aria-controls="search" aria-expanded="false" aria-label="Search">{{ partial "icon.html" "search" }}</button>
+    <button class="icon-btn only-small" type="button" data-toggle="nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{ partial "icon.html" "menu" }}</button>
+  </div>
+</header>

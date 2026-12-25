@@ -1,0 +1,10 @@
+{{ define "main" }}{{/* Popular Games and New Games: set `list: popular` or `list: new` in the page. */}}
+{{- $g := partial "games.html" . -}}{{ if eq .Params.list "popular" }}{{ $g = where $g "Params.popular" true }}{{ end }}
+<div class="wrap page">
+  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
+  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <div class="grid">{{ range first 48 $g }}{{ partial "card.html" . }}{{ end }}</div>
+  {{ partial "ad-slot.html" (dict "slot" "listing") }}
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

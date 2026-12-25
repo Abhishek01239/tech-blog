@@ -1,0 +1,100 @@
+baseURL = "https://www.nexivo.org.in/"
+locale = "en-us"
+title = "Nexivo"
+enableRobotsTXT = true
+
+# Categories only. Tag pages were removed: 374 of 469 tags held a single post,
+# which added hundreds of near-empty pages for crawlers to index.
+[taxonomies]
+  category = "categories"
+
+[params]
+  description = "Two original AI-generated 4K-ready desktop wallpapers every day, plus portrait phone wallpapers and practical setup guides. Every image is checked before publishing and free for personal use."
+  author = "Jaiswar Abhishek"
+  # Shown in bylines, the author box and structured data. Confirm the spelling.
+  authorName = "Jaiswar Abhishek"
+  authorUrl = "/about/"
+  authorGithub = "https://github.com/Abhishek01239"
+  github_repo = "https://github.com/Abhishek01239/tech-blog"
+  contactEmail = "jaiswarabhishek12@gmail.com"
+  # Google AdSense publisher ID, used for the verification meta tag and ads.txt.
+  adsensePublisher = "ca-pub-1455389319625277"
+  # Keep false until the owner has configured Google's certified consent message
+  # in AdSense and the site is approved. Verification metadata and ads.txt stay live.
+  adsenseEnabled = false
+  # Ad unit IDs from AdSense > Ads > By ad unit. Leave empty until units exist;
+  # ad slots render nothing while empty, so no empty boxes appear on the site.
+  adsenseSlotArticle = "5005825680"
+  adsenseSlotSidebar = "2950507980"
+  # Search Console ownership token (HTML tag method). Empty = no meta tag emitted.
+  googleSiteVerification = ""
+  # GA4 measurement ID (G-XXXXXXXXXX). Empty = no analytics script at all.
+  ga4MeasurementId = ""
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      # Lets the image render hook output a <figure> with a download button (no wrapping <p>).
+      wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "📱 Phone"
+  url = "/phone/"
+  weight = 2
+
+[[menu.main]]
+  name = "💻 Laptop"
+  url = "/desktop/"
+  weight = 3
+
+[[menu.main]]
+  name = "Collections"
+  url = "/wallpapers/"
+  weight = 4
+
+[[menu.main]]
+  name = "Guides"
+  url = "/guides/"
+  weight = 5
+
+[[menu.main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 6
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
+
+[pagination]
+  pagerSize = 12
+
+# static/css and static/js are also mounted as assets so the base template can bundle,
+# minify and fingerprint them (the files stay reachable at their old /css and /js URLs too).
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/css"
+    target = "assets/css"
+  [[module.mounts]]
+    source = "static/js"
+    target = "assets/js"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"

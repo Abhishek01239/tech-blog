@@ -1,0 +1,5 @@
+{{- $n := len .Pages -}}
+<a class="cat-tile" href="{{ .RelPermalink }}" style="--c:{{ .Params.color | safeCSS }}">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{{ .Params.icon | safeHTML }}</svg>
+  <strong>{{ .Title }}</strong><span>{{ $n }} {{ cond (eq $n 1) "game" "games" }}</span>
+</a>

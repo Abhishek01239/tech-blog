@@ -1,0 +1,4 @@
+{{- /* True when a page should stay out of search engines and the sitemap. */ -}}
+{{- $n := .Params.noindex | default false -}}
+{{- if and (eq .Kind "term") (lt (len .Pages) site.Params.minGamesToIndex) }}{{ $n = true }}{{ end -}}
+{{- return $n -}}

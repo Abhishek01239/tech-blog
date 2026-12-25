@@ -1,73 +1,61 @@
 ---
 title: "Privacy Policy"
 date: 2026-10-01
-lastmod: 2026-12-24
-draft: false
-description: "How Nexivo handles website requests, email correspondence, cookies, and advertising."
+lastmod: 2026-12-25
+description: "How Nexivo handles hosting logs, saved game scores, email, cookies, analytics, advertising and games from third-party publishers."
 ---
 
-*Last updated: December 24, 2026*
+This policy explains what information is involved when you use **www.nexivo.org.in** (the "Site"). Nexivo is run by Jaiswar Abhishek, who can be reached at **jaiswarabhishek12@gmail.com**.
 
-## About this policy
+## The short version
 
-Nexivo ("we", "us") operates **www.nexivo.org.in** (the "Site"). This policy explains what information may be processed when you visit the Site or contact us. You do not need an account to browse or download wallpapers.
+You can play every game without an account and without telling us who you are. Your scores stay on your own device. Our hosting company keeps ordinary technical logs.
 
-## Information processed when you visit
+## Information saved on your device
 
-### Hosting and server logs
+Our original games use your browser's local storage to remember two things: your best score in each game and whether you turned the sound off. This information stays in your browser. It is not sent to us, and we cannot see it. You can remove it at any time by clearing the Site's data in your browser settings.
 
-The Site is hosted by Vercel. To deliver, protect, and troubleshoot the Site, the hosting provider may process technical request information such as IP address, browser and device information, requested URL, referring URL, and request timestamp. These records are handled under the provider's own terms and retention practices.
+Pictures you save in Mandala Studio are created on your device and are not uploaded.
 
-### Email correspondence
+## Hosting logs
 
-If you email us, we receive your email address and the information in your message. We use it to respond, investigate corrections, and handle the request. Please avoid sending sensitive personal information unless it is necessary.
+The Site is hosted by [Vercel](https://vercel.com/legal/privacy-policy). To deliver and protect the Site, Vercel processes technical details of each request, such as IP address, browser type, the page requested and the time. These logs are kept under Vercel's own policies.
 
-### Analytics
+## Analytics
 
-We do not currently operate a third-party analytics or advertising measurement service on the Site.
+{{< analytics-status >}}
 
 ## Cookies and advertising
 
-The Site's AdSense publisher verification metadata and ads.txt record may be present for account and site verification. **Advertising requests and ad placements are currently disabled while we complete the required consent-management configuration.** We do not claim that a consent banner is active.
+{{< ads-status >}}
 
-If advertising is enabled in the future, we will update this policy and configure an appropriate Google-certified consent management platform for regions where Google requires one before serving ads or using advertising-related storage. Visitors will be given the choices and controls provided by that consent platform.
+When Google AdSense ads are shown on the Site, the following applies:
 
-When a consent message is active, the **Cookie choices** link in the footer reopens the choices provided by the consent platform. You can also control cookies through your browser settings. Blocking essential browser or hosting functionality may affect how the Site works.
+- Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this Site or other websites.
+- Google's advertising cookies enable it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.
+- You can opt out of personalised advertising in [Google Ads Settings](https://adssettings.google.com/), and out of some other vendors' cookies at [aboutads.info](https://www.aboutads.info/choices/).
+- Google explains its practices in [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
 
-Third-party vendors, including Google, may use cookies to serve ads
-based on a visitor's prior visits to this Site or other websites when
-advertising is enabled. Google's use of advertising cookies enables it
-and its partners to serve ads based on visits to this Site and other
-sites on the internet. Visitors may opt out of personalised
-advertising through
-[Google Ads Settings](https://adssettings.google.com/) and may opt
-out of some third-party vendors' use of cookies for personalised
-advertising through
-[aboutads.info](https://www.aboutads.info/choices/). Where Google
-requires a certified consent management platform, advertising storage
-and personalised ads will only be used in line with the choices made
-in that consent message.
+## Games from other publishers
 
-## Third-party websites
+Every game on the Site today is our own and loads from our own address. If we add a game that is hosted by another publisher, it will load only after you press Play. That publisher may then receive your IP address and may use its own cookies, analytics or ads. The game page will name the publisher so that you can check its privacy policy first.
 
-Collection pages may link to external websites. Those websites operate under their own privacy policies and we are not responsible for their data practices.
+## Email
+
+If you write to us, we receive your email address and whatever you include in the message. We use it to reply and to deal with your request, and we keep it only as long as we need it for that purpose or to meet a legal obligation. Please do not send sensitive personal information.
 
 ## Children
 
-The Site is intended for a general audience and is not directed at children under 13. We do not knowingly request personal information from children under 13. If you believe a child has sent us personal information, contact us so we can review the request.
+The Site is meant for a general audience and contains games that families may enjoy together. It has no accounts, chat or public comments, and we do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information, contact us and we will delete it.
 
-## Data retention and security
+## Your choices and rights
 
-Hosting providers retain technical logs according to their own policies. We retain email correspondence only as long as reasonably needed to respond, handle corrections, and maintain appropriate records. We use HTTPS where supported. No internet transmission or storage method can be guaranteed completely secure.
+You can block or delete cookies and local storage in your browser; the games will still run, but your best scores will not be kept. Depending on where you live, you may have the right to see, correct or delete personal information we hold about you. In practice that means email you have sent us. Write to us to make a request.
 
-## Your choices and requests
+## Security
 
-You may contact us to ask about personal information contained in an email conversation or to request correction or deletion where applicable. We may need to retain information where required by law or for legitimate record-keeping.
+The Site is served over HTTPS. No method of sending or storing information is completely secure, so we keep what we hold to a minimum.
 
 ## Changes to this policy
 
-We may update this policy when the Site's technology, services, or legal requirements change. The date at the top indicates the latest revision.
-
-## Contact
-
-Privacy questions and requests: **jaiswarabhishek12@gmail.com**
+We will update this page when the way the Site works changes, and the date at the top will show when that last happened.

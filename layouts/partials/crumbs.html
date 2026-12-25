@@ -1,0 +1,6 @@
+{{- $items := .items -}}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  {{- range $i, $c := $items }}<li>{{ if lt $i (sub (len $items) 1) }}<a href="{{ $c.url }}">{{ $c.name }}</a>{{ else }}<span aria-current="page">{{ $c.name }}</span>{{ end }}</li>{{ end -}}
+</ol></nav>
+{{- $ld := slice }}{{ range $i, $c := $items }}{{ $ld = $ld | append (dict "@type" "ListItem" "position" (add $i 1) "name" $c.name "item" (absURL $c.url)) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $ld | jsonify | safeJS }}</script>

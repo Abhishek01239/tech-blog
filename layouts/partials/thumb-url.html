@@ -1,0 +1,4 @@
+{{- /* Small thumbnail URL for the search index. */ -}}
+{{- $u := .Params.thumbnail -}}
+{{- with resources.Get (strings.TrimPrefix "/" $u) }}{{ if ne .MediaType.SubType "svg" }}{{ $u = (.Fill "640x400 webp q80").RelPermalink }}{{ end }}{{ end -}}
+{{- return $u -}}
