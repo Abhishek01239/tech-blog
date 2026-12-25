@@ -1,0 +1,2 @@
+{{- /* Accent colours of a category page, as CSS variables. */ -}}
+{{- return (safeCSS (printf "--c:%s;--c2:%s" .Params.color (.Params.color2 | default .Params.color))) -}}

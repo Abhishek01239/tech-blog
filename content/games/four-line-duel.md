@@ -16,8 +16,8 @@ keywords:
   - "connect"
   - "board game"
   - "friends"
-thumbnail: /images/games/four-line-duel.svg
-thumbnailAlt: "A blue vertical board with lime and coral discs, and a lime disc about to drop into a column"
+thumbnail: /images/games/four-line-duel.webp
+thumbnailAlt: "A blue standing board filled with lime and coral discs, four lime discs glowing in a diagonal line"
 source: original
 engine: four-line-duel
 embedUrl: ""

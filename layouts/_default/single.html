@@ -1,8 +1,12 @@
 {{ define "main" }}
-<article class="wrap page">
+<article class="wrap page doc">
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
   <h1>{{ .Title }}</h1>
   {{ with .Lastmod }}<p class="muted">Last updated <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time></p>{{ end }}
-  <div class="prose">{{ .Content }}</div>
+  <div class="doc-cols">
+    <div class="prose">{{ .Content }}</div>
+    <aside class="doc-side">{{ if in .TableOfContents "<li>" }}<nav aria-label="On this page"><h2>On this page</h2>{{ .TableOfContents }}</nav>{{ end }}
+      <a class="doc-play" href="/games/">{{ partial "thumb.html" (dict "page" (site.GetPage (printf "/games/%s" site.Params.heroGame) | default (index (partialCached "games.html" .) 0)) "kind" "cut" "sizes" "120px") }}<span><strong>Ready to play?</strong>Browse all games</span></a></aside>
+  </div>
 </article>
 {{ end }}

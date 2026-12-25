@@ -15,8 +15,8 @@ keywords:
   - "aim"
   - "physics"
   - "throw"
-thumbnail: /images/games/hoop-shot.svg
-thumbnailAlt: "An orange basketball flying toward a hoop above a city skyline at sunset"
+thumbnail: /images/games/hoop-shot.webp
+thumbnailAlt: "A basketball arcing into a neon-edged hoop above a glowing green court"
 source: original
 engine: hoop-shot
 embedUrl: ""

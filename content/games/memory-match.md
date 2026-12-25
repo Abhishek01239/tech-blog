@@ -15,8 +15,8 @@ keywords:
   - "concentration"
   - "brain"
   - "kids"
-thumbnail: /images/games/memory-match.svg
-thumbnailAlt: "Five playing cards on a teal table: two amber stars face up, a red heart, and two blue card backs"
+thumbnail: /images/games/memory-match.webp
+thumbnailAlt: "Two white cards showing gold stars, with heart, lightning and face-down cards floating around them"
 source: original
 engine: memory-match
 embedUrl: ""

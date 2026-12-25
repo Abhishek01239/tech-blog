@@ -2,18 +2,18 @@
 {{- $pg := .Paginator -}}
 <div class="wrap page">
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
-  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <div class="page-head"><div><h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p></div>{{ partial "surprise.html" (dict "class" "btn btn-ghost" "text" "Surprise me") }}</div>
   <form class="filters" id="filters" hidden>
-    <label>Name<input type="search" name="q" placeholder="Type a game or genre" maxlength="60" autocomplete="off"></label>
-    <label>Category<select name="category"><option value="">All categories</option>{{ range partialCached "categories.html" . }}<option value="{{ .File.ContentBaseName }}">{{ .Title }}</option>{{ end }}</select></label>
-    <label>Show<select name="show"><option value="">All games</option><option value="featured">Featured</option><option value="popular">Popular</option></select></label>
-    <label>Sort by<select name="sort"><option value="">Newest first</option><option value="az">Name, A to Z</option></select></label>
+    <fieldset class="chips"><legend>Category</legend><label class="chip"><input type="radio" name="category" value="" checked>All</label>{{ range partialCached "categories.html" . }}<label class="chip" style="{{ partial "tint.html" . }}"><input type="radio" name="category" value="{{ .File.ContentBaseName }}">{{ strings.TrimSuffix " Games" .Title }}</label>{{ end }}</fieldset>
+    <label class="f-q"><span>Name or genre</span><input type="search" name="q" placeholder="Filter this list" maxlength="60" autocomplete="off"></label>
+    <label><span>Show</span><select name="show"><option value="">All games</option><option value="featured">Editor's picks</option><option value="popular">Popular</option></select></label>
+    <label><span>Sort by</span><select name="sort"><option value="">Newest first</option><option value="az">Name, A to Z</option></select></label>
   </form>
   <p id="count" class="muted" role="status">{{ $pg.TotalNumberOfElements }} games</p>
-  <div class="grid" id="list" data-size="{{ $pg.PagerSize }}">{{ range $pg.Pages }}{{ partial "card.html" . }}{{ end }}</div>
+  <div class="grid" id="list" data-size="{{ $pg.PagerSize }}">{{ range $pg.Pages }}{{ partial "card.html" (dict "page" . "level" 2 "desc" true "sizes" "(max-width: 640px) 46vw, 390px") }}{{ end }}</div>
   <div class="more" id="more">{{ if gt $pg.TotalPages 1 }}{{ with $pg.Prev }}<a class="btn btn-ghost" href="{{ .URL }}">Previous page</a>{{ end }}<span>Page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}</span>{{ with $pg.Next }}<a class="btn btn-ghost" href="{{ .URL }}">Next page</a>{{ end }}{{ end }}</div>
   {{ partial "ad-slot.html" (dict "slot" "listing") }}
   <div class="prose">{{ .Content }}</div>
 </div>
-<template id="card-tpl"><article class="card"><a class="card-art" tabindex="-1" aria-hidden="true"><img alt="" width="640" height="400" loading="lazy" decoding="async"></a><div class="card-body"><h3><a></a></h3><a class="card-cat"></a><p></p><a class="btn btn-play">{{ partial "icon.html" "play" }}Play</a></div></article></template>
+{{ partial "card-tpl.html" . }}
 {{ end }}

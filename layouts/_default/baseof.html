@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>{{ partial "head.html" . }}</head>
-<body>
+<body{{ block "body" . }}{{ end }}>
 {{ partial "header.html" . }}
 <main id="main">{{ block "main" . }}{{ end }}</main>
 {{ partial "footer.html" . }}
+{{ partial "overlays.html" . }}
 </body>
 </html>

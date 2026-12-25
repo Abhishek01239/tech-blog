@@ -1,33 +1,75 @@
 {{ define "main" }}
-{{- $games := partial "games.html" . -}}
+{{- $games := partialCached "games.html" . -}}
 {{- $hero := site.GetPage (printf "/games/%s" site.Params.heroGame) | default (index $games 0) -}}
-{{- $featured := first 4 (where (where $games "Params.featured" true) "RelPermalink" "ne" $hero.RelPermalink) -}}
-<section class="hero" style="--art:url('{{ $hero.Params.thumbnail }}')">
+{{- $featured := where $games "Params.featured" true -}}{{- $popular := where $games "Params.popular" true -}}
+{{- $show := slice $hero }}{{ range $featured }}{{ if and (ne .RelPermalink $hero.RelPermalink) (lt (len $show) 5) }}{{ $show = $show | append . }}{{ end }}{{ end -}}
+{{- $in := newScratch }}{{ range $k, $v := dict "action" (slice "action-games" "adventure-games" "shooting-games") "puzzle" (slice "puzzle-games") "racing" (slice "racing-games") "arcade" (slice "arcade-games") "casual" (slice "casual-games") }}{{ $l := slice }}{{ range $g := $games }}{{ if intersect $g.Params.categories $v }}{{ $l = $l | append $g }}{{ end }}{{ end }}{{ $in.Set $k $l }}{{ end -}}
+{{- $portal := resources.Get "images/ui/portal.webp" -}}{{- $hc := partial "cat.html" $hero -}}
+<section class="hero" data-hero style="{{ partial "tint.html" $hc }}">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><b></b></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1>Discover Your Next Favorite Game</h1>
-      <p>Play free online games instantly. No downloads, no installations, just pure entertainment.</p>
-      <div class="row"><a class="btn btn-lg" href="{{ $hero.RelPermalink }}#play">{{ partial "icon.html" "play" }}Play Now</a><a class="btn btn-lg btn-ghost" href="/games/">Browse Games</a></div>
+      <p class="tag">{{ site.Params.tagline }}</p>
+      <h1>Your next <em>obsession</em> starts here.</h1>
+      <p>Discover epic browser games. Jump in instantly. No downloads. Just unlimited fun.</p>
+      <div class="row"><a class="btn btn-lg" href="/games/">Explore Games</a><a class="btn btn-lg btn-glass" href="{{ $hero.RelPermalink }}#play" data-hero-play>{{ partial "icon.html" "play" }}Play Featured Game</a></div>
     </div>
-    <a class="hero-game" href="{{ $hero.RelPermalink }}#play">
-      {{ partial "thumb.html" (dict "page" $hero "eager" true "alt" $hero.Params.thumbnailAlt "sizes" "(max-width: 900px) 92vw, 600px") }}
-      <span class="hero-tag"><small>Featured game</small><strong>{{ $hero.Title }}</strong></span><span class="hero-play">{{ partial "icon.html" "play" }}</span>
-    </a>
+    <div class="stage">
+      <div class="portal">
+        <div class="portal-art">{{ range $i, $g := $show }}{{ partial "thumb.html" (dict "page" $g "eager" (eq $i 0) "alt" (cond (eq $i 0) $g.Params.thumbnailAlt "") "sizes" "(max-width: 940px) 84vw, 560px" "class" (cond (eq $i 0) "on" "")) }}{{ end }}</div>
+        <img class="portal-ring" src="{{ ($portal.Resize "900x webp q82").RelPermalink }}" srcset="{{ ($portal.Resize "600x webp q82").RelPermalink }} 600w, {{ ($portal.Resize "900x webp q82").RelPermalink }} 900w" sizes="(max-width: 940px) 100vw, 680px" width="900" height="765" alt="" decoding="async">
+        <div class="portal-pop" aria-hidden="true">{{ range $i, $g := $show }}{{ partial "thumb.html" (dict "page" $g "kind" "cut" "eager" (eq $i 0) "sizes" "(max-width: 940px) 74vw, 540px" "class" (cond (eq $i 0) "on" "")) }}{{ end }}</div>
+      </div>
+      <div class="show" data-show>
+        {{- range $i, $g := $show }}{{ $c := partial "cat.html" $g }}
+        <div class="show-card{{ if not $i }} on{{ end }}" style="{{ partial "tint.html" $c }}"{{ if $i }} hidden{{ end }}><div><a class="show-cat" href="{{ $c.RelPermalink }}">{{ $c.Title }}</a><h2>{{ $g.Title }}</h2><p>{{ $g.Params.summary }}</p></div><a class="show-play" href="{{ $g.RelPermalink }}#play" aria-label="Play {{ $g.Title }}">{{ partial "icon.html" "play" }}</a></div>{{ end }}
+      </div>
+      <div class="picker" role="group" aria-label="Choose a featured game">{{ range $i, $g := $show }}<button type="button" aria-pressed="{{ eq $i 0 }}" aria-label="Show {{ $g.Title }}" style="{{ partial "tint.html" (partial "cat.html" $g) }}">{{ partial "thumb.html" (dict "page" $g "kind" "cut" "sizes" "60px" "eager" true) }}</button>{{ end }}</div>
+    </div>
   </div>
 </section>
-<section class="wrap sec"><div class="sec-head"><h2>Featured games</h2><a href="/games/?show=featured">All featured</a></div><div class="grid">{{ range $featured }}{{ partial "card.html" . }}{{ end }}</div></section>
-<section class="wrap sec"><div class="sec-head"><h2>Popular games</h2><a href="/popular-games/">See all popular</a></div><div class="grid">{{ range first 4 (where $games "Params.popular" true) }}{{ partial "card.html" . }}{{ end }}</div></section>
+<nav class="wrap shortcuts" aria-label="Category shortcuts">{{ range partialCached "categories.html" . }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</nav>
+
+<section class="wrap sec s-continue only-played" aria-label="Continue playing">{{ partial "head-row.html" (dict "title" "Continue playing" "icon" "clock" "url" "/my-zone/" "more" "My Zone" "rail" "r-cont") }}<div class="rail rail-wide" id="r-cont" data-list="recent" tabindex="0" role="group" aria-label="Recently played games"></div></section>
+
+<section class="wrap sec">{{ partial "head-row.html" (dict "title" "Spotlight" "note" "Easy to start, hard to stop." "icon" "bolt" "url" "/popular-games/") }}
+  <div class="bento">{{ range $i, $g := first 4 $popular }}{{ partial "card.html" (dict "page" $g "desc" true "class" (printf "b%d" $i) "sizes" (cond (lt $i 2) "(max-width: 640px) 92vw, 620px" "(max-width: 640px) 46vw, 310px")) }}{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#ff4d8d;--c2:#8b5cf6">{{ partial "head-row.html" (dict "title" "Editor's Picks" "note" "Chosen by the people who make the games." "icon" "star" "url" "/games/?show=featured" "rail" "r-picks") }}
+  <div class="rail rail-tall" id="r-picks" tabindex="0" role="group" aria-label="Editor's picks">{{ range $featured }}{{ partial "card.html" (dict "page" . "kind" "tall" "desc" true "sizes" "(max-width: 640px) 62vw, 240px") }}{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#06d6f0;--c2:#3b82f6">{{ partial "head-row.html" (dict "title" "Newly Added Games" "icon" "spark" "url" "/new-games/" "rail" "r-new") }}
+  <div class="rail rail-wide" id="r-new" tabindex="0" role="group" aria-label="Newly added games">{{ range first 8 $games }}{{ partial "card.html" (dict "page" . "date" true "sizes" "(max-width: 640px) 74vw, 330px") }}{{ end }}</div></section>
+
+<section class="band" style="--c:#ff3d5a;--c2:#8b5cf6"><div class="wrap band-in">
+  <div class="band-copy"><h2>Action &amp; Adventure</h2><p>Outrun traffic, hold off an invasion or find the way out with nothing but a lantern.</p><div class="row"><a class="btn btn-ghost btn-sm" href="/categories/action-games/">View All Action</a><a class="btn btn-ghost btn-sm" href="/categories/adventure-games/">View All Adventure</a></div></div>
+  <div class="fan">{{ range first 3 ($in.Get "action") }}{{ partial "card.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 30vw, 250px") }}{{ end }}</div></div></section>
+
+<section class="wrap sec" style="--c:#3b82f6;--c2:#06d6f0"><div class="board">{{ partial "head-row.html" (dict "title" "Puzzle Your Brain" "note" "Take your time. The clock is only sometimes ticking." "icon" "grid" "url" "/categories/puzzle-games/") }}
+  <div class="tiles">{{ range first 5 ($in.Get "puzzle") }}<a class="tile" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><span>{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "(max-width: 640px) 40vw, 190px") }}</span><strong>{{ .Title }}</strong><small>{{ .Params.summary }}</small></a>{{ end }}</div></div></section>
+
+{{ $race := $in.Get "racing" }}{{ with $race }}<section class="race" style="--c:#ff7a1a;--c2:#1f8bff">{{ $g := index . 0 }}
+  <div class="race-art">{{ partial "thumb.html" (dict "page" $g "sizes" "(max-width: 940px) 100vw, 900px") }}</div><div class="race-lines" aria-hidden="true"></div>
+  <div class="wrap race-in"><h2>Racing Fever</h2><p><strong>{{ $g.Title }}.</strong> {{ $g.Params.summary }}</p><div class="row"><a class="btn btn-lg" href="{{ $g.RelPermalink }}#play">{{ partial "icon.html" "play" }}Start your engine</a><a class="btn btn-lg btn-glass" href="/categories/racing-games/">View All Racing</a></div></div></section>{{ end }}
 <div class="wrap">{{ partial "ad-slot.html" (dict "slot" "home") }}</div>
-<section class="wrap sec"><div class="sec-head"><h2>Newly added games</h2><a href="/new-games/">See all new</a></div>
-  <ol class="new-list">{{ range first 6 $games }}{{ $c := site.GetPage (printf "/categories/%s" (index .Params.categories 0)) }}<li><a href="{{ .RelPermalink }}">{{ partial "thumb.html" (dict "page" . "sizes" "120px") }}<span><strong>{{ .Title }}</strong><small>{{ $c.Title }}</small><small>Added <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></small></span></a></li>{{ end }}</ol></section>
-<section class="wrap sec"><div class="sec-head"><h2>Game categories</h2><a href="/categories/">Compare categories</a></div><div class="cat-grid">{{ range partialCached "categories.html" . }}{{ partial "cat-tile.html" . }}{{ end }}</div></section>
-<section class="wrap sec why"><h2>Why play on Nexivo?</h2>
-  <dl>
-    <div><dt>Free online games</dt><dd>Every game on Nexivo is free, with no account, no coins to buy and no locked levels.</dd></div>
-    <div><dt>No downloads required</dt><dd>Games are built with HTML5 and run in the browser you already have. Press Play and the game loads.</dd></div>
-    <div><dt>Mobile and desktop</dt><dd>Each original game is made for touch and keyboard, so it works on a phone, a tablet or a laptop.</dd></div>
-    <div><dt>Easy to use</dt><dd>Controls and tips sit under every game. Search or pick a category to find something that fits your mood.</dd></div>
-    <div><dt>New games added regularly</dt><dd>New titles join the library once they have been played and checked. The <a href="/new-games/">New Games</a> page always shows the latest.</dd></div>
-  </dl>
-</section>
+
+<section class="wrap sec" style="--c:#a855f7;--c2:#ff4d8d">{{ partial "head-row.html" (dict "title" "Arcade Classics" "note" "No coins needed." "icon" "pad" "url" "/categories/arcade-games/" "rail" "r-arc") }}
+  <div class="rail arcade" id="r-arc" tabindex="0" role="group" aria-label="Arcade games">{{ range first 8 ($in.Get "arcade") }}<a class="cab" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><strong>{{ .Title }}</strong><span class="cab-screen">{{ partial "thumb.html" (dict "page" . "kind" "tall" "sizes" "(max-width: 640px) 56vw, 230px") }}</span><span class="cab-desk" aria-hidden="true"><i></i><b></b><b></b><b></b></span></a>{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#ff7ac6;--c2:#ffc23d">{{ partial "head-row.html" (dict "title" "Casual Fun" "note" "For coffee breaks and quiet evenings." "icon" "heart" "url" "/categories/casual-games/") }}
+  <div class="rail bubbles" tabindex="0" role="group" aria-label="Casual games">{{ range first 8 ($in.Get "casual") }}<a class="bubble" href="{{ .RelPermalink }}" style="{{ partial "tint.html" (partial "cat.html" .) }}"><span>{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "170px") }}</span><strong>{{ .Title }}</strong></a>{{ end }}</div></section>
+
+<section class="wrap sec" style="--c:#ffc23d;--c2:#ff4d8d">{{ partial "head-row.html" (dict "title" "Your Most Played" "note" "Counted on this device only. Nobody else sees it." "icon" "trophy" "url" "/my-zone/" "more" "My Zone") }}
+  <ol class="top5" data-list="most">{{ range seq 5 }}<li class="slot"><b>{{ . }}</b><span>{{ if eq . 1 }}Play a game to claim first place{{ else }}Open spot{{ end }}</span></li>{{ end }}</ol></section>
+
+<section class="wrap sec"><div class="reel" data-reel style="--c:#8b5cf6;--c2:#06d6f0">
+  <div class="reel-copy"><h2>Discover Something New</h2><p data-reel-text>Can't decide? Spin the reel and play whatever it lands on.</p><div class="row"><a class="btn btn-lg" href="/games/" data-spin>{{ partial "icon.html" "dice" }}<span>Spin the reel</span></a><a class="btn btn-lg btn-glass" data-reel-play hidden>{{ partial "icon.html" "play" }}<span>Play</span></a></div></div>
+  <div class="reel-win" aria-hidden="true"><div class="reel-strip">{{ range first 12 $games }}<span data-u="{{ .RelPermalink }}" data-t="{{ .Title }}" data-s="{{ .Params.summary }}" style="{{ partial "tint.html" (partial "cat.html" .) }}">{{ partial "thumb.html" (dict "page" . "kind" "cut" "sizes" "220px") }}</span>{{ end }}</div></div></div></section>
+
+<section class="wrap sec why"><h2>Free games, no catch</h2>
+  <dl><div><dt>Nothing to install</dt><dd>Games run in the browser you already have. Press play and you are in.</dd></div>
+    <div><dt>Nothing to sign up for</dt><dd>No account and no locked levels. Favourites and best scores stay on your device.</dd></div>
+    <div><dt>Made for any screen</dt><dd>Every game works with a keyboard or mouse and by touch.</dd></div>
+    <div><dt>Made here</dt><dd>Each game is an original, with its own artwork, instructions and tips.</dd></div></dl></section>
+{{ partial "card-tpl.html" . }}
 {{ end }}

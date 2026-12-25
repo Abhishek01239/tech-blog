@@ -17,8 +17,8 @@ keywords:
   - "relaxing"
   - "pattern"
   - "design"
-thumbnail: /images/games/mandala-studio.svg
-thumbnailAlt: "A twelve-petalled mandala in pink, cyan, amber and violet on a deep purple background"
+thumbnail: /images/games/mandala-studio.webp
+thumbnailAlt: "A layered mandala flower in violet, pink, gold and cyan floating above paint pots and a brush"
 source: original
 engine: mandala-studio
 embedUrl: ""

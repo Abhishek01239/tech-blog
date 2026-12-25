@@ -8,7 +8,7 @@ summary: ""
 categories:
   - casual-games
 keywords: []
-thumbnail: /images/games/{{ .File.ContentBaseName }}.svg
+thumbnail: /images/games/{{ .File.ContentBaseName }}.webp
 thumbnailAlt: ""
 source: original
 engine: {{ .File.ContentBaseName }}

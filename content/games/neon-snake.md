@@ -13,8 +13,8 @@ keywords:
   - "retro"
   - "classic"
   - "high score"
-thumbnail: /images/games/neon-snake.svg
-thumbnailAlt: "A bright green snake winding across a dark checkered board toward a red berry"
+thumbnail: /images/games/neon-snake.webp
+thumbnailAlt: "A glossy green snake with big eyes coiled on a dark tiled board beside two red berries"
 source: original
 engine: neon-snake
 embedUrl: ""

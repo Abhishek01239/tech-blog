@@ -17,8 +17,8 @@ keywords:
   - "quiz"
   - "kids"
   - "learning"
-thumbnail: /images/games/math-sprint.svg
-thumbnailAlt: "Five tilted tiles showing plus, minus, multiply, divide and equals signs on blue graph paper"
+thumbnail: /images/games/math-sprint.webp
+thumbnailAlt: "Chunky plus, multiply, divide and equals signs floating over a neon grid with a stopwatch behind"
 source: original
 engine: math-sprint
 embedUrl: ""

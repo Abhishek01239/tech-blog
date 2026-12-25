@@ -14,8 +14,8 @@ keywords:
   - "explore"
   - "dungeon"
   - "crystals"
-thumbnail: /images/games/lantern-maze.svg
-thumbnailAlt: "A small glowing lantern in a mossy stone maze with blue crystals nearby and a red flame wandering above"
+thumbnail: /images/games/lantern-maze.webp
+thumbnailAlt: "A smiling brass lantern character standing among stone maze walls and glowing blue crystals"
 source: original
 engine: lantern-maze
 embedUrl: ""

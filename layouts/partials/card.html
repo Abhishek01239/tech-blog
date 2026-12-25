@@ -1,10 +1,11 @@
-{{- $cat := index .Params.categories 0 -}}{{- $c := site.GetPage (printf "/categories/%s" $cat) -}}
-<article class="card">
-  <a class="card-art" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" .) }}</a>
-  <div class="card-body">
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <a class="card-cat" href="{{ $c.RelPermalink }}">{{ $c.Title }}</a>
-    <p>{{ .Params.summary }}</p>
-    <a class="btn btn-play" href="{{ .RelPermalink }}#play" aria-label="Play {{ .Title }}">{{ partial "icon.html" "play" }}Play</a>
-  </div>
+{{- /* Game card. Args: page, kind (wide or tall), sizes, class, desc (show the summary), level (heading level). */ -}}
+{{- $p := .page -}}{{- $c := partialCached "cat.html" $p $p.RelPermalink -}}{{- $new := gt $p.Date (now.AddDate 0 0 -30) -}}
+<article class="card {{ .class }}" data-slug="{{ $p.File.ContentBaseName }}" style="{{ partial "tint.html" $c }}">
+  <a class="card-link" href="{{ $p.RelPermalink }}">
+    <span class="card-art">{{ partial "thumb.html" (dict "page" $p "kind" (.kind | default "wide") "sizes" .sizes) }}</span>
+    <span class="card-play">{{ partial "icon.html" "play" }}</span>
+    <span class="card-info"><small>{{ $c.Title }}</small><strong role="heading" aria-level="{{ .level | default 3 }}">{{ $p.Title }}</strong>{{ if .desc }}<span class="card-desc">{{ $p.Params.summary }}</span>{{ end }}</span>
+  </a>
+  {{ if .date }}<span class="badge">Added {{ $p.Date.Format "2 Jan" }}</span>{{ else if $p.Params.featured }}<span class="badge badge-pick">{{ partial "icon.html" "star" }}Pick</span>{{ else if $new }}<span class="badge">New</span>{{ end }}
+  {{ partial "fav.html" $p }}
 </article>

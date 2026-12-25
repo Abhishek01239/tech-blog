@@ -1,12 +1,17 @@
 // Game page player: nothing from the game is downloaded until Play is pressed.
+import { store } from './store.js';
+
 const wrap = document.querySelector('[data-player]');
 const q = (s) => wrap.querySelector(s);
 const poster = q('.poster'), loading = q('.loading'), failed = q('.failed'), stage = q('.player'), restart = q('[data-restart]'), full = q('[data-full]');
+let counted = false; // one visit to a game counts as one play
 const own = wrap.dataset.kind === 'original';
 let frame, timer;
 
 function start() {
   clearTimeout(timer); frame?.remove();
+  // On phones the game takes over the space of the bottom navigation.
+  if (!document.body.classList.contains('playing')) { document.body.classList.add('playing'); if (innerWidth <= 940 && !isFull()) wrap.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   poster.hidden = true; failed.hidden = true; loading.hidden = false;
   frame = document.createElement('iframe');
   frame.title = `${wrap.dataset.title} game`;
@@ -20,7 +25,7 @@ function start() {
   stage.append(frame);
   timer = setTimeout(fail, own ? 15000 : 30000);
 }
-function ready() { clearTimeout(timer); loading.hidden = true; if (restart) restart.disabled = false; frame.focus(); frame.contentWindow?.focus(); }
+function ready() { if (!counted) { counted = true; store.played(wrap.dataset.slug); } clearTimeout(timer); loading.hidden = true; if (restart) restart.disabled = false; frame.focus({ preventScroll: true }); frame.contentWindow?.focus(); }
 function fail() { frame?.remove(); frame = null; loading.hidden = true; failed.hidden = false; if (restart) restart.disabled = true; }
 
 addEventListener('message', (e) => { // original games say "ready" once they are drawn
@@ -46,5 +51,6 @@ full.addEventListener('click', async () => {
 document.addEventListener('fullscreenchange', label);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('is-full')) pseudo(false); });
 
-// A Play button elsewhere on the site links to #play: put the player in view.
-if (location.hash === '#play') wrap.scrollIntoView({ block: 'start' });
+// Play buttons elsewhere on the site link to #play: start straight away.
+const auto = () => { if (location.hash === '#play') { wrap.scrollIntoView({ block: 'start', behavior: 'instant' }); if (!frame) start(); } };
+addEventListener('hashchange', auto); auto();

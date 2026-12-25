@@ -9,11 +9,18 @@ This policy explains what information is involved when you use **www.nexivo.org.
 
 ## The short version
 
-You can play every game without an account and without telling us who you are. Your scores stay on your own device. Our hosting company keeps ordinary technical logs.
+You can play every game without an account and without telling us who you are. Your scores, favourites and recent games stay on your own device. Our hosting company keeps ordinary technical logs.
 
 ## Information saved on your device
 
-Our original games use your browser's local storage to remember two things: your best score in each game and whether you turned the sound off. This information stays in your browser. It is not sent to us, and we cannot see it. You can remove it at any time by clearing the Site's data in your browser settings.
+The Site uses your browser's local storage to remember:
+
+- your best score in each original game;
+- whether you turned the sound off;
+- which games you opened, how many times and when, to fill the "Continue playing" and "Your Most Played" lists;
+- the games you marked as favourites.
+
+This information stays in your browser. It is not sent to us, and we cannot see it. You can remove your lists with the "Clear My Zone" button on the [My Zone](/my-zone/) page, and everything at once by clearing the Site's data in your browser settings.
 
 Pictures you save in Mandala Studio are created on your device and are not uploaded.
 
@@ -50,7 +57,7 @@ The Site is meant for a general audience and contains games that families may en
 
 ## Your choices and rights
 
-You can block or delete cookies and local storage in your browser; the games will still run, but your best scores will not be kept. Depending on where you live, you may have the right to see, correct or delete personal information we hold about you. In practice that means email you have sent us. Write to us to make a request.
+You can block or delete cookies and local storage in your browser; the games will still run, but your best scores, favourites and recent games will not be kept. Depending on where you live, you may have the right to see, correct or delete personal information we hold about you. In practice that means email you have sent us. Write to us to make a request.
 
 ## Security
 

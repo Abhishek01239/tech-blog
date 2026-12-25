@@ -15,8 +15,8 @@ keywords:
   - "traffic"
   - "speed"
   - "road"
-thumbnail: /images/games/neon-racer.svg
-thumbnailAlt: "A lime green sports car chasing a red car down a neon-edged highway toward a setting sun"
+thumbnail: /images/games/neon-racer.webp
+thumbnailAlt: "An orange sports car with glowing cyan wheels on a neon track in front of a setting sun"
 source: original
 engine: neon-racer
 embedUrl: ""

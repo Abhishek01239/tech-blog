@@ -15,8 +15,8 @@ keywords:
   - "aliens"
   - "waves"
   - "spaceship"
-thumbnail: /images/games/space-defender.svg
-thumbnailAlt: "A cyan starfighter firing green bolts at a formation of red, amber and violet invaders above a ringed planet"
+thumbnail: /images/games/space-defender.webp
+thumbnailAlt: "A silver starfighter with cyan fins firing at spiky one-eyed invaders on a crimson sky"
 source: original
 engine: space-defender
 embedUrl: ""

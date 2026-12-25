@@ -3,7 +3,9 @@ title: "Arcade Games"
 seoTitle: "Free Arcade Games Online"
 linkTitle: "Arcade Games"
 weight: 3
-color: "#c8ff3e"
+color: "#a855f7"
+color2: "#ff4dd8"
+pattern: "scan"
 icon: '<circle cx="12" cy="6" r="3"/><path d="M12 9v6M5 15h14v5H5z"/>'
 intro: "Simple rules, rising speed and one more try."
 description: "Play free arcade games online: snake, space shooting, racing and hoops. Easy to learn, hard to put down, and ready in seconds on any device."

@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="wrap page">
+  {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
+  <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
+  <div class="worlds">{{ range partialCached "categories.html" . }}{{ $l := .Pages.ByDate.Reverse }}{{ $lead := index $l 0 }}{{ $k := .File.ContentBaseName }}{{ range $l }}{{ if eq (index .Params.categories 0) $k }}{{ $lead = . }}{{ end }}{{ end }}
+    <a class="world p-{{ .Params.pattern | default "rings" }}" href="{{ .RelPermalink }}" style="{{ partial "tint.html" . }}"><span class="chero-fx"></span><span class="world-txt"><strong role="heading" aria-level="2">{{ .Title }}</strong><span>{{ .Params.intro }}</span><small>{{ len $l }} {{ cond (eq (len $l) 1) "game" "games" }}</small></span>{{ partial "thumb.html" (dict "page" $lead "kind" "cut" "sizes" "190px") }}</a>{{ end }}</div>
+</div>
+{{ end }}

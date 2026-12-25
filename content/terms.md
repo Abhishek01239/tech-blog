@@ -31,7 +31,7 @@ Games from other publishers, where we carry them, remain the property of those p
 
 ## Scores
 
-Best scores are stored in your browser. Clearing your browser data, using private browsing or changing device will remove them, and we cannot restore them.
+Best scores, favourites and recent games are stored in your browser. Clearing your browser data, using private browsing or changing device will remove them, and we cannot restore them.
 
 ## Advertising and links
 

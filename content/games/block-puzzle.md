@@ -15,8 +15,8 @@ keywords:
   - "brain"
   - "drag and drop"
   - "relaxing"
-thumbnail: /images/games/block-puzzle.svg
-thumbnailAlt: "Colourful rounded blocks filling the lower rows of a purple grid while an amber T-shaped piece drops in"
+thumbnail: /images/games/block-puzzle.webp
+thumbnailAlt: "Glossy 3D blocks in blue, violet, pink and lime on a dark board, with a golden piece dropping in from above"
 source: original
 engine: block-puzzle
 embedUrl: ""

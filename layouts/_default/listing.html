@@ -1,9 +1,9 @@
-{{ define "main" }}{{/* Popular Games and New Games: set `list: popular` or `list: new` in the page. */}}
-{{- $g := partial "games.html" . -}}{{ if eq .Params.list "popular" }}{{ $g = where $g "Params.popular" true }}{{ end }}
+{{ define "main" }}{{/* Spotlight and New Games: set `list: popular` or `list: new` in the page. */}}
+{{- $g := partialCached "games.html" . -}}{{ $pop := eq .Params.list "popular" }}{{ if $pop }}{{ $g = where $g "Params.popular" true }}{{ end -}}
 <div class="wrap page">
   {{ partial "crumbs.html" (dict "items" (slice (dict "name" "Home" "url" "/") (dict "name" .Title "url" .RelPermalink))) }}
   <h1>{{ .Title }}</h1><p class="lead">{{ .Params.intro }}</p>
-  <div class="grid">{{ range first 48 $g }}{{ partial "card.html" . }}{{ end }}</div>
+  <div class="{{ cond $pop "grid grid-few" "grid grid-first" }}">{{ range $i, $p := first 48 $g }}{{ partial "card.html" (dict "page" $p "level" 2 "desc" true "date" (not $pop) "sizes" (cond (or $pop (eq $i 0)) "(max-width: 640px) 92vw, 620px" "(max-width: 640px) 46vw, 390px")) }}{{ end }}</div>
   {{ partial "ad-slot.html" (dict "slot" "listing") }}
   <div class="prose">{{ .Content }}</div>
 </div>

@@ -1,17 +1,19 @@
+{{ partial "sprite.html" . }}
 <a class="skip" href="#main">Skip to content</a>
+{{- $here := .RelPermalink -}}
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}<span>{{ upper site.Title }}</span></a>
-    <nav id="nav" class="nav" aria-label="Main">
-      {{- $here := .RelPermalink }}{{ range site.Menus.main }}
-      <a href="{{ .URL }}"{{ if or (eq .URL $here) (and (ne .URL "/") (hasPrefix $here .URL)) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    <a class="logo" href="/" aria-label="{{ site.Title }} home">{{ partial "logo.html" }}{{ partial "wordmark.html" }}</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+      <a href="/games/"{{ if eq .Section "games" }} aria-current="page"{{ end }}>Games</a>
+      <details class="drop" data-drop><summary{{ if hasPrefix $here "/categories/" }} class="on"{{ end }}>Categories{{ partial "icon.html" "down" }}</summary>
+        <div class="mega"><div class="mega-grid">{{ range partialCached "categories.html" . }}{{ partialCached "cat-tile.html" . .RelPermalink }}{{ end }}</div><a class="mega-all" href="/categories/">All categories</a></div></details>
+      <a href="/new-games/"{{ if eq $here "/new-games/" }} aria-current="page"{{ end }}>New Games</a>
     </nav>
-    <form class="search" id="search" action="/games/" method="get" role="search">
-      {{ partial "icon.html" "search" }}
-      <input type="search" name="q" placeholder="Search games" aria-label="Search games" autocomplete="off" maxlength="60" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
-      <div id="suggest" class="suggest" role="listbox" aria-label="Game suggestions" hidden></div>
-    </form>
-    <button class="icon-btn only-small" type="button" data-toggle="search" aria-controls="search" aria-expanded="false" aria-label="Search">{{ partial "icon.html" "search" }}</button>
-    <button class="icon-btn only-small" type="button" data-toggle="nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{ partial "icon.html" "menu" }}</button>
+    <a class="find" href="/games/" data-search aria-haspopup="dialog">{{ partial "icon.html" "search" }}<span>Search games</span><kbd>/</kbd></a>
+    {{ partial "surprise.html" (dict "class" "icon-btn wide-only" "text" "Random game") }}
+    <a class="icon-btn" href="/my-zone/"{{ if eq $here "/my-zone/" }} aria-current="page"{{ end }}>{{ partial "icon.html" "heart" }}<span>My Zone</span></a>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog">{{ partial "icon.html" "menu" }}<span>Menu</span></button>
   </div>
 </header>
