@@ -1,0 +1,15 @@
+{
+  "queue": ["hoop-shot", "neon-snake", "space-defender", "block-puzzle", "math-sprint", "lantern-maze", "memory-match", "four-line-duel", "mandala-studio", "neon-racer"],
+  "games": {
+    "neon-racer": { "end": "Can you beat|{score}?", "category": "racinggame", "lines": [["How long would you last?", "Squeeze past for bonus points", "It only gets faster!"], ["Four lanes. No brakes.", "Grab the green energy cells", "One gap. Take it!"]] },
+    "neon-snake": { "end": "Can you beat|{score}?", "category": "snakegame", "lines": [["One wrong turn and it’s over", "Eat, grow, repeat", "Now dodge your own tail!"], ["How long can you grow?", "Every bite makes it faster", "Watch that tail!"]] },
+    "hoop-shot": { "end": "Can you beat|{score}?", "category": "basketballgame", "lines": [["Can you make every shot?", "Pull back, aim, let go", "Streaks score more!"], ["Nothing but net?", "Clean shots score extra", "The hoop moves too!"]] },
+    "space-defender": { "end": "Can you beat|{score}?", "category": "spacegame", "lines": [["Don’t let one slip past", "Blast them before they land", "Here come more!"], ["Your ship against all of them", "Dodge the pink shots", "Hold the line!"]] },
+    "block-puzzle": { "end": "Can you beat|{score}?", "category": "puzzlegame", "lines": [["Where would you put it?", "Fill a line to clear it", "Combos score big!"], ["Looks easy, right?", "Think one piece ahead", "Don’t run out of room!"]] },
+    "math-sprint": { "end": "Can you beat|{score}?", "category": "mathgame", "lines": [["Can you answer faster?", "Say it before the tap!", "Wrong answers cost time"], ["Quick! What’s the answer?", "Four choices, one is right", "How is your streak?"]] },
+    "lantern-maze": { "end": "Can you find|the way out?", "category": "mazegame", "lines": [["Get out before the light dies", "Collect every crystal", "Then find the gate!"], ["Lost in the dark?", "Grab all the crystals first", "Run for the gate!"]] },
+    "memory-match": { "end": "How good is|your memory?", "category": "memorygame", "lines": [["Remember where they are?", "Find every pair", "Did you spot it first?"], ["Test your memory", "Two cards at a time", "Keep the streak going!"]] },
+    "four-line-duel": { "end": "Could you beat|the computer?", "category": "strategygame", "lines": [["Could you beat this computer?", "Line up four to win", "Spot the winning move?"], ["You against the computer", "Block. Plan. Strike.", "Four in a row!"]] },
+    "mandala-studio": { "end": "What would|you draw?", "category": "drawinggame", "lines": [["Draw one line. Watch this.", "Every stroke blooms", "So satisfying"], ["Anyone can draw this", "Pick a colour and go", "Look at it now!"]] }
+  }
+}

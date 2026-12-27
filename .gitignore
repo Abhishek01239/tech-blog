@@ -26,3 +26,6 @@ models/
 # Logs and reports scratch
 *.log
 backup/
+
+# Promo videos made by tools/promo
+promo-out/
