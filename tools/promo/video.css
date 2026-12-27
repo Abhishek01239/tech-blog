@@ -1,0 +1,12 @@
+html{height:960px;background:var(--game)}body{height:719px!important;margin:150px 0 0!important}
+#hud button{visibility:hidden}
+.promo{position:fixed;left:0;width:540px;z-index:9;text-align:center;font-family:Lilita;color:#1c1240}
+#cap{top:0;height:150px;display:grid;place-items:center;background:var(--game)}
+#cap span{font-size:50px;line-height:1.04;color:#fff;-webkit-text-stroke:12px #1c1240;paint-order:stroke fill;padding:12px 22px 0;text-wrap:balance}
+#band{bottom:0;height:91px;background:#ffd23a;display:flex;align-items:center;justify-content:center;gap:22px;font-size:30px}
+#card{top:0;height:960px;background:repeating-conic-gradient(from 0deg at 50% 40%,#ffd94f 0 7.5deg,#ffcd2b 7.5deg 15deg)}#card[hidden]{display:none}
+#card>*{position:absolute;left:0;right:0;margin:auto}#ask{top:92px;font-size:56px;line-height:1.02}#ask b{color:#e01e55;font-weight:400}
+#pic{top:216px;width:330px;height:330px;border:9px solid #fff;border-radius:44px;box-shadow:0 9px 0 #d99b00;box-sizing:border-box}
+#at{top:596px;font-size:33px;line-height:1}#url{top:638px;font-size:68px;color:#e01e55}#note{top:738px;font:600 27px Fredoka}
+#finger{position:fixed;z-index:8;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#ffffff8c;border:5px solid #1c1240;box-sizing:border-box;pointer-events:none}#finger[hidden]{display:none}
+#bar button:not(.sw){display:none}
