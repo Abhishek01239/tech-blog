@@ -12,8 +12,6 @@
   --t1:clamp(2.4rem,1.6rem + 2.6vw,4rem);--t2:clamp(1.9rem,1.5rem + 1.3vw,2.7rem);--t3:clamp(1.6rem,1.35rem + .8vw,2.1rem);--t4:1.35rem;--t6:1rem;--t7:.9rem;
   --gut:clamp(12px,1.6vw,28px);--gap:clamp(9px,1vw,14px);--sec:clamp(32px,3.6vw,52px);--max:1520px;--r:22px;--pad:clamp(20px,2.6vw,40px);--head:74px;
   --ease:cubic-bezier(.3,1.5,.5,1);--fast:.16s;
-  /* names used by the Vulnerability Watch page */
-  --text:var(--ink);--card:var(--paper);--text-dim:var(--dim);--border:var(--line);--radius-sm:14px;--accent:var(--violet);--accent-hover:var(--pink)
 }
 
 /* ---------- Base ---------- */
@@ -102,7 +100,7 @@ a.tile:hover,.tile-dice:hover{scale:1.045;z-index:2;box-shadow:0 12px 26px #7a55
 .strip .card{flex:none;container-type:normal;box-shadow:none;border-radius:16px;padding:4px}.strip .card:hover{scale:1}.strip .card-link{display:flex;align-items:center;gap:10px;padding-right:14px}.strip .art{width:46px;border-radius:12px}.strip .card-info{padding:0}.strip .card strong{font-size:1.05rem;white-space:nowrap}.strip .fav,.strip small,.strip .card-desc{display:none}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:14px}.sec-head h2{margin:0!important}
 .sec-end{margin-top:10px}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px clamp(24px,4vw,64px);align-items:center}.about p+p{margin-top:.7em}.about a,.prose a,.vuln-page p a,.note a,.side a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--violet)}.about a:hover,.prose a:hover,.side a:hover{color:var(--pink)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px clamp(24px,4vw,64px);align-items:center}.about p+p{margin-top:.7em}.about a,.prose a,.note a,.side a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--violet)}.about a:hover,.prose a:hover,.side a:hover{color:var(--pink)}
 
 /* ---------- Coloured panel for one game ---------- */
 .feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--c);color:#fff;border:5px solid var(--paper);border-radius:32px;overflow:hidden;box-shadow:0 6px 0 var(--sun-edge);margin-top:12px}
@@ -151,7 +149,7 @@ a.tile:hover,.tile-dice:hover{scale:1.045;z-index:2;box-shadow:0 12px 26px #7a55
 .most{display:grid;gap:8px;counter-reset:n;max-width:760px}.most a{display:grid;grid-template-columns:2rem 60px minmax(0,1fr) auto;align-items:center;gap:14px;padding:6px 20px 6px 18px;background:var(--paper);border-radius:18px;counter-increment:n}.most a::before{content:counter(n);font:400 1.6rem/1 var(--display);color:var(--pink)}.most .art{border-radius:13px}.most strong{font:400 1.25rem/1.1 var(--display)}.most small{color:var(--dim);font-size:var(--t6)}
 .doc h1{margin:8px 0 4px}.doc>.muted{color:var(--ink)}.doc .doc-cols{margin-top:20px}.doc-side{position:sticky;top:calc(var(--head) + 12px);background:#ffffff8c;border-radius:24px;padding:20px 24px}.doc-side:empty{display:none}.doc-side h2{font-size:var(--t4);margin-bottom:6px}.doc-side li a{display:block;padding:7px 0;font-weight:600}.doc-side li a:hover{text-decoration:underline}
 .prose{text-wrap:pretty}.prose>*{max-width:70ch}.prose h2{font-size:var(--t3);margin:1.4em 0 .45em}.prose>h2:first-child{margin-top:0}.prose h3{margin:1.3em 0 .35em}.prose p,.prose ul,.prose ol,.prose table{margin-bottom:1em}.prose>:last-child{margin-bottom:0}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose ul,.prose ol{padding-left:1.25em}.prose li{margin-bottom:.35em}.prose li::marker{color:var(--pink);font-weight:700}.prose em{font-style:normal;font-weight:600}.prose table{border-collapse:collapse;width:100%}.prose th,.prose td{text-align:left;padding:10px 12px 10px 0;border-bottom:2px solid var(--line);vertical-align:top}.prose code{font-size:.9em;background:var(--tint);padding:2px 6px;border-radius:7px}
-.fc-cat{display:inline-block;margin-bottom:8px;font-weight:600}.vuln-table-wrap{background:var(--paper)}.vuln-critical{color:#b3123c!important}.vuln-high{color:#9a4a00!important}.vuln-page .vuln-field,.vuln-page .vuln-status,.vuln-page .vuln-note,.vuln-page .vuln-intro{color:var(--ink)}
+.fc-cat{display:inline-block;margin-bottom:8px;font-weight:600}
 
 /* ---------- Ads: at least 150px away from the player, never beside it ---------- */
 .ad{margin:var(--sec) auto 0;max-width:970px;min-height:120px;text-align:center}.ad>span{display:block;font-size:var(--t7);margin-bottom:6px}

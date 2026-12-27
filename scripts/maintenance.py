@@ -41,7 +41,7 @@ UA = "nexivo-maintenance/1.0 (+https://github.com/Abhishek01239/tech-blog)"
 TODAY = dt.date.today()
 
 # Paths that are not part of the built site or are generated/vendored.
-SKIP_PREFIXES = ("archive/", "node_modules/", "public/", "resources/", "reports/")
+SKIP_PREFIXES = ("node_modules/", "public/", "resources/", "reports/")
 TEXT_EXT = {".md", ".html", ".toml", ".json", ".yml", ".yaml", ".js", ".mjs", ".css",
             ".py", ".sh", ".txt", ".gotmpl", ".xml", ".svg"}
 BINARY_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".ico", ".pdf", ".zip",
@@ -513,7 +513,7 @@ def check_versions() -> Result:
             r.warnings.append(f"tag `{t}` does not follow vYYYY.MM.DD or vMAJOR.MINOR.PATCH")
     r.body.append("")
     r.body.append(f"Git tags: {len(tags)}" + (f" (latest `{sorted(tags)[-1]}`)" if tags else
-                  ". Releases are optional; the Release workflow creates date tags like `v2026.12.14`."))
+                  ". Tags are optional."))
     return r
 
 
