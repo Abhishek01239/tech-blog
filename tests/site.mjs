@@ -35,8 +35,8 @@ async function layouts() {
   await each(Object.entries(sizes), 2, async ([name, o]) => {
     const { defaultBrowserType, ...opt } = o, ctx = await browser.newContext(opt), page = await ctx.newPage();
     for (const u of [...urls, '/nope/']) {
-      page.allowErrors = u === '/nope/' || u === '/vuln-watch/'; watchOnce(page, name); await page.goto(site.base + u);
-      const r = await page.evaluate(() => { scrollTo(0, 1e6); const w = Math.min(document.documentElement.clientWidth, innerWidth, screen.width); return { over: document.documentElement.scrollWidth - w, bad: [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.right > w + 1 && b.width && !e.closest('.skip,.strip-list,.chips,.vuln-table-wrap,dialog'); }).slice(0, 2).map((e) => e.className || e.tagName) }; });
+      page.allowErrors = u === '/nope/'; watchOnce(page, name); await page.goto(site.base + u);
+      const r = await page.evaluate(() => { scrollTo(0, 1e6); const w = Math.min(document.documentElement.clientWidth, innerWidth, screen.width); return { over: document.documentElement.scrollWidth - w, bad: [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.right > w + 1 && b.width && !e.closest('.skip,.strip-list,.chips,dialog'); }).slice(0, 2).map((e) => e.className || e.tagName) }; });
       check(r.over <= 0, `${u} at ${name}: no sideways scroll`, JSON.stringify(r));
       await page.waitForFunction(() => [...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight && i.getBoundingClientRect().bottom > 0).every((i) => i.complete), null, { timeout: 5000 }).catch(() => {});
       check(await page.evaluate(() => [...document.images].every((i) => !i.complete || i.naturalWidth > 0 || i.loading === 'lazy' && !i.currentSrc)), `${u} at ${name}: images load`);

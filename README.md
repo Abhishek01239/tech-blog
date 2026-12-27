@@ -1,7 +1,7 @@
 # Nexivo
 
 <!-- auto:badges:start -->
-[![Site checks](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml) [![Weekly maintenance](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml) ![Games](https://img.shields.io/badge/games-10-C8FF3E)
+[![Site checks](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/site-checks.yml) [![Weekly maintenance](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml/badge.svg)](https://github.com/Abhishek01239/tech-blog/actions/workflows/weekly-maintenance.yml) ![Games](https://img.shields.io/badge/games-11-C8FF3E)
 <!-- auto:badges:end -->
 
 A free HTML5 games portal built with Hugo and deployed on Vercel.
@@ -11,13 +11,13 @@ Live: https://www.nexivo.org.in
 <!-- auto:stats:start -->
 | Library | Count |
 |---|---|
-| Published games | 10 |
-| Original games | 10 |
+| Published games | 11 |
+| Original games | 11 |
 | Licensed embeds | 0 |
 | Categories | 12 |
-| Words of written content | 6,192 |
+| Words of written content | 6,797 |
 
-_Updated automatically on 2026-12-25 by the weekly maintenance workflow._
+_Updated automatically on 2026-12-27 by the weekly maintenance workflow._
 <!-- auto:stats:end -->
 
 ## Contents
@@ -39,8 +39,8 @@ Each game is one file in `content/games/`, and original games have their code in
 [docs/game-management.md](docs/game-management.md). Licence records are in
 [docs/game-licenses.md](docs/game-licenses.md).
 
-The site published wallpapers until 25 December 2026. That version is in
-`archive/wallpaper-site-2026-12-25/`. Do not add wallpapers here.
+The site was a tech blog and then a wallpaper site until 25 December 2026. Those
+files are only in the Git history (last in commit `43ab0d7`). Do not add wallpapers here.
 
 ## Structure
 
@@ -96,9 +96,7 @@ python3 scripts/maintenance.py --help         # every individual tool
 | Site checks | every push and pull request | builds with Hugo, then fails on broken links, missing images, bad front matter or a game without its files or licence record |
 | Pull request checks | pull requests | commit messages, PR checklist, merge conflicts |
 | Weekly maintenance | Mondays | dashboard, external links, dependency updates, README stats, changelog, git backup |
-| Stale | daily | marks inactive issues and pull requests |
-| Labels | label file changes, new issues and PRs | syncs labels and applies them automatically |
-| Release | manual | tags a dated release with grouped notes |
+| Promo videos | twice a day | records a gameplay video and posts it to YouTube and Facebook ([details](tools/promo/README.md)) |
 
 Reports live in `reports/` ([dashboard](reports/maintenance.md)) and the
 weekly run's summary page.
@@ -108,39 +106,37 @@ weekly run's summary page.
 <!-- auto:tree:start -->
 ```text
 tech-blog/
-├── .github/  (12 files)
-    ├── workflows/  (7 files)
-├── .marketing/  (5 files)
+├── .github/  (7 files)
+    ├── workflows/  (4 files)
 ├── archetypes/  (1 files)
-├── archive/  (904 files)
-    ├── posts/  (327 files)
-    ├── tech-blog-2026-12-10/  (20 files)
-    ├── wallpaper-site-2026-12-25/  (556 files)
-├── assets/  (15 files)
+├── assets/  (23 files)
     ├── css/  (1 files)
     ├── games/  (12 files)
-    ├── js/  (2 files)
-├── content/  (34 files)
+    ├── js/  (3 files)
+    ├── originals/  (7 files)
+├── content/  (36 files)
     ├── categories/  (13 files)
     ├── games/  (11 files)
-├── data/  (1 files)
-├── docs/  (4 files)
-├── layouts/  (31 files)
-    ├── _default/  (6 files)
+    ├── originals/  (2 files)
+├── data/  (2 files)
+├── docs/  (6 files)
+    ├── originals/  (2 files)
+├── layouts/  (43 files)
+    ├── _default/  (4 files)
     ├── games/  (2 files)
-    ├── partials/  (15 files)
+    ├── originals/  (1 files)
+    ├── partials/  (26 files)
     ├── shortcodes/  (2 files)
 ├── reports/  (5 files)
     ├── history/  (1 files)
-├── scripts/  (12 files)
-├── static/  (61 files)
+├── scripts/  (1 files)
+├── static/  (75 files)
     ├── admin/  (32 files)
-    ├── css/  (1 files)
-    ├── data/  (1 files)
-    ├── fonts/  (2 files)
-    ├── images/  (21 files)
-    ├── js/  (1 files)
-├── tests/  (4 files)
+    ├── fonts/  (3 files)
+    ├── images/  (37 files)
+├── tests/  (6 files)
+├── tools/  (13 files)
+    ├── promo/  (10 files)
 ├── .gitignore
 ├── ADSENSE-CHECKLIST.md
 ├── CHANGELOG.md
