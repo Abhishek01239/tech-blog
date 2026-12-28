@@ -9,8 +9,25 @@ Generated automatically from commit messages by `scripts/maintenance.py changelo
 - Fix Make 4K workflow: pin torch/torchvision to a compatible pair ([`bbf62ab`](https://github.com/Abhishek01239/tech-blog/commit/bbf62ab))
 - fix: keep worklog job green without PAT and add read scopes ([`bb92256`](https://github.com/Abhishek01239/tech-blog/commit/bb92256))
 
-#### Wallpapers
+#### Games
 
+- Add Nexivo Originals and the first game, Shadow Shift ([`bedad74`](https://github.com/Abhishek01239/tech-blog/commit/bedad74))
+- Replace the wallpaper site with the Nexivo games portal ([`b18d4a7`](https://github.com/Abhishek01239/tech-blog/commit/b18d4a7))
+
+#### Wallpapers (retired)
+
+- Remove leftovers from the old blog and wallpaper site ([`34c08aa`](https://github.com/Abhishek01239/tech-blog/commit/34c08aa))
+- Publish 2026-12-25 Above the Clouds wallpaper collection ([`5eb0fbe`](https://github.com/Abhishek01239/tech-blog/commit/5eb0fbe))
+- Add 2026-12-25 mountain wallpapers (Glacier Valley Dawn, Sea of Clouds at Twilight) ([`b924584`](https://github.com/Abhishek01239/tech-blog/commit/b924584))
+- AdSense readiness: update content/wallpapers/_index.md ([`d8c3c6f`](https://github.com/Abhishek01239/tech-blog/commit/d8c3c6f))
+- Log 2026-12-24 painted summer skies in wallpaper log ([`4e6f26b`](https://github.com/Abhishek01239/tech-blog/commit/4e6f26b))
+- Add 2026-12-24 painted summer skies wallpapers ([`f8fd6ec`](https://github.com/Abhishek01239/tech-blog/commit/f8fd6ec))
+- Update wallpaper log for 2026-12-23 quiet planets ([`ac7d862`](https://github.com/Abhishek01239/tech-blog/commit/ac7d862))
+- Add 2026-12-23 quiet planets wallpaper post ([`6617360`](https://github.com/Abhishek01239/tech-blog/commit/6617360))
+- Add 2026-12-23 quiet planets wallpapers ([`decbc10`](https://github.com/Abhishek01239/tech-blog/commit/decbc10))
+- Update wallpaper log for 2026-12-22 tiny 3D worlds ([`3215e7a`](https://github.com/Abhishek01239/tech-blog/commit/3215e7a))
+- Add 2026-12-22 tiny 3D worlds wallpaper post ([`9fdcccd`](https://github.com/Abhishek01239/tech-blog/commit/9fdcccd))
+- Add 2026-12-22 tiny 3D worlds wallpapers ([`e774f85`](https://github.com/Abhishek01239/tech-blog/commit/e774f85))
 - Log 2026-12-21 quiet wildlife wallpapers ([`78bacbd`](https://github.com/Abhishek01239/tech-blog/commit/78bacbd))
 - Publish 2026-12-21 quiet wildlife wallpaper post ([`35f019b`](https://github.com/Abhishek01239/tech-blog/commit/35f019b))
 - Add 2026-12-21 quiet wildlife wallpapers ([`06de7ca`](https://github.com/Abhishek01239/tech-blog/commit/06de7ca))
@@ -48,18 +65,45 @@ Generated automatically from commit messages by `scripts/maintenance.py changelo
 
 - Publish 2026-12-15 Quiet Ocean Light post ([`03533c4`](https://github.com/Abhishek01239/tech-blog/commit/03533c4))
 
+#### Design
+
+- Rebuild the site in a bright, playful tile design ([`34ecb6f`](https://github.com/Abhishek01239/tech-blog/commit/34ecb6f))
+- Bring back the previous site design ([`3fa1027`](https://github.com/Abhishek01239/tech-blog/commit/3fa1027))
+- Redesign the whole site around original key art ([`2de2cb2`](https://github.com/Abhishek01239/tech-blog/commit/2de2cb2))
+- Redesign the portal around a neon play zone theme ([`ff0ae6b`](https://github.com/Abhishek01239/tech-blog/commit/ff0ae6b))
+- AdSense readiness: update layouts/partials/device-page.html ([`cf81c48`](https://github.com/Abhishek01239/tech-blog/commit/cf81c48))
+- AdSense readiness: update layouts/_default/baseof.html ([`261847d`](https://github.com/Abhishek01239/tech-blog/commit/261847d))
+
 #### Data
 
-- data: refresh Vulnerability Watch snapshot ([`f5f7b2b`](https://github.com/Abhishek01239/tech-blog/commit/f5f7b2b)) ×2
+- data: refresh Vulnerability Watch snapshot ([`f7303d3`](https://github.com/Abhishek01239/tech-blog/commit/f7303d3)) ×3
 
 #### Automation
 
+- Post two promo videos a day from GitHub Actions ([`c4335bd`](https://github.com/Abhishek01239/tech-blog/commit/c4335bd))
 - Add repository maintenance automation ([`2f01be5`](https://github.com/Abhishek01239/tech-blog/commit/2f01be5))
 - revert: remove the daily GitHub article workflow ([`cee6375`](https://github.com/Abhishek01239/tech-blog/commit/cee6375))
 - feat: add daily private GitHub worklog automation ([`931c948`](https://github.com/Abhishek01239/tech-blog/commit/931c948))
 
+#### SEO & AdSense
+
+- AdSense readiness: update contact.md and privacy.md ([`7bc9131`](https://github.com/Abhishek01239/tech-blog/commit/7bc9131))
+- AdSense readiness: update content/guides/_index.md ([`65340e2`](https://github.com/Abhishek01239/tech-blog/commit/65340e2))
+- AdSense readiness: update content/phone/_content.gotmpl ([`ef1fd9b`](https://github.com/Abhishek01239/tech-blog/commit/ef1fd9b))
+- AdSense readiness: update content/desktop/_content.gotmpl ([`1c69ea9`](https://github.com/Abhishek01239/tech-blog/commit/1c69ea9))
+- AdSense readiness: update ADSENSE-CHECKLIST.md ([`e9827a4`](https://github.com/Abhishek01239/tech-blog/commit/e9827a4))
+
 #### Other changes
 
+- Post one YouTube video a day and bring back videos a platform missed ([`d5ef5d6`](https://github.com/Abhishek01239/tech-blog/commit/d5ef5d6))
+- Add the Google Search Console verification file ([`c3c1630`](https://github.com/Abhishek01239/tech-blog/commit/c3c1630))
+- Add a promo video maker that records real gameplay ([`0e02dc1`](https://github.com/Abhishek01239/tech-blog/commit/0e02dc1))
+- Add final character artwork and share images ([`1e95d71`](https://github.com/Abhishek01239/tech-blog/commit/1e95d71))
+- Add the final key art and new share images ([`b29d996`](https://github.com/Abhishek01239/tech-blog/commit/b29d996))
+- Say in the privacy policy that Originals save progress ([`48f1d7c`](https://github.com/Abhishek01239/tech-blog/commit/48f1d7c))
+- Log 2026-12-25 Above the Clouds collection ([`7cd9eb1`](https://github.com/Abhishek01239/tech-blog/commit/7cd9eb1))
+- Publish 2026-12-24 painted summer skies collection ([`8d60f6f`](https://github.com/Abhishek01239/tech-blog/commit/8d60f6f))
+- chore: weekly maintenance report 2026-12-21 ([`c3856c7`](https://github.com/Abhishek01239/tech-blog/commit/c3856c7))
 - Log 2026-12-19 city nights collection ([`fa18e7d`](https://github.com/Abhishek01239/tech-blog/commit/fa18e7d))
 - Log 2026-12-16 Desert Light collection ([`f9f4945`](https://github.com/Abhishek01239/tech-blog/commit/f9f4945))
 - Log 2026-12-15 Quiet Ocean Light collection ([`f126d6b`](https://github.com/Abhishek01239/tech-blog/commit/f126d6b))
@@ -149,6 +193,10 @@ Generated automatically from commit messages by `scripts/maintenance.py changelo
 - fix: run Hugo directly on Vercel ([`156f2df`](https://github.com/Abhishek01239/tech-blog/commit/156f2df))
 - fix: add pinned Hugo Vercel build script ([`7511e85`](https://github.com/Abhishek01239/tech-blog/commit/7511e85))
 
+#### Games
+
+- Add article: OpenAI releases 722 AI-generated math manuscripts including Unique Games proof claim ([`802388c`](https://github.com/Abhishek01239/tech-blog/commit/802388c))
+
 #### Content
 
 - Add generated covers for 21 articles missing images ([`a1b5114`](https://github.com/Abhishek01239/tech-blog/commit/a1b5114))
@@ -201,7 +249,6 @@ Generated automatically from commit messages by `scripts/maintenance.py changelo
 - Add Cloudinary hero image for Anthropic Cyber Mission OSS Scanner post ([`1a87848`](https://github.com/Abhishek01239/tech-blog/commit/1a87848))
 - Add Cloudinary hero image for Anthropic Claude unintended actions post ([`25b43ff`](https://github.com/Abhishek01239/tech-blog/commit/25b43ff))
 - Add Cloudinary hero image for Anthropic internet cutoff post ([`e524b47`](https://github.com/Abhishek01239/tech-blog/commit/e524b47))
-- Add article: OpenAI releases 722 AI-generated math manuscripts including Unique Games proof claim ([`802388c`](https://github.com/Abhishek01239/tech-blog/commit/802388c))
 - Add article: SoftBank seeks up to $100B from Gulf investors for AI acquisition fund ([`10eb2cb`](https://github.com/Abhishek01239/tech-blog/commit/10eb2cb))
 - Publish: SEBI to issue AI and ML guidelines for capital markets with kill switches and human oversight ([`75e44dc`](https://github.com/Abhishek01239/tech-blog/commit/75e44dc))
 - Add article: SpaceX agrees to buy 800 MHz spectrum for Starlink Mobile carrier plans ([`8a59e96`](https://github.com/Abhishek01239/tech-blog/commit/8a59e96))
