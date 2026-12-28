@@ -17,13 +17,18 @@ Shadow Shift has no automated player here yet.
 
 ## Posting automatically
 
-`.github/workflows/promo-videos.yml` runs twice a day (12:22 and 18:22 in India; GitHub can start late). Each run makes one video and posts it to YouTube through Buffer and to Facebook through Composio.
+`.github/workflows/promo-videos.yml` runs twice a day. It posts to YouTube through Buffer and to Facebook through Composio. GitHub starts this repository's timed jobs about 5 to 7 hours late, so the times in the file are early on purpose.
 
 It needs two repository secrets, under Settings → Secrets and variables → Actions:
 
 - `BUFFER_API_KEY`: from Buffer, Settings → API, with permission to read and write posts and assets.
 - `COMPOSIO_API_KEY`: from the Composio account where the Facebook Page is connected.
 
-`publish.mjs` reads the posts already on both platforms and picks the game with the fewest videos, so nothing else needs saving. It posts at most two videos a day, at least three hours apart. If a video reached YouTube but not Facebook, the next run adds it to Facebook. A failed run turns red and GitHub emails the owner.
+`publish.mjs` reads the posts already on both platforms and picks, for each one, the game with the fewest videos there, so nothing else needs saving. The two can get different games. A video that one of them missed is made again on a later run.
+
+- Facebook: at most two a day, at least three hours apart.
+- YouTube: one in 24 hours, because Buffer refused a second one on this account ("maximum number of posts YouTube allows in a day (1)"). If the limit rises, change `YOUTUBE_GAP_HOURS` in `publish.mjs`.
+
+A failed run turns red and GitHub emails the owner.
 
 To test without posting: Actions → Promo videos → Run workflow, with "Post for real" off. To stop: open the same page, then the "…" menu → Disable workflow.

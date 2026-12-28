@@ -1,12 +1,13 @@
-# Records a new gameplay video twice a day and posts it to YouTube and Facebook.
+# Records gameplay videos twice a day. Facebook gets up to two a day and YouTube one, Buffer's free limit.
 # Needs two repository secrets: BUFFER_API_KEY and COMPOSIO_API_KEY.
 # A push that changes the video tools only makes a test video. It gets no keys and posts nothing.
 name: Promo videos
 
 on:
   schedule:
-    - cron: "52 6 * * *"        # 12:22 in India
-    - cron: "52 12 * * *"       # 18:22 in India
+    # GitHub starts this repository's timed jobs about 5 to 7 hours late, so these are early on purpose.
+    - cron: "52 0 * * *"        # 06:22 in India, usually runs around midday
+    - cron: "52 7 * * *"        # 13:22 in India, usually runs in the evening
   workflow_dispatch:
     inputs:
       post:
