@@ -8,21 +8,22 @@ import path from 'node:path';
 import { buffer, facebook } from './services.mjs';
 const here = import.meta.dirname, root = path.resolve(here, '../..'), out = path.join(root, 'promo-out'), dry = process.argv.includes('--dry-run');
 const { queue, games } = JSON.parse(readFileSync(`${here}/games.json`, 'utf8'));
-const PER_DAY = 2, GAP_HOURS = 3, HOUR = 3600e3, wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
+const PER_DAY = 2, GAP_HOURS = 3, YOUTUBE_GAP_HOURS = 24, HOUR = 3600e3, // Buffer's free plan lets one YouTube post through in 24 hours
+  wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const notes = [], problems = [], say = (t) => { console.log(t); notes.push(t); }, fail = (t) => { console.log(`PROBLEM: ${t}`); problems.push(t); };
 const done = () => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Promo video\n\n${[...notes, ...problems.map((p) => `**Problem:** ${p}`)].join('\n\n')}\n`); process.exit(problems.length ? 1 : 0); };
 const day = (t) => new Date(t + 5.5 * HOUR).toISOString().slice(0, 10); // days are counted in India time
 const gameOf = (text) => text?.match(/\/games\/([a-z0-9-]+)\//)?.[1], count = (list, g) => list.filter((p) => p.game === g).length;
 
-/** The next games to try, fewest videos first, and the round for each. */
-export function choose(youtube, page) {
-  return queue.map((g, i) => ({ game: g, i, posted: Math.max(count(youtube, g), count(page, g)) })).sort((a, b) => a.posted - b.posted || a.i - b.i).map(({ game, posted }) => ({ game, round: posted + 1 }));
+/** The next games to try on one platform, fewest videos there first, and the round for each. A video a platform missed is therefore made again later. */
+export function choose(posts) {
+  return queue.map((g, i) => ({ game: g, i, posted: count(posts, g) })).sort((a, b) => a.posted - b.posted || a.i - b.i).map(({ game, posted }) => ({ game, round: posted + 1 }));
 }
-/** Why nothing should be posted now, or an empty string. */
-export function hold(youtube, page, now) {
-  const times = [youtube, page].map((l) => l.filter((p) => p.game).map((p) => p.at));
-  if (times.some((l) => l.filter((t) => day(t) === day(now)).length >= PER_DAY)) return `Today already has ${PER_DAY} videos.`;
-  return times.flat().some((t) => now - t < GAP_HOURS * HOUR) ? `The last video is less than ${GAP_HOURS} hours old.` : '';
+/** Why a platform should get nothing now, or an empty string. */
+export function hold(posts, now, gap = GAP_HOURS) {
+  const times = posts.filter((p) => p.game).map((p) => p.at);
+  if (times.filter((t) => day(t) === day(now)).length >= PER_DAY) return `today already has ${PER_DAY} videos.`;
+  return times.some((t) => now - t < gap * HOUR) ? `the last video is less than ${gap} hours old.` : '';
 }
 /** The titles and texts for a finished video. */
 export function texts(info) {
@@ -53,30 +54,35 @@ async function main() {
     facebook.gameOf = gameOf; try { page = await facebook.posts(); } catch (e) { pageOk = false; fail(`Facebook could not be read, so only YouTube is used this time: ${e.message}`); }
     say(`Earlier game videos: ${youtube.filter((p) => p.game).length} on YouTube, ${page.filter((p) => p.game).length} on Facebook.`);
   }
-  const why = hold(youtube, page, Date.now()); if (why) { say(`${why} Nothing to post now.`); if (!dry) return done(); }
+  const holdYoutube = hold(youtube, Date.now(), YOUTUBE_GAP_HOURS), holdPage = pageOk || missing.length ? hold(page, Date.now()) : 'it could not be read.';
+  if (holdYoutube) say(`YouTube gets nothing now: ${holdYoutube}`); if (holdPage) say(`Facebook gets nothing now: ${holdPage}`);
 
-  // If the last video reached YouTube but not Facebook, put it there first.
-  const last = youtube.filter((p) => p.game).sort((a, b) => b.at - a.at)[0];
-  if (pageOk && last?.source && Date.now() - last.at < 40 * HOUR && !page.some((p) => p.game === last.game && Math.abs(p.at - last.at) < 40 * HOUR)) {
-    const g = games[last.game], title = last.title || last.game, link = `https://www.nexivo.org.in/games/${last.game}/`;
-    if (dry) say(`Would first put the missed ${last.game} video on Facebook.`);
-    else if (g) try { await toFacebook(last.source, last.game, { title, facebook: `${title}\n\n${g.about}\n\nPlay free, no download: ${link}\n\n${g.ask} Tell us below 👇`, comment: `Play free here: ${link}` }); } catch (e) { fail(`the missed Facebook video failed again: ${e.message}`); }
-  }
+  const made = {}; // each video is made once, even when both platforms get it
+  const video = async (posts) => { // if one game's video fails its checks, try the next game
+    for (const { game, round } of choose(posts).slice(0, 3)) {
+      const name = `${game}-${round}`, file = `${out}/${name}/info.json`;
+      if (!(name in made)) {
+        const r = spawnSync(process.execPath, ['--no-warnings', `${here}/make.mjs`, game, `${round}`, out], { stdio: 'inherit', timeout: 15 * 60e3 });
+        made[name] = r.status === 0 && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null; if (!made[name]) fail(`the ${game} video (round ${round}) did not pass its checks, so it was not used`);
+      }
+      const info = made[name]; if (!info) continue;
+      const live = await fetch(info.link); if (!live.ok) throw new Error(`${info.link} answered ${live.status}, so nothing was posted`);
+      say(`Video: ${info.title}, round ${info.round}, ${info.seconds} seconds, score ${info.score}`); return info;
+    }
+    throw new Error('no usable video was made, so nothing was posted');
+  };
+  const stored = async (info) => (info.asset ||= await buffer.upload(info.video));
 
-  let info; // if one game's video fails its checks, try the next game
-  for (const { game, round } of choose(youtube, page).slice(0, 3)) {
-    const r = spawnSync(process.execPath, ['--no-warnings', `${here}/make.mjs`, game, `${round}`, out], { stdio: 'inherit', timeout: 15 * 60e3 }), file = `${out}/${game}-${round}/info.json`;
-    if (r.status === 0 && existsSync(file)) { info = JSON.parse(readFileSync(file, 'utf8')); break; }
-    fail(`the ${game} video (round ${round}) did not pass its checks, so it was not used`);
-  }
-  if (!info) { fail('no usable video was made, so nothing was posted'); return done(); }
-  const live = await fetch(info.link); if (!live.ok) { fail(`${info.link} answered ${live.status}, so nothing was posted`); return done(); }
-  const text = texts(info); say(`Video: ${info.title}, round ${info.round}, ${info.seconds} seconds, score ${info.score}`);
-  if (dry) { say(`YouTube title: ${text.title}`); say(`YouTube text:\n${text.youtube}`); say(`Facebook text:\n${text.facebook}`); say('Test run: nothing was posted.'); return done(); }
-
-  const asset = await buffer.upload(info.video);
-  try { say(`YouTube: ${await buffer.short(asset.id, text.title, text.youtube, info.game, gameOf)}`); } catch (e) { fail(`YouTube: ${e.message}`); }
-  if (pageOk) try { await toFacebook(asset.source, info.game, text); } catch (e) { fail(`Facebook: ${e.message}`); }
+  if (!holdYoutube || dry) try {
+    const info = await video(youtube), text = texts(info);
+    if (dry) say(`YouTube title: ${text.title}\nYouTube text:\n${text.youtube}`);
+    else say(`YouTube: ${await buffer.short((await stored(info)).id, text.title, text.youtube, info.game, gameOf)}`);
+  } catch (e) { if (/maximum number of posts/i.test(e.message)) say('YouTube: the daily limit is used up, so this video waits for a later run.'); else fail(`YouTube: ${e.message}`); }
+  if (!holdPage || dry) try {
+    const info = await video(page), text = texts(info);
+    if (dry) say(`Facebook text:\n${text.facebook}`); else await toFacebook((await stored(info)).source, info.game, text);
+  } catch (e) { fail(`Facebook: ${e.message}`); }
+  if (dry) say('Test run: nothing was posted.');
   done();
 }
 if (process.argv[1] === import.meta.filename) main().catch((e) => { fail(e.message); done(); });
