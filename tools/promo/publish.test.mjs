@@ -13,7 +13,7 @@ assert.equal(hold([], now), ''); assert.equal(hold([at(6)], now), ''); assert.ma
 assert.match(hold([at(23)], now, 72), /less than 72/, 'one YouTube video in three days'); assert.equal(hold([at(73)], now, 72), '');
 assert.equal(together([at(50), at(90, 'neon-racer')], [at(49)]).length, 2, 'a video both services know counts once'); assert.equal(together([at(300)], [at(1)]).length, 2, 'a second round counts');
 for (const g of queue) {
-  assert.equal(games[g].lines.length, 4, g); for (const l of games[g].lines) { assert.equal(l.length, 3); const t = texts({ game: g, title: 'Shadow Name Here', score: 123456, hook: l[0], link: `https://www.nexivo.org.in/games/${g}/`, tag: games[g].category }); assert.ok(t.title.length <= 100, t.title); assert.ok(!/[<>]/.test(t.title + t.youtube)); assert.ok(t.facebook.includes(`/games/${g}/`) && t.youtube.includes(`/games/${g}/`)); }
+  assert.equal(games[g].lines.length, 4, g); for (const l of games[g].lines) { assert.equal(l.length, 3); const t = texts({ game: g, title: 'Shadow Name Here', score: 123456, hook: l[0], link: `https://www.nexivo.org.in/games/${g}/`, tag: games[g].category }); assert.ok(t.title.length <= 100, t.title); assert.match(t.youtube, /^[^\n]*?[.!?…] /, 'the first sentence ends'); assert.ok(!/[<>]/.test(t.title + t.youtube)); assert.ok(t.facebook.includes(`/games/${g}/`) && t.youtube.includes(`/games/${g}/`)); }
 }
 
 // The services, against pretend answers

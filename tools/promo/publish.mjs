@@ -32,7 +32,7 @@ export function together(old, now) {
 /** The titles and texts for a finished video. */
 export function texts(info) {
   const g = games[info.game], hook = g.end.includes('{score}') ? `Can you beat ${info.score.toLocaleString('en')}?` : info.hook;
-  return { title: `${hook} ${g.emoji} ${info.title}`, youtube: `${info.hook} ${g.about}\n\nPlay ${info.title} free, no download and no sign-up:\n${info.link}\n\n#Shorts #${info.tag} #browsergames`, facebook: `${hook} ${g.emoji} ${g.about}\n\nPlay free, no download: ${info.link}\n\n${g.ask} Tell us below 👇`, comment: `Play ${info.title} free here: ${info.link}` };
+  return { title: `${hook} ${g.emoji} ${info.title}`, youtube: `${info.hook}${/[.!?…]$/.test(info.hook) ? '' : '.'} ${g.about}\n\nPlay ${info.title} free, no download and no sign-up:\n${info.link}\n\n#Shorts #${info.tag} #browsergames`, facebook: `${hook} ${g.emoji} ${g.about}\n\nPlay free, no download: ${info.link}\n\n${g.ask} Tell us below 👇`, comment: `Play ${info.title} free here: ${info.link}` };
 }
 
 /** Puts one video on the Facebook Page and adds the link as a comment. Looks before it tries again, so nothing is posted twice. */
