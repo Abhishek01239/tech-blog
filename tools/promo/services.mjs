@@ -1,8 +1,7 @@
 // The two services promo videos are posted through. Keys come from the environment and are never printed.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-const { BUFFER_API_KEY, COMPOSIO_API_KEY, UPLOADPOST_API_KEY, UPLOADPOST_PROFILE, BUFFER_ORGANIZATION, BUFFER_CHANNEL, FACEBOOK_PAGE } = process.env;
+const { BUFFER_API_KEY, COMPOSIO_API_KEY, YOUTUBE_LOGIN, BUFFER_ORGANIZATION, YOUTUBE_CHANNEL, FACEBOOK_PAGE } = process.env;
 const wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const call = async (name, url, options) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(180e3), ...options }), body = await r.text(); let json; try { json = JSON.parse(body); } catch { /* not JSON */ }
@@ -10,21 +9,8 @@ const call = async (name, url, options) => {
   return { r, body, json };
 };
 
-// ---- Buffer (keeps the file for Facebook, and knows the first YouTube videos) ----
-// Buffer's free plan stopped posting to YouTube by itself in December 2026.
-const graph = async (query, variables) => {
-  const { json } = await call('Buffer', 'https://api.buffer.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${BUFFER_API_KEY}` }, body: JSON.stringify({ query, variables }) });
-  if (json?.errors?.length) throw new Error(`Buffer: ${json.errors[0].message}`); return json.data;
-};
+// ---- Buffer (only stores the file, so that Facebook can fetch it) ----
 export const buffer = {
-  /** Every post on the channel that is live or on its way. */
-  async posts() {
-    const all = []; let after = null;
-    do {
-      const { posts } = await graph(`query($after: String, $input: PostsInput!) { posts(first: 100, after: $after, input: $input) { pageInfo { endCursor hasNextPage } edges { node { id status text createdAt metadata { ... on YoutubePostMetadata { title } } assets { source } } } } }`, { after, input: { organizationId: BUFFER_ORGANIZATION, filter: { channelIds: [BUFFER_CHANNEL], status: ['sent', 'sending', 'scheduled'] }, sort: [{ field: 'createdAt', direction: 'desc' }] } });
-      all.push(...posts.edges.map(({ node: n }) => ({ id: n.id, text: n.text, at: Date.parse(n.createdAt), title: n.metadata?.title, source: n.assets?.[0]?.source }))); after = posts.pageInfo.hasNextPage ? posts.pageInfo.endCursor : null;
-    } while (after); return all;
-  },
   /** Stores the file at Buffer. The link in `source` is public, so Facebook can fetch the same file. */
   async upload(file) {
     const bytes = readFileSync(file), b64 = (s) => Buffer.from(s).toString('base64');
@@ -33,33 +19,38 @@ export const buffer = {
   },
 };
 
-// ---- Upload-Post (YouTube) ----
-const up = (route, options = {}) => call('Upload-Post', `https://api.upload-post.com/api/${route}`, { ...options, headers: { Authorization: `Apikey ${UPLOADPOST_API_KEY}` } }).then((x) => x.json || {});
-const utc = (t) => Date.parse(/Z|[+-]\d\d:?\d\d$/.test(t) ? t : `${t}Z`);
-export const uploadPost = {
-  /** Every YouTube video this profile has published or is still sending. `name` is the game and round, such as hoop-shot-1. */
+// ---- YouTube, with the owner's own Google login ----
+let pass;
+const tube = async (url, options = {}) => {
+  if (!pass) {
+    let login; try { login = JSON.parse(YOUTUBE_LOGIN); } catch { throw new Error('the YOUTUBE_LOGIN secret is not readable. Paste the whole line again'); }
+    const { client_id, client_secret, refresh_token } = login;
+    pass = (await call('Google login', 'https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id, client_secret, refresh_token, grant_type: 'refresh_token' }) })).json.access_token;
+  }
+  return call('YouTube', url.startsWith('https:') ? url : `https://www.googleapis.com/youtube/v3/${url}`, { ...options, headers: { ...options.headers, Authorization: `Bearer ${pass}` } });
+};
+export const youtube = {
+  /** Every video on the channel. Stops if the login belongs to another channel. */
   async posts() {
-    const all = [];
-    for (let page = 1; ; page++) {
-      const d = await up(`uploadposts/history?platform=youtube&status=success&profile_username=${UPLOADPOST_PROFILE}&limit=100&page=${page}`); if (!Array.isArray(d.history)) throw new Error('Upload-Post: the list of videos was not readable');
-      all.push(...d.history.map((h) => ({ name: h.external_id, text: h.post_caption || h.post_title, at: utc(h.upload_timestamp) })));
-      if (page === 1) all.push(...(d.in_progress || []).filter((h) => h.external_id).map((h) => ({ name: h.external_id, at: Date.now() }))); if (d.history.length < 100) return all;
-    }
+    const mine = (await tube('channels?part=contentDetails&mine=true')).json.items?.[0]; if (mine?.id !== YOUTUBE_CHANNEL) throw new Error('the login belongs to another channel, so nothing is posted there');
+    const all = []; let token = '';
+    do {
+      const { json } = await tube(`playlistItems?part=snippet&maxResults=50&playlistId=${mine.contentDetails.relatedPlaylists.uploads}${token && `&pageToken=${token}`}`);
+      all.push(...json.items.map(({ snippet: v }) => ({ id: v.resourceId.videoId, text: v.description, at: Date.parse(v.publishedAt) }))); token = json.nextPageToken || '';
+    } while (token); return all;
   },
-  /** How many uploads the plan has left this month. */
-  async left() { const u = (await up('uploadposts/me')).api_usage; return !u || u.unlimited ? Infinity : u.remaining; },
-  /** Publishes a public Short and returns its link. It is sent once only; after an unclear answer the status is read instead. */
-  async short(file, title, description, name, pause = 10) {
-    const id = randomUUID(), form = new FormData(), fields = { user: UPLOADPOST_PROFILE, 'platform[]': 'youtube', title, description, categoryId: '20', privacyStatus: 'public', selfDeclaredMadeForKids: 'false', async_upload: 'true', request_id: id, external_id: name };
-    for (const [k, v] of Object.entries(fields)) form.append(k, v); form.append('video', new Blob([readFileSync(file)], { type: 'video/mp4' }), path.basename(file));
-    let lost; try { const d = await up('upload', { method: 'POST', body: form }); if (d.success === false) throw Object.assign(new Error(d.message || d.error || 'the upload was refused'), { refused: true }); } catch (e) { if (e.refused || /answered 4\d\d/.test(e.message)) throw e; lost = e; }
-    for (let i = 0; i < 60; i++) {
-      await wait(pause); let d; try { d = await up(`uploadposts/status?request_id=${id}`); } catch (e) { if (lost && i > 5) throw lost; continue; }
-      const r = d.results?.find?.((x) => x.platform === 'youtube');
-      if (/^(failed|cancelled|retryable)$/.test(d.status) || (d.status === 'completed' && !r?.success)) throw new Error(r?.error || r?.error_message || r?.message || `the upload ended as ${d.status}`);
-      if (d.status === 'completed') { const link = r.post_url || r.url || (await up(`uploadposts/history?request_id=${id}&limit=10`)).history?.[0]?.post_url; return link || 'posted, but Upload-Post gave no link'; }
+  /** Publishes a public Short and returns its link. After an unclear answer it looks for the video instead of sending it again. */
+  async short(file, title, description, pause = 20) {
+    const start = Date.now() - 60e3, bytes = readFileSync(file), link = (id) => `https://www.youtube.com/shorts/${id}`;
+    const { r } = await tube('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': `${bytes.length}` }, body: JSON.stringify({ snippet: { title, description, categoryId: '20' }, status: { privacyStatus: 'public', selfDeclaredMadeForKids: false } }) });
+    const place = r.headers.get('location'); if (!place) throw new Error('YouTube gave no place to upload to');
+    try {
+      const { json } = await tube(place, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes }); if (!json?.id) throw new Error('YouTube gave no video number');
+      return json.status?.privacyStatus === 'public' ? link(json.id) : `${link(json.id)} (but it is ${json.status?.privacyStatus}, not public)`;
+    } catch (e) {
+      if (/answered 4\d\d/.test(e.message)) throw e;
+      for (let i = 0; i < 6; i++) { await wait(pause); const p = (await this.posts()).find((x) => x.at >= start && x.text === description); if (p) return link(p.id); } throw e;
     }
-    throw new Error('the video was handed over but is not confirmed yet. Check the channel');
   },
 };
 

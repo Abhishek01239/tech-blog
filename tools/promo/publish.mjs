@@ -1,15 +1,14 @@
-// Picks the next game, makes its video and posts it to YouTube (through Upload-Post) and Facebook (through Composio).
-// node tools/promo/publish.mjs            posts for real; needs BUFFER_API_KEY and COMPOSIO_API_KEY, and UPLOADPOST_API_KEY for YouTube
+// Picks the next game, makes its video and posts it to YouTube (with the owner's Google login) and Facebook (through Composio).
+// node tools/promo/publish.mjs            posts for real; needs BUFFER_API_KEY and COMPOSIO_API_KEY, and YOUTUBE_LOGIN for YouTube
 // node tools/promo/publish.mjs --dry-run  makes the video and shows the texts, but posts nothing
 // There is no database: the posts already on the two platforms are the record of what has been done.
 import { readFileSync, appendFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { buffer, facebook, uploadPost } from './services.mjs';
+import { buffer, facebook, youtube } from './services.mjs';
 const here = import.meta.dirname, root = path.resolve(here, '../..'), out = path.join(root, 'promo-out'), dry = process.argv.includes('--dry-run');
 const { queue, games } = JSON.parse(readFileSync(`${here}/games.json`, 'utf8'));
-const PER_DAY = 2, GAP_HOURS = 3, YOUTUBE_GAP_HOURS = 72, HOUR = 3600e3, // Upload-Post's free plan allows 10 uploads a month
-  wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
+const PER_DAY = 2, GAP_HOURS = 3, HOUR = 3600e3, wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const notes = [], problems = [], say = (t) => { console.log(t); notes.push(t); }, fail = (t) => { console.log(`PROBLEM: ${t}`); problems.push(t); };
 const done = () => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Promo video\n\n${[...notes, ...problems.map((p) => `**Problem:** ${p}`)].join('\n\n')}\n`); process.exit(problems.length ? 1 : 0); };
 const day = (t) => new Date(t + 5.5 * HOUR).toISOString().slice(0, 10); // days are counted in India time
@@ -20,14 +19,10 @@ export function choose(posts) {
   return queue.map((g, i) => ({ game: g, i, posted: count(posts, g) })).sort((a, b) => a.posted - b.posted || a.i - b.i).map(({ game, posted }) => ({ game, round: posted + 1 }));
 }
 /** Why a platform should get nothing now, or an empty string. */
-export function hold(posts, now, gap = GAP_HOURS) {
+export function hold(posts, now) {
   const times = posts.filter((p) => p.game).map((p) => p.at);
   if (times.filter((t) => day(t) === day(now)).length >= PER_DAY) return `today already has ${PER_DAY} videos.`;
-  return times.some((t) => now - t < gap * HOUR) ? `the last video is less than ${gap} hours old.` : '';
-}
-/** One list from Buffer's and Upload-Post's records. A video that both know is counted once. */
-export function together(old, now) {
-  return [...now, ...old.filter((o) => !now.some((n) => n.game && n.game === o.game && Math.abs(n.at - o.at) < 24 * HOUR))];
+  return times.some((t) => now - t < GAP_HOURS * HOUR) ? `the last video is less than ${GAP_HOURS} hours old.` : '';
 }
 /** The titles and texts for a finished video. */
 export function texts(info) {
@@ -51,18 +46,15 @@ async function toFacebook(url, game, text) {
 async function main() {
   const missing = ['BUFFER_API_KEY', 'COMPOSIO_API_KEY'].filter((k) => !process.env[k]);
   if (missing.length && !dry) { fail(`add these repository secrets first: ${missing.join(', ')}`); return done(); }
-  let youtube = [], page = [], noYoutube = '', pageOk = !missing.length;
+  let tube = [], page = [], noYoutube = '', pageOk = !missing.length;
   if (missing.length) say('Test without keys: earlier posts are not read.');
   else {
-    youtube = (await buffer.posts()).map((p) => ({ ...p, game: gameOf(p.text) }));
-    if (!process.env.UPLOADPOST_API_KEY) noYoutube = 'the UPLOADPOST_API_KEY secret has not been added yet.';
-    else try {
-      youtube = together(youtube, (await uploadPost.posts()).map((p) => ({ ...p, game: p.name?.replace(/-\d+$/, '') || gameOf(p.text) }))); if (await uploadPost.left() < 1) noYoutube = "this month's free uploads are used up.";
-    } catch (e) { noYoutube = 'its earlier videos could not be read.'; fail(`YouTube: ${e.message}`); }
+    if (!process.env.YOUTUBE_LOGIN) noYoutube = 'the YOUTUBE_LOGIN secret has not been added yet.';
+    else try { tube = (await youtube.posts()).map((p) => ({ ...p, game: gameOf(p.text) })); } catch (e) { noYoutube = 'its earlier videos could not be read.'; fail(`YouTube: ${e.message}`); }
     facebook.gameOf = gameOf; try { page = await facebook.posts(); } catch (e) { pageOk = false; fail(`Facebook could not be read, so only YouTube is used this time: ${e.message}`); }
-    say(`Earlier game videos: ${youtube.filter((p) => p.game).length} on YouTube, ${page.filter((p) => p.game).length} on Facebook.`);
+    say(`Earlier game videos: ${tube.filter((p) => p.game).length} on YouTube, ${page.filter((p) => p.game).length} on Facebook.`);
   }
-  const holdYoutube = noYoutube || hold(youtube, Date.now(), YOUTUBE_GAP_HOURS), holdPage = pageOk || missing.length ? hold(page, Date.now()) : 'it could not be read.';
+  const holdYoutube = noYoutube || hold(tube, Date.now()), holdPage = pageOk || missing.length ? hold(page, Date.now()) : 'it could not be read.';
   if (holdYoutube) say(`YouTube gets nothing now: ${holdYoutube}`); if (holdPage) say(`Facebook gets nothing now: ${holdPage}`);
 
   const made = {}; // each video is made once, even when both platforms get it
@@ -82,9 +74,9 @@ async function main() {
   const stored = async (info) => (info.asset ||= await buffer.upload(info.video));
 
   if (!holdYoutube || dry) try {
-    const info = await video(youtube), text = texts(info);
+    const info = await video(tube), text = texts(info);
     if (dry) say(`YouTube title: ${text.title}\nYouTube text:\n${text.youtube}`);
-    else say(`YouTube: ${await uploadPost.short(info.video, text.title, text.youtube, `${info.game}-${info.round}`)}`);
+    else say(`YouTube: ${await youtube.short(info.video, text.title, text.youtube)}`);
   } catch (e) { fail(`YouTube: ${e.message}`); }
   if (!holdPage || dry) try {
     const info = await video(page), text = texts(info);
