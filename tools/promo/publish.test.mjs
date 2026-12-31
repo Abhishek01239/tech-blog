@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-Object.assign(process.env, { BUFFER_API_KEY: 'test', COMPOSIO_API_KEY: 'ck_test', YOUTUBE_LOGIN: JSON.stringify({ client_id: 'c', client_secret: 'yt_secret', refresh_token: 'r' }), BUFFER_ORGANIZATION: 'org', YOUTUBE_CHANNEL: 'chan', FACEBOOK_PAGE: '1' });
+Object.assign(process.env, { BUFFER_API_KEY: 'test', COMPOSIO_API_KEY: 'ck_test', YOUTUBE_CLIENT_ID: 'c', YOUTUBE_CLIENT_SECRET: 'yt_secret', YOUTUBE_REFRESH_TOKEN: 'r', BUFFER_ORGANIZATION: 'org', YOUTUBE_CHANNEL: 'chan', FACEBOOK_PAGE: '1' });
 const { choose, hold, texts } = await import('./publish.mjs'), { buffer, facebook, youtube: tube } = await import('./services.mjs'), { readFileSync } = await import('node:fs');
 const { queue, games } = JSON.parse(readFileSync(new URL('./games.json', import.meta.url), 'utf8')), H = 3600e3, now = Date.parse('2027-01-05T12:52:00Z'), at = (h, game = 'hoop-shot') => ({ game, at: now - h * H });
 

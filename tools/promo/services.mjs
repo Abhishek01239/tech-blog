@@ -1,7 +1,7 @@
 // The two services promo videos are posted through. Keys come from the environment and are never printed.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-const { BUFFER_API_KEY, COMPOSIO_API_KEY, YOUTUBE_LOGIN, BUFFER_ORGANIZATION, YOUTUBE_CHANNEL, FACEBOOK_PAGE } = process.env;
+const { BUFFER_API_KEY, COMPOSIO_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN, BUFFER_ORGANIZATION, YOUTUBE_CHANNEL, FACEBOOK_PAGE } = process.env;
 const wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const call = async (name, url, options) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(180e3), ...options }), body = await r.text(); let json; try { json = JSON.parse(body); } catch { /* not JSON */ }
@@ -23,9 +23,7 @@ export const buffer = {
 let pass;
 const tube = async (url, options = {}) => {
   if (!pass) {
-    let login; try { login = JSON.parse(YOUTUBE_LOGIN); } catch { throw new Error('the YOUTUBE_LOGIN secret is not readable. Paste the whole line again'); }
-    const { client_id, client_secret, refresh_token } = login;
-    pass = (await call('Google login', 'https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id, client_secret, refresh_token, grant_type: 'refresh_token' }) })).json.access_token;
+    pass = (await call('Google login', 'https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: YOUTUBE_CLIENT_ID.trim(), client_secret: YOUTUBE_CLIENT_SECRET.trim(), refresh_token: YOUTUBE_REFRESH_TOKEN.trim(), grant_type: 'refresh_token' }) })).json.access_token;
   }
   return call('YouTube', url.startsWith('https:') ? url : `https://www.googleapis.com/youtube/v3/${url}`, { ...options, headers: { ...options.headers, Authorization: `Bearer ${pass}` } });
 };

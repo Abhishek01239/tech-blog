@@ -1,5 +1,6 @@
 # Records gameplay videos twice a day and posts them to YouTube and Facebook.
-# Needs repository secrets: BUFFER_API_KEY, COMPOSIO_API_KEY and, for YouTube, YOUTUBE_LOGIN.
+# Needs repository secrets: BUFFER_API_KEY, COMPOSIO_API_KEY and, for YouTube,
+# YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN.
 # A push that changes the video tools only makes a test video. It gets no keys and posts nothing.
 name: Promo videos
 
@@ -57,7 +58,9 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && !inputs.post }}
         run: node --no-warnings tools/promo/publish.mjs $([ "$TEST" = true ] && echo --dry-run)
       - uses: actions/upload-artifact@v4

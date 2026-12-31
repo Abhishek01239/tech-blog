@@ -1,5 +1,5 @@
 // Picks the next game, makes its video and posts it to YouTube (with the owner's Google login) and Facebook (through Composio).
-// node tools/promo/publish.mjs            posts for real; needs BUFFER_API_KEY and COMPOSIO_API_KEY, and YOUTUBE_LOGIN for YouTube
+// node tools/promo/publish.mjs            posts for real; needs BUFFER_API_KEY and COMPOSIO_API_KEY, and the three YOUTUBE_ secrets for YouTube
 // node tools/promo/publish.mjs --dry-run  makes the video and shows the texts, but posts nothing
 // There is no database: the posts already on the two platforms are the record of what has been done.
 import { readFileSync, appendFileSync, existsSync } from 'node:fs';
@@ -49,7 +49,8 @@ async function main() {
   let tube = [], page = [], noYoutube = '', pageOk = !missing.length;
   if (missing.length) say('Test without keys: earlier posts are not read.');
   else {
-    if (!process.env.YOUTUBE_LOGIN) noYoutube = 'the YOUTUBE_LOGIN secret has not been added yet.';
+    const login = ['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'].filter((k) => !process.env[k]);
+    if (login.length) noYoutube = `these repository secrets have not been added yet: ${login.join(', ')}.`;
     else try { tube = (await youtube.posts()).map((p) => ({ ...p, game: gameOf(p.text) })); } catch (e) { noYoutube = 'its earlier videos could not be read.'; fail(`YouTube: ${e.message}`); }
     facebook.gameOf = gameOf; try { page = await facebook.posts(); } catch (e) { pageOk = false; fail(`Facebook could not be read, so only YouTube is used this time: ${e.message}`); }
     say(`Earlier game videos: ${tube.filter((p) => p.game).length} on YouTube, ${page.filter((p) => p.game).length} on Facebook.`);
