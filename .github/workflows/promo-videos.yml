@@ -1,5 +1,6 @@
-# Records gameplay videos twice a day. Facebook gets up to two a day and YouTube one, Buffer's free limit.
-# Needs two repository secrets: BUFFER_API_KEY and COMPOSIO_API_KEY.
+# Records gameplay videos twice a day and posts them to YouTube and Facebook.
+# Needs repository secrets: BUFFER_API_KEY, COMPOSIO_API_KEY and, for YouTube,
+# YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN.
 # A push that changes the video tools only makes a test video. It gets no keys and posts nothing.
 name: Promo videos
 
@@ -30,7 +31,7 @@ jobs:
     timeout-minutes: 60
     env:
       BUFFER_ORGANIZATION: 6b3094b23d72ade2d68edf62
-      BUFFER_CHANNEL: 6b309507ff36e1dda2f44a6b      # YouTube: Kido King
+      YOUTUBE_CHANNEL: UCxN1WZsgGJ6Bi-Cf_pdgYQg     # Kido King; the program stops if the login is for another channel
       FACEBOOK_PAGE: "1472078185998410"             # Facebook: Nexivo
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +58,9 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && !inputs.post }}
         run: node --no-warnings tools/promo/publish.mjs $([ "$TEST" = true ] && echo --dry-run)
       - uses: actions/upload-artifact@v4
