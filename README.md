@@ -96,7 +96,7 @@ python3 scripts/maintenance.py --help         # every individual tool
 | Site checks | every push and pull request | builds with Hugo, then fails on broken links, missing images, bad front matter or a game without its files or licence record |
 | Pull request checks | pull requests | commit messages, PR checklist, merge conflicts |
 | Weekly maintenance | Mondays | dashboard, external links, dependency updates, README stats, changelog, git backup |
-| Promo videos | twice a day | records gameplay videos and posts them, up to one a day on YouTube and two on Facebook ([details](tools/promo/README.md)) |
+| Promo videos | twice a day | records gameplay videos and posts them, two a day on Facebook and one every three days on YouTube ([details](tools/promo/README.md)) |
 
 Reports live in `reports/` ([dashboard](reports/maintenance.md)) and the
 weekly run's summary page.

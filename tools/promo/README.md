@@ -17,17 +17,18 @@ Shadow Shift has no automated player here yet.
 
 ## Posting automatically
 
-`.github/workflows/promo-videos.yml` runs twice a day. It posts to YouTube through Buffer and to Facebook through Composio. GitHub starts this repository's timed jobs about 5 to 7 hours late, so the times in the file are early on purpose.
+`.github/workflows/promo-videos.yml` runs twice a day. It posts to YouTube through Upload-Post and to Facebook through Composio. GitHub starts this repository's timed jobs about 5 to 7 hours late, so the times in the file are early on purpose.
 
-It needs two repository secrets, under Settings → Secrets and variables → Actions:
+It needs three repository secrets, under Settings → Secrets and variables → Actions:
 
-- `BUFFER_API_KEY`: from Buffer, Settings → API, with permission to read and write posts and assets.
+- `BUFFER_API_KEY`: stores the video file for Facebook; Buffer's free plan no longer posts to YouTube. From Buffer, Settings → API, with permission to read and write posts and assets.
+- `UPLOADPOST_API_KEY`: from Upload-Post, API Keys. Kido King must be connected to its `nexivo` profile. Without this key only Facebook gets videos.
 - `COMPOSIO_API_KEY`: from the Composio account where the Facebook Page is connected.
 
 `publish.mjs` reads the posts already on both platforms and picks, for each one, the game with the fewest videos there, so nothing else needs saving. The two can get different games. A video that one of them missed is made again on a later run.
 
 - Facebook: at most two a day, at least three hours apart.
-- YouTube: one in 24 hours, because Buffer refused a second one on this account ("maximum number of posts YouTube allows in a day (1)"). If the limit rises, change `YOUTUBE_GAP_HOURS` in `publish.mjs`.
+- YouTube: one every three days, because Upload-Post's free plan allows 10 uploads a month. On a bigger plan, change `YOUTUBE_GAP_HOURS` in `publish.mjs`.
 
 A failed run turns red and GitHub emails the owner.
 

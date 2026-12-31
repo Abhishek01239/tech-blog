@@ -1,7 +1,8 @@
 // The two services promo videos are posted through. Keys come from the environment and are never printed.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-const { BUFFER_API_KEY, COMPOSIO_API_KEY, BUFFER_ORGANIZATION, BUFFER_CHANNEL, FACEBOOK_PAGE } = process.env;
+import { randomUUID } from 'node:crypto';
+const { BUFFER_API_KEY, COMPOSIO_API_KEY, UPLOADPOST_API_KEY, UPLOADPOST_PROFILE, BUFFER_ORGANIZATION, BUFFER_CHANNEL, FACEBOOK_PAGE } = process.env;
 const wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const call = async (name, url, options) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(180e3), ...options }), body = await r.text(); let json; try { json = JSON.parse(body); } catch { /* not JSON */ }
@@ -9,7 +10,8 @@ const call = async (name, url, options) => {
   return { r, body, json };
 };
 
-// ---- Buffer (YouTube) ----
+// ---- Buffer (keeps the file for Facebook, and knows the first YouTube videos) ----
+// Buffer's free plan stopped posting to YouTube by itself in December 2026.
 const graph = async (query, variables) => {
   const { json } = await call('Buffer', 'https://api.buffer.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${BUFFER_API_KEY}` }, body: JSON.stringify({ query, variables }) });
   if (json?.errors?.length) throw new Error(`Buffer: ${json.errors[0].message}`); return json.data;
@@ -29,18 +31,33 @@ export const buffer = {
     const { json } = await call('Buffer upload', 'https://uploads.buffer.com/uploads', { method: 'POST', headers: { Authorization: `Bearer ${BUFFER_API_KEY}`, 'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream', 'Upload-Length': `${bytes.length}`, 'Upload-Metadata': `filename ${b64(path.basename(file))},organizationId ${b64(BUFFER_ORGANIZATION)}` }, body: bytes });
     if (json?.status !== 'ready' || !json.source) throw new Error('Buffer did not store the video'); return json;
   },
-  /** Publishes a public Short and returns its link. */
-  async short(asset, title, text, game, gameOf) {
-    const start = Date.now() - 60e3; let id;
-    try {
-      const { createPost: p } = await graph(`mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }`, { input: { channelId: BUFFER_CHANNEL, schedulingType: 'automatic', mode: 'shareNow', text, assets: [{ video: { id: asset } }], metadata: { youtube: { type: 'short', title, categoryId: '20', privacy: 'public', madeForKids: false } } } });
-      if (!p.post) throw Object.assign(new Error(p.message), { refused: true }); id = p.post.id;
-    } catch (e) { // after an unclear answer, look for the post instead of sending it again
-      if (e.refused) throw e; await wait(15); id = (await this.posts()).find((p) => gameOf(p.text) === game && p.at >= start)?.id; if (!id) throw e;
+};
+
+// ---- Upload-Post (YouTube) ----
+const up = (route, options = {}) => call('Upload-Post', `https://api.upload-post.com/api/${route}`, { ...options, headers: { Authorization: `Apikey ${UPLOADPOST_API_KEY}` } }).then((x) => x.json || {});
+const utc = (t) => Date.parse(/Z|[+-]\d\d:?\d\d$/.test(t) ? t : `${t}Z`);
+export const uploadPost = {
+  /** Every YouTube video this profile has published or is still sending. `name` is the game and round, such as hoop-shot-1. */
+  async posts() {
+    const all = [];
+    for (let page = 1; ; page++) {
+      const d = await up(`uploadposts/history?platform=youtube&status=success&profile_username=${UPLOADPOST_PROFILE}&limit=100&page=${page}`); if (!Array.isArray(d.history)) throw new Error('Upload-Post: the list of videos was not readable');
+      all.push(...d.history.map((h) => ({ name: h.external_id, text: h.post_caption || h.post_title, at: utc(h.upload_timestamp) })));
+      if (page === 1) all.push(...(d.in_progress || []).filter((h) => h.external_id).map((h) => ({ name: h.external_id, at: Date.now() }))); if (d.history.length < 100) return all;
     }
-    for (let i = 0; i < 40; i++) {
-      const { post } = await graph(`query($id: PostId!) { post(input: { id: $id }) { status externalLink error { message } } }`, { id });
-      if (post.status === 'error') throw new Error(post.error?.message || 'the post failed'); if (post.status === 'sent' && post.externalLink) return post.externalLink; await wait(10);
+  },
+  /** How many uploads the plan has left this month. */
+  async left() { const u = (await up('uploadposts/me')).api_usage; return !u || u.unlimited ? Infinity : u.remaining; },
+  /** Publishes a public Short and returns its link. It is sent once only; after an unclear answer the status is read instead. */
+  async short(file, title, description, name, pause = 10) {
+    const id = randomUUID(), form = new FormData(), fields = { user: UPLOADPOST_PROFILE, 'platform[]': 'youtube', title, description, categoryId: '20', privacyStatus: 'public', selfDeclaredMadeForKids: 'false', async_upload: 'true', request_id: id, external_id: name };
+    for (const [k, v] of Object.entries(fields)) form.append(k, v); form.append('video', new Blob([readFileSync(file)], { type: 'video/mp4' }), path.basename(file));
+    let lost; try { const d = await up('upload', { method: 'POST', body: form }); if (d.success === false) throw Object.assign(new Error(d.message || d.error || 'the upload was refused'), { refused: true }); } catch (e) { if (e.refused || /answered 4\d\d/.test(e.message)) throw e; lost = e; }
+    for (let i = 0; i < 60; i++) {
+      await wait(pause); let d; try { d = await up(`uploadposts/status?request_id=${id}`); } catch (e) { if (lost && i > 5) throw lost; continue; }
+      const r = d.results?.find?.((x) => x.platform === 'youtube');
+      if (/^(failed|cancelled|retryable)$/.test(d.status) || (d.status === 'completed' && !r?.success)) throw new Error(r?.error || r?.error_message || r?.message || `the upload ended as ${d.status}`);
+      if (d.status === 'completed') { const link = r.post_url || r.url || (await up(`uploadposts/history?request_id=${id}&limit=10`)).history?.[0]?.post_url; return link || 'posted, but Upload-Post gave no link'; }
     }
     throw new Error('the video was handed over but is not confirmed yet. Check the channel');
   },
