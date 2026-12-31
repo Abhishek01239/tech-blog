@@ -34,10 +34,10 @@ jobs:
       YOUTUBE_CHANNEL: UCxN1WZsgGJ6Bi-Cf_pdgYQg     # Kido King; the program stops if the login is for another channel
       FACEBOOK_PAGE: "1472078185998410"             # Facebook: Nexivo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Install the browser and video tools
@@ -63,7 +63,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && !inputs.post }}
         run: node --no-warnings tools/promo/publish.mjs $([ "$TEST" = true ] && echo --dry-run)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: promo-video
